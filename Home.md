@@ -1,5 +1,5 @@
 [1 About the Introspect Framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/1-About-the-Introspect-Framework)<br>
-[2 Introspect Architecture]()<br>
+[2 Introspect Architecture](https://github.com/ntenhoeve/Introspect-Framework/wiki/2-Introspect-Architecture)<br>
 [3 Introspect Licence]()<br>
 [4 Why jet another application framework]()<br>
 [5 Getting Started](https://github.com/ntenhoeve/Introspect-Framework/wiki/5-Getting-Started)<br>
