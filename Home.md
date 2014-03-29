@@ -1,5 +1,5 @@
 # The Introspect Framework
-Introspect is a light weight Java application framework. 
+Introspect is a light weight [Java](http://en.wikipedia.org/wiki/Java_(programming_language)) [Application Framework](http://en.wikipedia.org/wiki/Application_framework). 
 It provides basic framework and functionality to create Java applications for the desktop (based on Swing), mobile devices (based on Android) and the web (based on Vaadin).
 
 ## Core Values
