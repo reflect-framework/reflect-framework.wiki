@@ -1,1 +1,8 @@
-TODO
+Almost everyday new libraries, frameworks and tools are being released in the Java community, many of which reinvent the wheel.
+
+TODO See http://blog.tastejs.com/yet-another-framework-syndrome-yafs 
+
+Values:
+TODO: Light Weight …
+TODO: Apache Ises was great but I didn’t like the dependencies on Maven …
+TODO: Apache Ises was great but I didn’t like the edit mode … 
