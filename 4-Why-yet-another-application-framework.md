@@ -5,11 +5,10 @@ This is called the ‘Yet Another Framework Syndrome’ (YAFS), or in more gener
 So why develop a new framework while there are so many Java application frameworks out there? 
 
 Answers:
-1.	Because its fun (see [dutch article]( http://www.sdn.nl/SDN/Artikelen/tabid/58/view/View/ArticleID/524/Just-because-its-fun.aspx)). 
-2.	The journey of developing yet another framework has thought me more than I could have learned implementing an existing framework. Specifically on how other frameworks solved issues that I run into.
-3.	I love the thoughts behind the [Naked Objects Framework]( http://nakedobjects.codeplex.com/) (for dotnet) and the [Apache Isis Framework]( http://isis.apache.org/) (for Java). 
-4.	Looking at the Apache Isis Framework, there are several things I personally dislike (dislike does not mean they are wrong!):
-a.	The domain objects and service objects usually extend a class that implements framework necessities. This is not a requirement, because you can implement these things your self, but to me this ignores the principle of Naked objects or [POJO’s]( http://en.wikipedia.org/wiki/Plain_Old_Java_Object) . TODO
-b.	I personally dislike Apache Isis’s dependency with Maven. Maven is great at what it does but it drives me nuts!
-c.	I personally dislike the way Apache Isis edit’s objects. It wrongly assumes that modified objects need to be persisted after a user has edited a domain object. TODO….
-
+1. Because its fun (see [dutch article]( http://www.sdn.nl/SDN/Artikelen/tabid/58/view/View/ArticleID/524/Just-because-its-fun.aspx)). 
+2. The journey of developing yet another framework has thought me more than I could have learned implementing an existing framework. Specifically on how other frameworks solved issues that I run into.
+3. I love the thoughts behind the [Naked Objects Framework]( http://nakedobjects.codeplex.com/) (for dotnet) and the [Apache Isis Framework]( http://isis.apache.org/) (for Java). 
+4. Looking at the Apache Isis Framework, there are several things I personally dislike (dislike does not mean they are wrong!):
+ a. The domain objects and service objects usually extend a class that implements framework necessities. This is not a requirement, because you can implement these things your self, but to me this ignores the principle of Naked objects or [POJO’s]( http://en.wikipedia.org/wiki/Plain_Old_Java_Object) . TODO
+ b. I personally dislike Apache Isis’s dependency with Maven. Maven is great at what it does but it drives me nuts!
+ c. I personally dislike the way Apache Isis edit’s objects. It wrongly assumes that modified objects need to be persisted after a user has edited a domain object. TODO….
