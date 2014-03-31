@@ -6,7 +6,7 @@ So why develop a new framework while there are so many Java application framewor
 
 Answers:<br>
 1. Because its fun (see [Dutch article](http://www.sdn.nl/SDN/Artikelen/tabid/58/view/View/ArticleID/524/Just-because-its-fun.aspx)).<br>
-2. The journey of developing yet another framework has thought me more than I could have learned implementing an existing framework. Specifically on how other frameworks solved issues that I run into.
+2. The journey of developing yet another framework has thought me more than I could have learned implementing an existing framework. Specifically on how other frameworks solved issues that I run into.<br>
 3. I love the thoughts behind the [Naked Objects Framework]( http://nakedobjects.codeplex.com/) (for dotnet) and the [Apache Isis Framework]( http://isis.apache.org/) (for Java). 
 4. Looking at the Apache Isis Framework, there are several things I personally dislike (dislike does not mean they are wrong!):
  a. The domain objects and service objects usually extend a class that implements framework necessities. This is not a requirement, because you can implement these things your self, but to me this ignores the principle of Naked objects or [POJO’s]( http://en.wikipedia.org/wiki/Plain_Old_Java_Object) . TODO
