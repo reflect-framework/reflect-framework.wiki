@@ -1,4 +1,4 @@
-Almost everyday new libraries, frameworks and tools are being released in the Java community, many of which reinvent the wheel.
+Almost everyday new libraries, frameworks and tools are being released by the developer community, many of which reinvent the wheel.
 
 This is called the ‘Yet Another Framework Syndrome’ (YAFS), or in more general terms ‘Not Invented Here’ (NIH). Whilst innovation is something we should all welcome, YAFS can lead to confusion and frustration for users because there’s a big risk of it introducing more noise than value.
 
