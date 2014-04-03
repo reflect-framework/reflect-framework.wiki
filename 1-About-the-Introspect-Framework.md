@@ -10,4 +10,4 @@ Introspect is designed around the following core values:
   * The user interface should be created 100% automatically from the definition of the domain objects. Introspect uses [reflection](http://en.wikipedia.org/wiki/Reflection_(computer_science)) instead of code generation.
 
 
-[Back to index](https://github.com/ntenhoeve/Introspect-Framework/wiki)
+[Home](https://github.com/ntenhoeve/Introspect-Framework/wiki)
