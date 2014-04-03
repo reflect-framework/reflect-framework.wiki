@@ -35,4 +35,4 @@
  
 9. Reports
 
-[Back to index](https://github.com/ntenhoeve/Introspect-Framework/wiki)
+[Home](https://github.com/ntenhoeve/Introspect-Framework/wiki)
