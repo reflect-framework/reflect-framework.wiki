@@ -11,3 +11,6 @@ Answers:<br>
  * The domain objects and service objects and repository objects usually extend a convienence class that contains methods to interact with the framework. Extending such a class is not mandatory, because you can implement these methods in your objects, but to me this ignores the principle of "Naked objects" or [POJO’s]( http://en.wikipedia.org/wiki/Plain_Old_Java_Object) .
  * Apache Isis’s uses (depends on) Maven. Maven has its pros (managing dependancies, and standardizing the build process), but is also famous for its cons (difficult to configure, steep learning curve, etc, etc).
  * I personally dislike the way Apache Isis edit’s objects. It wrongly assumes that modified objects need to be persisted after a user has edited a domain object. TODO….
+
+
+[Home](https://github.com/ntenhoeve/Introspect-Framework/wiki)
