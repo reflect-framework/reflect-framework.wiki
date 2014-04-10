@@ -1,10 +1,9 @@
-**Introspect Framework**<br>
-***
+### Introspect Framework
 [1 About the Introspect Framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/1-About-the-Introspect-Framework)<br>
 [2 Introspect Architecture](https://github.com/ntenhoeve/Introspect-Framework/wiki/2-Introspect-Architecture)<br>
 [3 Introspect Licence](https://github.com/ntenhoeve/Introspect-Framework/wiki/3-Introspect-Licence)<br>
 [4 Why yet another application framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/4-Why-yet-another-application-framework)<br>
-**Getting started**
+### Getting started
 [5 Getting Started](https://github.com/ntenhoeve/Introspect-Framework/wiki/5-Getting-Started)<br>
 ### Donwloads
 Todo
