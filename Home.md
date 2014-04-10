@@ -1,6 +1,4 @@
 # Introspect Framework
-***
-
 [About the Introspect Framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-Introspect-Framework)<br>
 [Introspect Architecture](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Architecture)<br>
 [Introspect Licence](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Licence)<br>
