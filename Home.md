@@ -4,14 +4,14 @@
 [3 Introspect Licence](https://github.com/ntenhoeve/Introspect-Framework/wiki/3-Introspect-Licence)<br>
 [4 Why yet another application framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/4-Why-yet-another-application-framework)<br>
 [TODO Introspect Documentation as PDF]
+#Demo's
+[TODO]
 # Getting started
 [5 Getting Started](https://github.com/ntenhoeve/Introspect-Framework/wiki/5-Getting-Started)<br>
 # Downloads
 [Github pages](https://github.com/ntenhoeve/Introspect-Framework)<br>
 [Download projects as a zip](https://github.com/ntenhoeve/Introspect-Framework/archive/master.zip)<br>
 [TODO: Download Introspect Documentation as PDF]
-#Demo's
-[TODO]
 # Development
 [TODO Issue tracker]
 [TODO Roadmap]
