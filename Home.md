@@ -10,7 +10,7 @@
 # Downloads
 [Github pages](https://github.com/ntenhoeve/Introspect-Framework)<br>
 [Download projects as a zip](https://github.com/ntenhoeve/Introspect-Framework/archive/master.zip)<br>
-[TODO: Download Introspect Documentation as PDF]
+[TODO: Download Introspect Documentation as a PDF]
 # Development
 [Issue tracker](https://github.com/ntenhoeve/Introspect-Framework/issues)<br>
 [Roadmap](https://github.com/ntenhoeve/Introspect-Framework/issues/milestones)<br>
