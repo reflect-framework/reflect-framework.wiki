@@ -5,7 +5,7 @@
 [4 Why yet another application framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/4-Why-yet-another-application-framework)<br>
 # Getting started
 [5 Getting Started](https://github.com/ntenhoeve/Introspect-Framework/wiki/5-Getting-Started)<br>
-# Donwloads
+# Downloads
 Todo
 # About the developer
 [9 About the Developer](https://github.com/ntenhoeve/Introspect-Framework/wiki/9-About-the-Developer)
