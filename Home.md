@@ -6,13 +6,16 @@
 ***
 ### Demo's
 [TODO]
-# Getting started
+***
+### Getting started
 [Getting Started](https://github.com/ntenhoeve/Introspect-Framework/wiki/Getting-Started)<br>
-# Downloads
+***
+### Downloads
 [Github pages](https://github.com/ntenhoeve/Introspect-Framework)<br>
 [Download projects as a zip](https://github.com/ntenhoeve/Introspect-Framework/archive/master.zip)<br>
 [TODO: Download Introspect Documentation as a PDF]
-# Development
+***
+### Development
 [Issue tracker](https://github.com/ntenhoeve/Introspect-Framework/issues)<br>
 [Roadmap](https://github.com/ntenhoeve/Introspect-Framework/issues/milestones)<br>
 [About the Developer](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-Developer)
