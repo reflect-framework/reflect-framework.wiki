@@ -34,5 +34,3 @@
  (TODO youtube video)
  
 9. Reports
-
-[Home](https://github.com/ntenhoeve/Introspect-Framework/wiki)
