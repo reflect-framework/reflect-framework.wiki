@@ -1,6 +1,6 @@
 [&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)   [Next&gt;]
 ***
-[Index](https://github.com/ntenhoeve/Introspect-Framework/wiki/Index)
+**[Index](https://github.com/ntenhoeve/Introspect-Framework/wiki/Index)**
 ***
 [About the introspect Framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/About the introspect Framework)
 ---
