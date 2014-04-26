@@ -1,4 +1,4 @@
-[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)      [Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Index)
+[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Index)
 ***
 [Index](https://github.com/ntenhoeve/Introspect-Framework/wiki/Index)
 ***
@@ -18,4 +18,4 @@
 ***
 [Development](https://github.com/ntenhoeve/Introspect-Framework/wiki/Development)
 ***
-[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)      [Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Index)
+[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Index)
