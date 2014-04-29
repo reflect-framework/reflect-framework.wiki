@@ -1,36 +1,21 @@
-1. Integrated Development Envirionment(IDE)
- Get your IDE installed on your computer. I personnaly prefer Eclipse.
- (TODO youtube video)
+[&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts%3ALanguageProvider)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Getting-Started%3AIntegrated-Development-Environment(IDE))
+***
+This section is a how-to guide and explains all you need to know to create and deploy your own applications.
 
-2. Download the Introspect Libraries from GIT into your IDE
- (TODO youtube video)
+[Integrated Development Environment(IDE)](https://github.com/ntenhoeve/Introspect-Framework/wiki/Integrated-Development-Environment(IDE))<br>
+[Create your domain object's](https://github.com/ntenhoeve/Introspect-Framework/wiki/Create-your-domain-object's)<br>
+[Creating your Introspect application](https://github.com/ntenhoeve/Introspect-Framework/wiki/Creating-your-Introspect-application)<br>
+[Create a command line application](https://github.com/ntenhoeve/Introspect-Framework/wiki/Create-a-command-line-application)<br>
+[Create a desktop application](https://github.com/ntenhoeve/Introspect-Framework/wiki/Create-a-desktop-application)<br>
+[Create a mobile application](https://github.com/ntenhoeve/Introspect-Framework/wiki/Create-a-mobile-application)<br>
+[Create a web application](https://github.com/ntenhoeve/Introspect-Framework/wiki/Create-a-web-application)<br>
+[Create a soap application](https://github.com/ntenhoeve/Introspect-Framework/wiki/Create-a-soap-application)<br>
+[Create a restfull XML application](https://github.com/ntenhoeve/Introspect-Framework/wiki/Create-a-restfull-XML-application)<br>
+[Icons](https://github.com/ntenhoeve/Introspect-Framework/wiki/Icons)<br>
+[Language](https://github.com/ntenhoeve/Introspect-Framework/wiki/Language)<br>
+[Validation](https://github.com/ntenhoeve/Introspect-Framework/wiki/Validation)<br>
+[Authorization](https://github.com/ntenhoeve/Introspect-Framework/wiki/Authorization)<br>
+[Reports](https://github.com/ntenhoeve/Introspect-Framework/wiki/Reports)<br>
 
-3. Create your first domain object's
- (TODO youtube video)
-
-4. Depending on the application you want to create:
- a. Create a command line application
- (TODO youtube video)
-
- b. Create a command line application
- (TODO youtube video)
-
- c. Create a command line application
- (TODO youtube video)
-
- d. Create a command line application
- (TODO youtube video)
-
-5. Icons
- (TODO youtube video)
-
-6. Language
- (TODO youtube video)
-
-7. Validation
- (TODO youtube video)
- 
-8. Authorization
- (TODO youtube video)
- 
-9. Reports
+***
+[&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts%3ALanguageProvider)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Getting-Started%3AIntegrated-Development-Environment(IDE))
