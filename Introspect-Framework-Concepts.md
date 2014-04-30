@@ -1,17 +1,17 @@
 [&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-MultiLanguage)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Hexagon-architecture)
 ***
 This section describes the key concepts of the Introspect framework. 
-[Hexagon architecture](https://github.com/ntenhoeve/Introspect-Framework/wiki/Hexagon-architecture)<br>
-[Dependency injection](https://github.com/ntenhoeve/Introspect-Framework/wiki/Dependency-injection)<br>
-[The Introspect class](https://github.com/ntenhoeve/Introspect-Framework/wiki/The-Introspect-class)<br>
-[Initializing the framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/Initializing-the-framework)<br>
-[Providers](https://github.com/ntenhoeve/Introspect-Framework/wiki/Providers)<br>
-[DomainProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/DomainProvider)<br>
-[ValidationProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/ValidationProvider)<br>
-[UserInterfaceProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/UserInterfaceProvider)<br>
-[AuthorizationProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/AuthorizationProvider)<br>
-[PathProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/PathProvider)<br>
-[LanguageProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/LanguageProvider)<br>
+[Hexagon architecture](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Hexagon-architecture)<br>
+[Dependency injection](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Dependency-injection)<br>
+[The Introspect class](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-The-Introspect-class)<br>
+[Initializing the framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Initializing-the-framework)<br>
+[Providers](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Providers)<br>
+[DomainProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-DomainProvider)<br>
+[ValidationProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-ValidationProvider)<br>
+[UserInterfaceProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-UserInterfaceProvider)<br>
+[AuthorizationProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-AuthorizationProvider)<br>
+[PathProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-PathProvider)<br>
+[LanguageProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-LanguageProvider)<br>
 
 ***
 [&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-MultiLanguage)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Hexagon-architecture)
