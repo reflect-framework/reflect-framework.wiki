@@ -11,7 +11,7 @@ Introspect uses the same naming convention as [JavaBeans](http://en.wikipedia.or
 
 
 
-
+composit property
 
 
 

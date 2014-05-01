@@ -8,7 +8,8 @@ chapter by inspecting ClassInfo and MethodInfo and PropertyInfo)
 [Visible In Form](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-Visible-In-Form)<br>
 [Visible In Table](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-Visible-In-Table)<br>
 [Enabled](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-Enabled)<br>
-[Order](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-Order)<br>
+[Order in Form](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-Order-in-Form)<br>
+[Order in Table](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-Order-in-Table)<br>
 [Method Execution Mode](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-Method-Execution-Mode)<br>
 [Parameter Factory](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-Parameter-Factory)<br>
 [Icons](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-Icons)<br>
