@@ -1,4 +1,5 @@
 [&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework-~-Why-develop-yet-another-application-framework)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework-~-Introspect-Licence)
+
 ***
 Introspect is designed around the following core values:<br>
 * Based on the [Naked Objects Design Pattern](http://en.wikipedia.org/wiki/Naked_objects)Based on the [Naked Objects Design Pattern](http://en.wikipedia.org/wiki/Naked_objects)
@@ -16,5 +17,6 @@ Introspect is designed around the following core values:<br>
 * How the domain objects and service objects [behave] (how the domain needs to handled by Introspect framework)How the domain objects and service objects [behave] (how the domain needs to handled by Introspect framework)
 * No dependencies with an [Integrated Development](http://en.wikipedia.org/wiki/Integrated_development_environment)[Environment](http://en.wikipedia.org/wiki/Integrated_development_environment) or [build tool](http://en.wikipedia.org/wiki/Build_automation).No dependencies with an [Integrated Development](http://en.wikipedia.org/wiki/Integrated_development_environment)[Environment](http://en.wikipedia.org/wiki/Integrated_development_environment) or [build tool](http://en.wikipedia.org/wiki/Build_automation).
 * Configure by exception: Reasonable defaults wherever possibleConfigure by exception: Reasonable defaults wherever possible<br><br>
+
 ***
 [&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework-~-Why-develop-yet-another-application-framework)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework-~-Introspect-Licence)

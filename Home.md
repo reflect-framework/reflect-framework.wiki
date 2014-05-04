@@ -1,4 +1,5 @@
 [&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework)
+
 ***
 
 ### [About the introspect Framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework)
@@ -16,6 +17,7 @@
 ### [Downloads](https://github.com/ntenhoeve/Introspect-Framework/wiki/Downloads)
 
 ### [Development](https://github.com/ntenhoeve/Introspect-Framework/wiki/Development)
+
 
 ***
 [&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework)
