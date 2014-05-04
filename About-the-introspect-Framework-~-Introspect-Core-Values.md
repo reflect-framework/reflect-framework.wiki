@@ -1,5 +1,4 @@
 [&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework-~-Why-develop-yet-another-application-framework)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework-~-Introspect-Licence)
-
 ***
 Introspect is designed around the following core values:<br>
 * Based on the [Naked Objects Design Pattern](http://en.wikipedia.org/wiki/Naked_objects)Based on the [Naked Objects Design Pattern](http://en.wikipedia.org/wiki/Naked_objects)

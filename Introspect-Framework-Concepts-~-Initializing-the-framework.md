@@ -1,5 +1,4 @@
 [&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-The-Introspect-class)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Providers)
-
 ***
 The Introspect class needs to be initialized before it can be used. This is done once using the IntrospectInitializer interface. This interface basically provides the implementations of the different [provider] interfaces.  <br><br>You can choose to implement this interface your self, but to make things easy, you can also choose to use one of the default implementations of the IntrospectInitializer interface depending on the type of application you are writing:<br>
 * A command line application (CommandLineIntrospectInitializer)A command line application (CommandLineIntrospectInitializer)

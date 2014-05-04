@@ -1,5 +1,4 @@
 [&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-MultiLanguage)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Hexagon-architecture)
-
 ***
 This section describes the key concepts of the Introspect framework. <br>[Hexagon architecture](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Hexagon-architecture)<br>
 [The Introspect class](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-The-Introspect-class)<br>

@@ -1,5 +1,4 @@
 [&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework)
-
 ***
 
 ### [About the introspect Framework](https://github.com/ntenhoeve/Introspect-Framework/wiki/About-the-introspect-Framework)
