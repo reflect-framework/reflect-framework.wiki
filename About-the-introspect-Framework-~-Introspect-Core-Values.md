@@ -11,15 +11,13 @@ See the Wiki page on the [Naked Objects Design Pattern](http://en.wikipedia.org/
 * Enforce [separation of concerns](http://en.wikipedia.org/wiki/Separation_of_concerns)Enforce [separation of concerns](http://en.wikipedia.org/wiki/Separation_of_concerns)
 * The introspect framework exists of one static [Introspect] class and a few basic interfaces ([providers]) that can have multiple different implementations.The introspect framework exists of one static [Introspect] class and a few basic interfaces ([providers]) that can have multiple different implementations.
 * The Introspect framework should only be a few kilobytes in size.The Introspect framework should only be a few kilobytes in size.
-* No configuration files: There are 2 things that need to be configured. Both are configured in the code of the application:No configuration files: There are 2 things that need to be configured. Both are configured in the code of the application:
 * How the framework is [initialized].How the framework is [initialized].
 * How the domain objects and service objects [behave] (how the domain needs to handled by Introspect framework)How the domain objects and service objects [behave] (how the domain needs to handled by Introspect framework)
 * No dependencies with an [Integrated Development](http://en.wikipedia.org/wiki/Integrated_development_environment)[Environment](http://en.wikipedia.org/wiki/Integrated_development_environment) or [build tool](http://en.wikipedia.org/wiki/Build_automation).No dependencies with an [Integrated Development](http://en.wikipedia.org/wiki/Integrated_development_environment)[Environment](http://en.wikipedia.org/wiki/Integrated_development_environment) or [build tool](http://en.wikipedia.org/wiki/Build_automation).
 ### Lightweight
 
 ### Simple to configure 
-
-* Configure by exception: Reasonable defaults wherever possibleConfigure by exception: Reasonable defaults wherever possible
+No configuration files: There are 2 things that need to be configured. Both are configured in the code of the application:<br><br>Furthermore the Introspect framework prefers “Configure by Exception”. This means that the Introspect framework uses reasonable defaults wherever possible. These default values can be overridden by the developer.<br>
 ### No dependencies with tools
 <br>
 
