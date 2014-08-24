@@ -11,6 +11,7 @@ This section describes the key concepts of the Introspect framework. <br>[Hexago
 [PathProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-PathProvider)<br>
 [LanguageProvider](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-LanguageProvider)<br>
 [Dependency injection](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Dependency-injection)<br>
+[Lifecycle of modules](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Lifecycle-of-modules)<br>
 
 
 ***
