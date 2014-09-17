@@ -6,7 +6,11 @@ Providers are interfaces for an specific [concern](http://en.wikipedia.org/wiki/
 * Managing the user interface (UserInterfaceProvider)
 * Managing authorization (AuthorizationProvider)
 * Managing paths (PathProvider)
-* Managing multi languages (LanguageProvider)<br>Most providers have a default implementation. For example: the DomainProvider interface has a DefaultDomainProvider implementation. <br><br>Depending on the type application that you are going to write, you need to use a specific provider implementation. For example there are different implementations of the UserInterfaceProvider for:<br><br>You could decide to write your own implementation of a [provider] interface (or extend an existing implementation) and plug it into the Introspect Framework using the [IntrospectInitializer].<br>
+* Managing multi languages (LanguageProvider)<br>Most providers have a default implementation. For example: the DomainProvider interface has a DefaultDomainProvider implementation. <br><br>Depending on the type application that you are going to write, you need to use a specific provider implementation. For example there are different implementations of the UserInterfaceProvider for:<br>
+* A command line application (CommandLineUserInterfaceProvider)
+* A desktop application  (SwingUserInterfaceProvider)
+* A mobile application (AndroidUserInterface)
+* A web application (VaadinUserInterface)<br>You could decide to write your own implementation of a [provider] interface (or extend an existing implementation) and plug it into the Introspect Framework using the [<br><br><br>IntrospectApplication<br> class.<br>
 
 ***
 [&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Initializing-the-framework)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-DomainProvider)
