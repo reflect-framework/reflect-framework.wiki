@@ -1,4 +1,4 @@
-[&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Lifecycle-of-modules)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Getting-Started-~-Integrated-Development-Environment(IDE))
+[&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Provider-Layer-~-LanguageProvider)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Getting-Started-~-Integrated-Development-Environment(IDE))
 ***
 This section is a how-to guide and explains all you need to know to create and deploy your own applications.<br><br>[Integrated Development Environment(IDE)](https://github.com/ntenhoeve/Introspect-Framework/wiki/Getting-Started-~-Integrated-Development-Environment(IDE))<br>
 [Create your domain object's](https://github.com/ntenhoeve/Introspect-Framework/wiki/Getting-Started-~-Create-your-domain-object's)<br>
@@ -17,4 +17,4 @@ This section is a how-to guide and explains all you need to know to create and d
 
 
 ***
-[&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Introspect-Framework-Concepts-~-Lifecycle-of-modules)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Getting-Started-~-Integrated-Development-Environment(IDE))
+[&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Provider-Layer-~-LanguageProvider)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Getting-Started-~-Integrated-Development-Environment(IDE))

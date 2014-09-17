@@ -1,0 +1,7 @@
+[&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-MultiLanguage)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Infrastructure-Layer-~-Infrastructure-objects)
+***
+The infrastructure Layer is also known as [data access layer](http://en.wikipedia.org/wiki/Data_access_layer), [persistence layer](http://en.wikipedia.org/wiki/Persistence_layer), logging, networking, and other services which are required to support the service or domain layer.<br>It provides generic technical capabilities that support the higher layers such as:<br>javadoc <br>[Infrastructure objects](https://github.com/ntenhoeve/Introspect-Framework/wiki/Infrastructure-Layer-~-Infrastructure-objects)<br>
+
+
+***
+[&lt;Previous](https://github.com/ntenhoeve/Introspect-Framework/wiki/Adding-object-behaviour-~-MultiLanguage)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Home&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Next&gt;](https://github.com/ntenhoeve/Introspect-Framework/wiki/Infrastructure-Layer-~-Infrastructure-objects)
