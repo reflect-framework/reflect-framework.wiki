@@ -1,1 +1,1 @@
-<A name="Demo's"><H1>Demo's</H1></A>  TODO <div id="wiki-footer" ><A href="08-Getting-Started">&lt;Previous</A>&sp;&sp;&sp;&sp;&sp;<A href="Home">&lt;Home&gt;</A>&sp;&sp;&sp;&sp;&sp;<A href="10-Downloads">Next&gt;</A></div>
+<A name="Demo's"><H1>Demo's</H1></A>  TODO <div style="border-style:solid;" ><A href="08-Getting-Started">&lt;Previous</A>&sp;&sp;&sp;&sp;&sp;<A href="Home">&lt;Home&gt;</A>&sp;&sp;&sp;&sp;&sp;<A href="10-Downloads">Next&gt;</A></div>
