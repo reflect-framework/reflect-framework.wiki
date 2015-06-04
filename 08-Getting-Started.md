@@ -1,4 +1,5 @@
 <A name="Getting Started"><H1>Getting Started</H1></A>
+ 
 
 
 This section is a how-to guide and explains all you need to know to create and deploy your own applications.
@@ -47,6 +48,8 @@ The Introspect user interface supports multi languages (see section on LanguageP
 (TODO youtube video)
 <A name="Reports"><H2>Reports</H2></A>
 (TODO youtube video)
+ 
+ 
 
 ---
 <A href="07-Object-behavior">&lt;Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home">&lt;Home&gt;</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="09-Demo's">Next&gt;</A>
