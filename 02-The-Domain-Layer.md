@@ -114,7 +114,7 @@
  
  Properties are a special type of class members and are an intermediate
  between <A href="http://en.wikipedia.org/wiki/Mutator_method">getter and setter
- methods</A> and a <A href="http://en.wikipedia.org/wiki/Field_(computer_science)">field</A>. The following 3 chapters will explain this in more detail:
+ methods</A> and a <A href="http://en.wikipedia.org/wiki/Field_(computer_science)">field</A>. The following 3 chapters will explain this in more detail.
  
  
  <H3>Getter methods</H3>
