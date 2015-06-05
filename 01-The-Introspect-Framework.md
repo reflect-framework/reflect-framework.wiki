@@ -94,13 +94,9 @@ Almost everyday new
  all user actions consisting, explicitly, of creating or retrieving domain
  objects and/or invoking <A href="http://en.wikipedia.org/wiki/Method_(computer_science)">methods</A> on
  those objects. This principle is also not unique to naked objects: it is just
- a specific interpretation of an &lt;a
- href="http://en.wikipedia.org/wiki/Object-oriented_user_interface"
- &gt;object-oriented user interface (OOUI).</LI>
+ a specific interpretation of an <A href="http://en.wikipedia.org/wiki/Object-oriented_user_interface">object-oriented user interface (OOUI)</A>.</LI>
  <LI>The user interface should be created 100% automatically from the
- definition of the domain objects. Introspect uses &lt;a
- href="http://en.wikipedia.org/wiki/Reflection_(computer_science)"
- &gt;reflection instead of code generation.</LI>
+ definition of the domain objects. Introspect uses <A href="http://en.wikipedia.org/wiki/Reflection_(computer_science)">reflection</A> instead of code generation.</LI>
  </UL>
  <H3>Provide a good structure for applications</H3>
  <UL>
