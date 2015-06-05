@@ -193,9 +193,8 @@
  <UL>
  <LI>No return value (void method): The <A>UserInterfaceController</A> will
  display a short message when the method has been executed</LI>
- <LI>&lt;a href=
- "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html"&gt;A
- primitive data type: The <A>UserInterfaceController</A> will display a
+ <LI><A href="null">A
+ primitive data type</A>: The <A>UserInterfaceController</A> will display a
  message dialog that displays the return value after the method is been
  executed</LI>
  <LI>A <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>: The <A>UserInterfaceController</A> displays the

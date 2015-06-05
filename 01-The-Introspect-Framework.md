@@ -86,9 +86,7 @@ Almost everyday new
  <LI>All <A href="http://en.wikipedia.org/wiki/Business_logic">business
  logic</A> should be encapsulated onto the <A href="http://en.wikipedia.org/wiki/Business_object_(computer_science)">domain
  objects</A>. This principle is not unique to naked objects: it is just a
- strong commitment to &lt;a href=
- "http://en.wikipedia.org/wiki/Encapsulation_%28object-oriented_programming%29"
- &gt;encapsulation.</LI>
+ strong commitment to <A href="null">encapsulation</A>.</LI>
  <LI>The <A href="http://en.wikipedia.org/wiki/User_interface">user
  interface</A> should be a direct representation of the domain objects, with
  all user actions consisting, explicitly, of creating or retrieving domain
@@ -121,9 +119,7 @@ Almost everyday new
  <LI>The Introspect framework should only be a few kilobytes in size.</LI>
  </UL>
  <H3>Simple to configure</H3> The Introspect framework has no configuration
- files (see &lt;a href=
- "http://www.martinfowler.com/articles/injection.html#CodeOrConfigurationFiles"
- &gt;&#8220;Code or configuration files&#8221; chapter in Martin Fowlers article for the
+ files (see <A href="null">&#8220;Code or configuration files&#8221;</A> chapter in Martin Fowlers article for the
  arguments why).<BR>
  <BR>
  There are 3 things that need to be configured:
@@ -150,9 +146,7 @@ Almost everyday new
 
  Introspect is an <A href="http://en.wikipedia.org/wiki/Open_source">open
  source</A> project under the <A href="http://en.wikipedia.org/wiki/GNU_Lesser_General_Public_License">GNU
- Lesser General Public License</A>. The license can be found &lt;a href=
- "https://github.com/ntenhoeve/Introspect-Framework/blob/master/LICENSE"
- &gt;here.
+ Lesser General Public License</A>. The license can be found <A href="null">here</A>.
  
  
  <A name=" Architecture of an introspect application"><H2> Architecture of an introspect application</H2></A> 
