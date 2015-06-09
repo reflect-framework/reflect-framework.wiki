@@ -45,31 +45,43 @@
  order. They basically describe the things that are important in your
  application.
  
- <H3>Construction</H3> The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
+ <H3>Construction</H3>
+ 
+ The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
  Object' (POJO)</A> can function as a domain object. In other words: a domain
  class does not have to inherit from any special class, nor implement any
  particular interface, nor have any specific attributes.
  
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can be created by different objects: By a
- <A>ServiceObjectActionMethod</A> such as CustomerService.createNewCustomer()
- By a <A href="02-The-Domain-Layer#action-methods">DomainObjectActionMethod</A> such as
- ShoppingCart.lineItemCreate(LineItem lineItem) By a <A>DomainContainer</A>
- such as domainContainer.getObject(Customer.class) By a
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> method such as OrderRepository.allOpenOrders()
- or ShoppingCartFactory.createForCustomer(Customer customer). <BR>
+
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can be created by different objects e.g.:
+ <UL>
+ <LI>By a <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A> such as
+ CustomerService.createNewCustomer() By a <A href="02-The-Domain-Layer#action-methods">DomainObjectActionMethod</A>
+ such as ShoppingCart.lineItemCreate(LineItem lineItem)</LI>
+ <LI>By a <A>DomainContainer</A> such as
+ domainContainer.getObject(Customer.class)</LI>
+ <LI>By a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> method such as
+ OrderRepository.allOpenOrders() or
+ ShoppingCartFactory.createForCustomer(Customer customer).</LI>
+ </UL>
  <BR>
  There are 2 ways to create new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s:
  <UL>
  <LI>Creating a new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> with the new keyword:<BR>
  In example: Order order=new OrderLine()</LI>
  <LI>Creating a domain object using Dependency Injection:<BR>
- Sometime you want a new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> to have references to other
+ Sometimes you want a new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> to have references to other
  objects (being other <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s or
- <A>Provider</A>Objects). In example: A Customer object needs a references to a
- ShoppingCartFactory. The Customer object can therefore be created by the
- <A>DomainContainer</A> with Customer customer=(Customer)
- domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s using dependency injection you need to:</LI>
+ <A>Provider</A>Objects). In example: A Customer object needs a references to
+ a ShoppingCartFactory object. The Customer object can therefore be created by
+ the <A>DomainContainer</A> with Customer customer=(Customer)
+ domainContainer.getObject(Customer.class). The ShopingCart object will
+ automatically be injected as a constructor parameter of the Customer class.
+ In order to create <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s using dependency injection you need
+ to:</LI>
  <UL>
+ <LI>Add the reference object as a parameter in the constructor and link it to
+ a private field, so that it can be used throughout the class. TODO what happens see above</LI>
  <LI>Override the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</A> method and
  return a list of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s that need to be created using
  Dependency Injection</LI>
@@ -79,8 +91,8 @@
  <A>ServiceContainer</A> (which is done by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>)</LI></UL></UL>
  
  
- <H3>Presentation</H3> An <A>UserInterfaceController</A> can display domain objects in 3
- ways:<BR>
+ <H3>Presentation</H3> An <A>UserInterfaceController</A> can display domain
+ objects in 3 ways:<BR>
  <UL>
  <LI>Domain object as form:<BR>
  <IMG src="ObjectAsForm.png"></LI>
@@ -239,7 +251,7 @@
  <UL>
  <LI>These <A>ActionMethod</A>s are displayed as menu options in a form tab
  that represents the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
- <LI>Example: an ShoppingCar object may have an <A>ActionMethod</A> such as
+ <LI>Examples: an ShoppingCar object may have an <A>ActionMethod</A> such as
  checkout().</LI>
  </UL>
  <H3>Action Methods for Domain Object Properties</H3>
@@ -253,10 +265,13 @@
  <LI>The name of the <A>ActionMethod</A> for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
  must begin with the name of the property, followed with a description of what
  is does.</LI>
- <LI>Example: an ShoppingCar object may have <A>ActionMethod</A> such as
- lineItemsAdd(LineItem lineItem) or lineItemsRemove(LineItem lineItem) or
- lineItemsRemoveAll().</LI>
+ <LI>Examples:
+ <UL>
+ <LI>A ShoppingCar object may have </LI></UL></LI>
+ <LI>A Customer object may have <A>ActionMethod</A> such as
+ adressMoveToNewAddress(Address new Address).</LI>
  </UL>
+ 
  
  
 
@@ -323,15 +338,6 @@
  behavior and presentation of actions methods, such as their display name,
  icon, visibility, enabled state, etc with help of annotations or behavior
  methods. See chapter on <A href="07-Object-behavior">ObjectBehavior</A>.
- 
- TODO: Domain objects and Action Methods on properties (to manipulate
- properties of type domainobject or collections) e.g.
- customer.moveToNewAddress(Address newAddress) or
- shoppingCart.addLineItem(LineItem item) TODO: Service objects and Action
- Methods: customerService.findCustomer(SearchCriteria),
- productSalesService.bestSellingProducts() See CQRS
- https://msdn.microsoft.com/en-us/library/ms978509.aspx or
- https://msdn.microsoft.com/en-us/library/ms954638.aspx)
   DomainLayer
  
   IntrospectArchitecture
