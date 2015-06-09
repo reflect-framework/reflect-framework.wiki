@@ -56,8 +56,8 @@
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can be created by different objects e.g.:
  <UL>
  <LI>By a <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A> such as
- CustomerService.createNewCustomer() By a <A href="02-The-Domain-Layer#action-methods">DomainObjectActionMethod</A>
- such as ShoppingCart.lineItemCreate(LineItem lineItem)</LI>
+ CustomerService.createNewCustomer()
+ <LI>By a <A href="02-The-Domain-Layer#action-methods">DomainObjectActionMethod</A></LI></LI>
  <LI>By a <A>DomainContainer</A> such as
  domainContainer.getObject(Customer.class)</LI>
  <LI>By a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> method such as
@@ -72,7 +72,7 @@
  <LI>Creating a domain object using Dependency Injection:<BR>
  Sometimes you want a new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> to have references to other
  objects (being other <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s or
- <A>Provider</A>Objects). In example: A Customer object needs a references to
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects). In example: A Customer object needs a references to
  a ShoppingCartFactory object. The Customer object can therefore be created by
  the <A>DomainContainer</A> with Customer customer=(Customer)
  domainContainer.getObject(Customer.class). The ShopingCart object will
@@ -91,7 +91,7 @@
  <A>ServiceContainer</A> (which is done by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>)</LI></UL></UL>
  
  
- <H3>Presentation</H3> An <A>UserInterfaceController</A> can display domain
+ <H3>Presentation</H3> An <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> can display domain
  objects in 3 ways:<BR>
  <UL>
  <LI>Domain object as form:<BR>
@@ -197,14 +197,14 @@
  <LI>A property does not need to have a field. The value can be a computation
  of fields of other properties (such as the fullName property in the example
  above), or maybe even a value from an <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> or a
- <A>Provider</A>.</LI>
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A>.</LI>
  <LI>Fields are commonly defined at the beginning of the class</LI>
  </UL>
  
  <H3>Property types</H3>
  Property types can be divided into 3 groups:
  <UL>
- <LI>Value property: A char, string, boolean, number, date, or other <A href="null">primitive data type</A>. The <A>UserInterfaceController</A> will display
+ <LI>Value property: A char, string, boolean, number, date, or other <A href="null">primitive data type</A>. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display
  these types as as a <A href="http://en.wikipedia.org/wiki/Text_box">textbox</A>. Assuming that the
  user is allowed to modify that property, they may enter the value by typing
  in text, which will be validated and formatted according to the value type.
@@ -212,14 +212,14 @@
  as a calendar-selector for a date field.</LI>
  <LI>Reference Property: A 'reference property' is one where the type is
  another <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. Reference properties are thus sometimes
- referred to as 'associations'. The <A>UserInterfaceController</A> will
+ referred to as 'associations'. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
  display a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> property as a <A href="http://en.wikipedia.org/wiki/Combo_box">combo-box</A>, containing the
  referenced object (as an icon and title). The button of the combo-box will
  open a <A href="http://en.wikipedia.org/wiki/Context_menu">context menu</A>,
  that contains <A>ActionMethod</A>s to manipulate the property value.</LI>
  <LI>Collection Property: A 'collection property' is a property that returns
  an collection of either value properties (<A href="null">primitive data type</A>) or reference properties (<A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s).
- The <A>UserInterfaceController</A> will display these types as a table. If
+ The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display these types as a table. If
  the user clicks on a row a <A href="http://en.wikipedia.org/wiki/Context_menu">context menu</A> opens,
  containing <A>ActionMethod</A>s to manipulate the property value. Note that
  you will need to annotate the getter method with a @<A>GenericReturnType</A>
@@ -239,8 +239,8 @@
 
  
  An action is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is
- displayed by the <A>UserInterfaceController</A> as a menu item. An Action
- method is invoked by the <A>UserInterfaceController</A> when the user clicks
+ displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An Action
+ method is invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when the user clicks
  on the menu item.
  
  <H3>Action Methods for Domain Objects</H3>
@@ -293,29 +293,29 @@
  <H3>Action method parameter</H3> An action method either has no parameter or
  a single parameter (must be a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type). If not, the
  Introspect Framework recognized a method as an Action method. <H3>Action
- method return value</H3> The <A>UserInterfaceController</A> renders the
+ method return value</H3> The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the
  output of a method, depending on type of the action method return value:
  <UL>
- <LI>No return value (void method): The <A>UserInterfaceController</A> will
+ <LI>No return value (void method): The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
  display a short message when the method has been executed</LI>
  <LI><A href="null">A
- primitive data type</A>: The <A>UserInterfaceController</A> will display a
+ primitive data type</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display a
  message dialog that displays the return value after the method is been
  executed</LI>
- <LI>A <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>: The <A>UserInterfaceController</A> displays the
+ <LI>A <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
  domain object in a form on a new tab.</LI>
  <LI>A <A href="http://en.wikipedia.org/wiki/Java_collections_framework">collection</A>
- of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s: The <A>UserInterfaceController</A> displays the
+ of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
  domain objects in table on a new tab. Note that you will need to annotate the
  Action method with a @<A>GenericReturnType</A> annotation in which you need
  to define the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type.</LI>
- <LI>A URI: The <A>UserInterfaceController</A> displays the contents of the
+ <LI>A URI: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the contents of the
  URI on a new tab.</LI>
- <LI>A <A>DownloadStream</A>: The <A>UserInterfaceController</A> will open a
+ <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
  "Save as" dialog" so that the file can be down loaded.</LI>
  </UL>
  <H3>Action execution modes</H3> <A>ActionMethod</A>s can be annotated, so
- that the <A>UserInterfaceController</A> know how the <A>ActionMethod</A>
+ that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> know how the <A>ActionMethod</A>
  needs to be invoked after the user has clicked on the corresponding menu
  item.
  <UL>
@@ -323,12 +323,12 @@
  ): executes the method directly without user intervention</LI>
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</A>): the
- <A>UserInterfaceController</A> opens a confirmation dialog. The method is
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a confirmation dialog. The method is
  executed after the user has confirmed by the user. The method is NOT executed
  when the user cancels the confirmation dialog.</LI>
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</A>): the
- <A>UserInterfaceController</A> opens a form on a new tab, so that the user
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a form on a new tab, so that the user
  can modify (edit) the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. The method is executed with the
  edited <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as the method parameter, when the user clicks the
  confirmation button on the button bar. The method is NOT executed when the

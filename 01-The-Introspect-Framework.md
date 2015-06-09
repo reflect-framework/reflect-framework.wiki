@@ -111,7 +111,7 @@ Almost everyday new
  (such as <A href="http://en.wikipedia.org/wiki/Spring_Framework">Spring</A>,
  <A href="http://en.wikipedia.org/wiki/Google_Guice">Guice</A> or <A href="http://picocontainer.codehaus.org/">Pico container</A>) or visa versa.</LI>
  <LI>The introspect framework exists of a few basic interfaces like
- <A>UserInterfaceController</A> and <A>Provider</A>s that can have multiple
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and <A href="05-The-Provider-Layer#provider-objects">Provider</A>s that can have multiple
  different implementations.</LI>
  </UL>
  <H3>Lightweight</H3>
@@ -124,8 +124,8 @@ Almost everyday new
  <BR>
  There are 3 things that need to be configured:
  <UL>
- <LI>Which implementations of the <A>UserInterfaceController</A> and
- <A>Provider</A>'s are going to be used by the framework.</LI>
+ <LI>Which implementations of the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s are going to be used by the framework.</LI>
  <LI>Which <A href="03-The-Service-Layer#service-objects">ServiceObject</A> classes and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>
  classes are going to be used by the framework.</LI>
  <LI>The <A>Behavior</A> of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s and <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
@@ -228,7 +228,7 @@ Almost everyday new
  linking the new objects to other objects within the same layer or objects in
  the lower layers:
  <UL>
- <LI><A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>: <A>UserInterfaceController</A> object is
+ <LI><A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>: <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> object is
  managed by a <A>UserInterfaceContainer</A>. The
  <A>UserInterfaceContainer</A> knows the <A>ServiceContainer</A></LI>
  <LI><A href="03-The-Service-Layer">ServiceLayer</A>: <A href="03-The-Service-Layer#service-objects">ServiceObject</A>'s are managed by a
@@ -240,7 +240,7 @@ Almost everyday new
  <LI><A href="04-The-Infrastructure-Layer">InfrastructureLayer</A>: <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s are managed
  by a <A>InfrastructureContainer</A>. The <A>DomainContainer</A> knows the
  <A>ProviderContainer</A></LI>
- <LI><A href="05-The-Provider-Layer">ProviderLayer</A>: <A>Provider</A> object's are managed by a
+ <LI><A href="05-The-Provider-Layer">ProviderLayer</A>: <A href="05-The-Provider-Layer#provider-objects">Provider</A> object's are managed by a
  <A>ProviderContainer</A>.</LI>
  </UL>
  
@@ -259,7 +259,7 @@ Almost everyday new
  <UL>
  <LI>It provides the name, icon and description of the application (see object behavior)</LI>
  <LI>It provides the location of the distribution package (jar, war)</LI>
- <LI>It provides the <A>Provider</A> types, needed for the application. Each application type (commandline, swing, vaadin) requires different implementations of the providers</LI>
+ <LI>It provides the <A href="05-The-Provider-Layer#provider-objects">Provider</A> types, needed for the application. Each application type (commandline, swing, vaadin) requires different implementations of the providers</LI>
  <LI>It provides a list of <A href="03-The-Service-Layer#service-objects">ServiceObject</A> types, that basically provide the actionable/menu items</LI>
  <LI>It provides a list of <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> types, that basically communicate to the outside world (i.e. data base access objects, email clients, soap clients, etc)</LI>
  </UL>

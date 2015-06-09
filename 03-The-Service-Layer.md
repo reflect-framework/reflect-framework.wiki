@@ -24,7 +24,7 @@
  <BR>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are placed in the <A href="03-The-Service-Layer">ServiceLayer</A><BR>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s contain methods that basically represent the main menu
- items in <A>UserInterfaceController</A> <BR>
+ items in <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> <BR>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are normally named to the
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s that they service (e.g. CustomerService).
  
@@ -64,7 +64,7 @@ TODO: Service objects need to be registred to the <A href="01-The-Introspect-Fra
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are created by the <A>ServiceContainer</A>. TODO how objects are created with Dependency Injection by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>:<BR>
  
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s can have references to other objects (being other <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s, <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s or
- <A>Provider</A> objects). In example: TODO: A Customer object needs a references to
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A> objects). In example: TODO: A Customer object needs a references to
  a ShoppingCartFactory object. The Customer object can therefore be created by
  the <A>DomainContainer</A> with Customer customer=(Customer)
  domainContainer.getObject(Customer.class). The ShopingCart object will
@@ -90,8 +90,8 @@ TODO: Service objects need to be registred to the <A href="01-The-Introspect-Fra
 
  
  An action is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is
- displayed by the <A>UserInterfaceController</A> as a menu item. An Action
- method is invoked by the <A>UserInterfaceController</A> when the user clicks
+ displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An Action
+ method is invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when the user clicks
  on the menu item.
  
  <H3>Action Methods for Service Objects</H3>
@@ -99,7 +99,7 @@ TODO: Service objects need to be registred to the <A href="01-The-Introspect-Fra
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s always have one ore more <A>ActionMethod</A>s.
  
  <UL>
- <LI>These <A>ActionMethod</A>s are displayed by the <A>UserInterfaceController</A> as menu options in the main menu or in a form tab
+ <LI>These <A>ActionMethod</A>s are displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as menu options in the main menu or in a form tab
  that represents the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
  <LI>Examples: an CustomerService object may have an <A>ActionMethod</A> such as
  findCustomer(CustomerSearchArgument searchArgument).</LI>
@@ -129,29 +129,29 @@ TODO: Service objects need to be registred to the <A href="01-The-Introspect-Fra
  <H3>Action method parameter</H3> An action method either has no parameter or
  a single parameter (must be a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type). If not, the
  Introspect Framework recognized a method as an Action method. <H3>Action
- method return value</H3> The <A>UserInterfaceController</A> renders the
+ method return value</H3> The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the
  output of a method, depending on type of the action method return value:
  <UL>
- <LI>No return value (void method): The <A>UserInterfaceController</A> will
+ <LI>No return value (void method): The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
  display a short message when the method has been executed</LI>
  <LI><A href="null">A
- primitive data type</A>: The <A>UserInterfaceController</A> will display a
+ primitive data type</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display a
  message dialog that displays the return value after the method is been
  executed</LI>
- <LI>A <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>: The <A>UserInterfaceController</A> displays the
+ <LI>A <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
  domain object in a form on a new tab.</LI>
  <LI>A <A href="http://en.wikipedia.org/wiki/Java_collections_framework">collection</A>
- of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s: The <A>UserInterfaceController</A> displays the
+ of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
  domain objects in table on a new tab. Note that you will need to annotate the
  Action method with a @<A>GenericReturnType</A> annotation in which you need
  to define the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type.</LI>
- <LI>A URI: The <A>UserInterfaceController</A> displays the contents of the
+ <LI>A URI: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the contents of the
  URI on a new tab.</LI>
- <LI>A <A>DownloadStream</A>: The <A>UserInterfaceController</A> will open a
+ <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
  "Save as" dialog" so that the file can be down loaded.</LI>
  </UL>
  <H3>Action execution modes</H3> <A>ActionMethod</A>s can be annotated, so
- that the <A>UserInterfaceController</A> know how the <A>ActionMethod</A>
+ that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> know how the <A>ActionMethod</A>
  needs to be invoked after the user has clicked on the corresponding menu
  item.
  <UL>
@@ -159,12 +159,12 @@ TODO: Service objects need to be registred to the <A href="01-The-Introspect-Fra
  ): executes the method directly without user intervention</LI>
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</A>): the
- <A>UserInterfaceController</A> opens a confirmation dialog. The method is
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a confirmation dialog. The method is
  executed after the user has confirmed by the user. The method is NOT executed
  when the user cancels the confirmation dialog.</LI>
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</A>): the
- <A>UserInterfaceController</A> opens a form on a new tab, so that the user
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a form on a new tab, so that the user
  can modify (edit) the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. The method is executed with the
  edited <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as the method parameter, when the user clicks the
  confirmation button on the button bar. The method is NOT executed when the
