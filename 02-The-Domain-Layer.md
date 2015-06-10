@@ -34,10 +34,9 @@
  <BR>
  Domain objects contain:
  <UL>
- <LI><A href="http://en.wikipedia.org/wiki/Property_(programming)">Properties</A>:
- that represent specific information within a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></LI>
- <LI>Methods: that either represent a <A href="02-The-Domain-Layer#action-methods">DomainObjectActionMethod</A>s or
- define <A href="07-Object-behavior">ObjectBehavior</A></LI>
+ <LI>Getter and setter methods (and possible fields): that define <A href="http://en.wikipedia.org/wiki/Property_(programming)">properties</A></LI>
+ <LI><A href="02-The-Domain-Layer#action-methods">DomainObjectActionMethod</A>s: that define user actions</LI>
+ <LI>Methods: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
  <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
  </UL>
  
@@ -81,7 +80,8 @@
  to:</LI>
  <UL>
  <LI>Add the reference object as a parameter in the constructor and link it to
- a private field, so that it can be used throughout the class. TODO what happens see above</LI>
+ a private field, so that it can be used throughout the class. TODO what
+ happens see above</LI>
  <LI>Override the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</A> method and
  return a list of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s that need to be created using
  Dependency Injection</LI>
