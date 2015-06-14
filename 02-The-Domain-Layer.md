@@ -278,7 +278,7 @@
  <H3>Action Methods Convention</H3>
  
  Any method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
- Action method, provided that it complies with the following:
+ Action method, provided that it complies with the following convention:
  
  <UL>
  <LI>The method has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> parameter</LI>
@@ -290,11 +290,16 @@
  <LI>The method is NOT static</LI>
  </UL>
  
- <H3>Action method parameter</H3> An action method either has no parameter or
- a single parameter (must be a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type). If not, the
- Introspect Framework recognized a method as an Action method. <H3>Action
- method return value</H3> The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the
- output of a method, depending on type of the action method return value:
+ <H3>Action method parameter</H3>
+ 
+ An action method either has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as
+ a parameter. If not, the Introspect Framework will not recognize a method as
+ an <A>ActionMethod</A>.
+ 
+ <H3>Action method return value</H3>
+ 
+ The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the output of a method, depending
+ on type of the action method return value:
  <UL>
  <LI>No return value (void method): The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
  display a short message when the method has been executed</LI>
@@ -314,6 +319,7 @@
  <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
  "Save as" dialog" so that the file can be down loaded.</LI>
  </UL>
+ 
  <H3>Action execution modes</H3> <A>ActionMethod</A>s can be annotated, so
  that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> know how the <A>ActionMethod</A>
  needs to be invoked after the user has clicked on the corresponding menu
