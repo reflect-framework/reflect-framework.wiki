@@ -45,12 +45,12 @@
  application.
  
  <H3>Construction</H3>
- 
+ <P>
  The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
  Object' (POJO)</A> can function as a domain object. In other words: a domain
  class does not have to inherit from any special class, nor implement any
  particular interface, nor have any specific attributes.
- 
+ </P>
 
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can be created by different objects e.g.:
  <UL>
@@ -156,12 +156,12 @@
  
 ```
  
- 
+ <P>
  Properties are a special type of class members and are an intermediate
  between <A href="http://en.wikipedia.org/wiki/Mutator_method">getter and
  setter methods</A> and a <A href="http://en.wikipedia.org/wiki/Field_(computer_science)">field</A>. The
  following 3 chapters will explain this in more detail.
- 
+ <P>
  
  <H3>Getter methods</H3>
  <UL>
@@ -233,21 +233,23 @@
  <H3>Property behavior</H3>
  You can specify certain things about both the behavior and presentation of
  properties by adding specific attributes or methods. See chapter
- <A href="07-Object-behavior">ObjectBehavior</A>.
+ <A href="07-Object-behavior">ObjectBehavior</A>. nilsth
+
+ </P></P>
  
  <A name="Action Methods"><H2>Action Methods</H2></A> 
 
- 
+ <P>
  An action is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is
  displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An Action
  method is invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when the user clicks
  on the menu item.
- 
+ </P>
  <H3>Action Methods for Domain Objects</H3>
- 
+ <P>
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have <A>ActionMethod</A>s that to do something with
  or for the given <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.
- 
+ </P>
  <UL>
  <LI>These <A>ActionMethod</A>s are displayed as menu options in a form tab
  that represents the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
@@ -255,7 +257,7 @@
  checkout().</LI>
  </UL>
  <H3>Action Methods for Domain Object Properties</H3>
- 
+ <P>
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have <A>ActionMethod</A>s to do something with the
  value of a property (e.g. manipulate it).
  <UL>
@@ -273,13 +275,14 @@
  </UL>
  
  
+ </P>
  
 
  <H3>Action Methods Convention</H3>
- 
+ <P>
  Any method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
  Action method, provided that it complies with the following convention:
- 
+ </P>
  <UL>
  <LI>The method has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> parameter</LI>
  <LI>Its return type (if any) are types recognized by the Introspect framework
@@ -291,13 +294,13 @@
  </UL>
  
  <H3>Action method parameter</H3>
- 
+ <P>
  An action method either has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as
  a parameter. If not, the Introspect Framework will not recognize a method as
  an <A>ActionMethod</A>.
- 
+ </P>
  <H3>Action method return value</H3>
- 
+ <P>
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the output of a method, depending
  on type of the action method return value:
  <UL>
@@ -319,7 +322,7 @@
  <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
  "Save as" dialog" so that the file can be down loaded.</LI>
  </UL>
- 
+ </P>
  <H3>Action execution modes</H3> <A>ActionMethod</A>s can be annotated, so
  that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> know how the <A>ActionMethod</A>
  needs to be invoked after the user has clicked on the corresponding menu

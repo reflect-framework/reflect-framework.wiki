@@ -200,17 +200,17 @@ Almost everyday new
  <A name="Dependency Injection"><H2>Dependency Injection</H2></A> 
  
 
- 
+ <P>
  The <A href="01-The-Introspect-Framework">IntrospectFramework</A> is a dependency injection framework and
  consists of several <A href="http://en.wikipedia.org/wiki/Dependency_injection">dependency
  injection</A> containers called <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A>s.
- 
- 
+ </P>
+ <P>
  Please read <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin
  Fowler</A>'s easy to read <A href="http://martinfowler.com/articles/injection.html">article</A> in which
  he explains the basics dependency injection.
- 
- 
+ </P>
+ <P>
  Each <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> is responsible for:
  <UL>
  <LI>Creating new instances of types that are registered to a
@@ -220,8 +220,8 @@ Almost everyday new
  <LI>Caching these new instances, if we only need one instance (like a
  singleton)</LI>
  </UL>
- 
- 
+ </P>
+ <P>
  The <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A> consists of several layers. Each layer has
  its own <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that is responsible for creating new
  objects (and cashing them when needed) within that layer and if needed
@@ -243,13 +243,13 @@ Almost everyday new
  <LI><A href="05-The-Provider-Layer">ProviderLayer</A>: <A href="05-The-Provider-Layer#provider-objects">Provider</A> object's are managed by a
  <A>ProviderContainer</A>.</LI>
  </UL>
- 
- 
+ </P>
+ <P>
  The <A href="01-The-Introspect-Framework">IntrospectFramework</A> favours constructor injection (see <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</A>'s easy to
  read <A href="http://martinfowler.com/articles/injection.html">article</A>
  for the arguments why).
  TODO add example IntrospectArchitecture
-  
+ </P> 
    
  <A name="The Introspect Application"><H2>The Introspect Application</H2></A> 
  
@@ -270,8 +270,8 @@ Almost everyday new
  <A name="Starting a new Introspect Project"><H2>Starting a new Introspect Project</H2></A> 
  
 
- How you create a new Introspect application depends on the type of application type that you want to create.
- First select the type of application you want to create. Then look up the corresponding paragraph in the <A href="08-Getting-Started">IntrospectGettingStarted</A> chapter. There you will learn how to create a java project that contains an application class that extends the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> class. This class will initialize and start the <A href="01-The-Introspect-Framework">IntrospectFramework</A>. This class also contains methods that you need to implement to provide the <A href="03-The-Service-Layer#service-objects">ServiceObject</A> classes and <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> classes that are required in the application.
+ <P>How you create a new Introspect application depends on the type of application type that you want to create.</P>
+ <P>First select the type of application you want to create. Then look up the corresponding paragraph in the <A href="08-Getting-Started">IntrospectGettingStarted</A> chapter. There you will learn how to create a java project that contains an application class that extends the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> class. This class will initialize and start the <A href="01-The-Introspect-Framework">IntrospectFramework</A>. This class also contains methods that you need to implement to provide the <A href="03-The-Service-Layer#service-objects">ServiceObject</A> classes and <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> classes that are required in the application.</P>
  
  
  

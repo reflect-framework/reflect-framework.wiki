@@ -1,30 +1,30 @@
 <A name="The Service Layer"><H1>The Service Layer</H1></A>
  
 
- 
+ <P>
  The <A href="03-The-Service-Layer">ServiceLayer</A> (sometimes also called application layer) defines
  what the software is supposed to do. It is called upon by the
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and redirects the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and
  <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s to work out the complicated stuff.
- 
+ </P>
  <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that represents
  the <A href="03-The-Service-Layer">ServiceLayer</A> and holds and manages <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s.<BR>
  
- 
+ <P>
  Note that this layer is a middle layer: the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s have no
- knowledge of the <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> , the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s know
+ knowledge of the <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>, the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s know
  the objects in the lower layers but not visa versa!
- 
+ </P>
  <A name="Service Objects"><H2>Service Objects</H2></A> 
 
- 
+ <P>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s contain <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s that are
  displayed and invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>.
  <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s create or retrieve <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s
  where the user does not have an existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> to navigate
  from.
- 
- 
+ </P>
+ <P>
  The <A href="03-The-Service-Layer">ServiceLayer</A> needs to be kept thin (see Martin Fowlers article on
  the <A href="http://martinfowler.com/bliki/AnemicDomainModel.html">Anemic
  Domain Model</A> <A href="http://en.wikipedia.org/wiki/Anti-pattern">anti-pattern</A>). Therefore
@@ -35,8 +35,8 @@
  such as <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s, changes are that the business logic and
  validation logic will be scattered over different locations, making extending
  or de-buging code difficult and expensive.
- 
- 
+ </P>
+ <P>
  A web shop example:
  <UL>
  <LI>The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> class calls the
@@ -47,22 +47,22 @@
  <LI>This method will return a list of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s that meet the
  search criteria</LI>
  </UL>
- 
- 
+ </P>
+ <P>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s do not have state and therefore do not have properties
  (no getter and setter methods). To me a <A href="03-The-Service-Layer#service-objects">ServiceObject</A> with state is a
- good indicator for a <A href="http://en.wikipedia.org/wiki/Code_smell">code-smell</A>, which you can
+ good indicator of a <A href="http://en.wikipedia.org/wiki/Code_smell">code-smell</A>, which you can
  solve by moving the <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s that share state
  (fields) to an new or existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.
- 
- 
+ </P>
+ <P>
  Service objects contain:
  <UL>
  <LI><A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s: that define user actions</LI>
  <LI>Methods: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
  <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
  </UL>
- 
+ </P>
  
  
  <H3>Naming</H3> <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are normally named to the
@@ -70,12 +70,12 @@
  etc).
  
  <H3>Construction</H3>
- 
+ <P>
  The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
  Object' (POJO)</A> can function as a <A href="03-The-Service-Layer#service-objects">ServiceObject</A>. In other words: a
  service class does not have to inherit from any special class, nor implement
  any particular interface, nor have any specific attributes.
- 
+ </P>
 
  TODO: Service objects need to be registred to the
  <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</A> method
@@ -118,16 +118,16 @@
  <H3>Presentation</H3> TODO menu items <BR>
  <A name="Action Methods"><H2>Action Methods</H2></A> 
 
- 
+ <P>
  An action is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is
  displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An Action
  method is invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when the user clicks
  on the menu item.
- 
+ </P>
  <H3>Action Methods for Service Objects</H3>
- 
+ <P>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s always have one ore more <A>ActionMethod</A>s.
- 
+ </P>
  <UL>
  <LI>These <A>ActionMethod</A>s are displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as menu options in the main menu or in a form tab
  that represents the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
@@ -135,17 +135,17 @@
  findCustomer(CustomerSearchArgument searchArgument).</LI>
  </UL>
  
- 
+ <P>
  Note that business logic should be placed in <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and therefore have no place in <A>ActionMethod</A>s in service objects! <A>ActionMethod</A>s in service objects should only give access to  
- 
+ </P>
  
  
 
  <H3>Action Methods Convention</H3>
- 
+ <P>
  Any method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
  Action method, provided that it complies with the following convention:
- 
+ </P>
  <UL>
  <LI>The method has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> parameter</LI>
  <LI>Its return type (if any) are types recognized by the Introspect framework
@@ -157,13 +157,13 @@
  </UL>
  
  <H3>Action method parameter</H3>
- 
+ <P>
  An action method either has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as
  a parameter. If not, the Introspect Framework will not recognize a method as
  an <A>ActionMethod</A>.
- 
+ </P>
  <H3>Action method return value</H3>
- 
+ <P>
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the output of a method, depending
  on type of the action method return value:
  <UL>
@@ -185,7 +185,7 @@
  <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
  "Save as" dialog" so that the file can be down loaded.</LI>
  </UL>
- 
+ </P>
  <H3>Action execution modes</H3> <A>ActionMethod</A>s can be annotated, so
  that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> know how the <A>ActionMethod</A>
  needs to be invoked after the user has clicked on the corresponding menu
