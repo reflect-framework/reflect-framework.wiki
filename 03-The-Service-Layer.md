@@ -2,24 +2,32 @@
  
 
  <P>
- The <A href="03-The-Service-Layer">ServiceLayer</A> (sometimes also called application layer) defines
- what the software is supposed to do. It is called upon by the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and redirects the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s to work out the complicated stuff.
+ The <A href="03-The-Service-Layer">ServiceLayer</A> (sometimes also called <A href="application layer">application layer</A>) defines what the software is
+ supposed to do. It is called upon by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and
+ redirects the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s to work
+ out the complicated stuff.
  </P>
- <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that represents
- the <A href="03-The-Service-Layer">ServiceLayer</A> and holds and manages <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s.<BR>
- 
  <P>
- Note that this layer is a middle layer: the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s have no
- knowledge of the <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>, the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s know
- the objects in the lower layers but not visa versa!
+ The <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
+ represents the <A href="03-The-Service-Layer">ServiceLayer</A> and holds and manages
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s.<BR>
+ </P>
+ <P>
+ Note that the <A href="03-The-Service-Layer">ServiceLayer</A> is a middle layer:
+ <UL>
+ <LI>
+ The <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s have NO references to objects in the
+ <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A></LI>
+ <LI>The <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s may have references to the objects in the
+ lower layers but not visa versa!</LI>
+ </UL>
  </P>
  <A name="Service Objects"><H2>Service Objects</H2></A> 
 
  <P>
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s contain <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s that are
- displayed and invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>.
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s contain <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s. The
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays these methods as menu items and
+ invokes these methods once a user clicks on the menu item.
  <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s create or retrieve <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s
  where the user does not have an existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> to navigate
  from.

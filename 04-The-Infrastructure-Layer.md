@@ -1,36 +1,77 @@
 <A name="The Infrastructure Layer"><H1>The Infrastructure Layer</H1></A>
  
 
- The <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> is part if the <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>. <BR>
- The <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> is also know as:
- <UL><LI><A href="http://en.wikipedia.org/wiki/Data_access_layer">Data access layer</A></LI>
- <LI><A href="http://en.wikipedia.org/wiki/Persistence_layer">Persistence layer</A></LI>
+ <P>
+ The <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> contains <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s that
+ provide generic technical capabilities to support the higher layers.
+ </P>
+ <P> The <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> is also know as:
+ <UL>
+ <LI><A href="http://en.wikipedia.org/wiki/Data_access_layer">Data access
+ layer</A></LI>
+ <LI><A href="http://en.wikipedia.org/wiki/Persistence_layer">Persistence
+ layer</A></LI>
  <LI>Logging Layer</LI>
  <LI>Networking Layer</LI>
- <LI>And other services which are required to support the <A href="03-The-Service-Layer">ServiceLayer</A> or <A href="02-The-Domain-Layer">DomainLayer</A></LI> 
+ <LI>And other services which are required to support the <A href="03-The-Service-Layer">ServiceLayer</A>
+ or <A href="02-The-Domain-Layer">DomainLayer</A></LI>
  </UL>
- The <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> contains <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s that provide generic technical capabilities to support the higher layers (see <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>)<BR>
- The <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> is implemented by the <A>InfrastructureContainer</A><BR>
- Note that this layer is the bottom layer, which means that objects in the upper layers may know the objects in this layer but not visa versa! See <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>
- 
- <A name="Infrastructure Objects"><H2>Infrastructure Objects</H2></A>
- 
+ </P>
+ <P>
+ The <A>InfrastructureContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
+ represents the <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> and holds and manages
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s.<BR>
+ </P>
 
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s do not need to implement any interface or
- superclass.<BR>
- <BR>
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s are placed in the <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A>
- and provide technical capabilities for the higher layers, such as:
+ Note that the <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> is a middle layer (see
+ <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>):
  <UL>
- <LI>Communicating with an database (classes are named ...Repository, i.e:
- CustomerRepository, OrderRepository, etc)</LI>
- <LI>Communicating with an other system (classes are named ...Client, i.e:
- EmailClient, GoogleMapsClient, SOAPClient, etc)</LI>
- <LI>Logging (classes are named ...Logger)</LI>
- <LI>Creating value object (classes are named ...Factory, i.e: ReportFactory,
- etc)</LI>
+ <LI>
+ The <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s have NO references to objects in the upper
+ <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>, <A href="03-The-Service-Layer">ServiceLayer</A> nor <A href="02-The-Domain-Layer">DomainLayer</A></LI>
+ <LI>The <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s may have references to the objects in
+ the lower <A href="05-The-Provider-Layer">ProviderLayer</A> but not visa versa!</LI>
  </UL>
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s can be new classes that are being developed, classes in an existing application, or existing <A>Introspect</A> classes or <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s from other open source projects
+ <A name="Infrastructure Objects"><H2>Infrastructure Objects</H2></A> 
+
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s 
+ provide generic technical capabilities to support the higher layers. <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s are often <A href="https://en.wikipedia.org/wiki/Utility_class">utility classes</A> (e.g. logging), or often communicate with other systems (such as databases, mail servers, SOAP servers, etc) or create objects (<A href="https://en.wikipedia.org/wiki/Factory_(object-oriented_programming)">factory classes</A>).  
+ <BR>
+ <H3>Naming</H3> The name of an <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s depends on what
+ it does. It is common practice to use the following naming:
+ <UL>
+ <LI>Communicating with an database:<BR>
+ classes are named ...Repository<BR>
+ e.g.: CustomerRepository, OrderRepository, etc)</LI>
+ <LI>Communicating with an other system:<BR>
+ classes are named ...Client<BR>
+ e.g.: EmailClient, GoogleMapsClient, SOAPClient, etc)</LI>
+ <LI>Logging:<BR>
+ classes are named ...Logger</LI>
+ <LI>Creating objects:<BR>
+ classes are named ...Factory<BR>
+ e.g.: ReportFactory, etc</LI>
+ </UL>
+ <H3>Construction</H3>
+ <P>
+ The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
+ Object' (POJO)</A> can function as a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>. In other
+ words: a service class does not have to inherit from any special class, nor
+ implement any particular interface, nor have any specific attributes.
+ </P>
+ <P>
+ You can:
+ <UL>
+ <LI>
+ write new <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s.</LI>
+ <LI>reuse <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s from existing projects</LI>
+ <LI>use or extend one of the <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s of one of the
+ <A>Introspect</A>Infrastructure projects. Open the type hierarchy of the <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>, to see all these convenience classes</LI>
+ <LI>or use or extend <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s from other (open source)
+ projects</LI>
+ </UL>
+ TODO dependency injection
+ </P>
 
  
  
