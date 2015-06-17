@@ -13,13 +13,14 @@
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s.<BR>
  </P>
  <P>
- Note that the <A href="03-The-Service-Layer">ServiceLayer</A> is a middle layer:
+ Note that the <A href="03-The-Service-Layer">ServiceLayer</A> is a middle layer(see
+ <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>):
  <UL>
  <LI>
  The <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s have NO references to objects in the
  <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A></LI>
  <LI>The <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s may have references to the objects in the
- lower layers but not visa versa!</LI>
+ lower <A href="02-The-Domain-Layer">DomainLayer</A>, <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> and <A href="05-The-Provider-Layer">ProviderLayer</A>, but not visa versa!</LI>
  </UL>
  </P>
  <A name="Service Objects"><H2>Service Objects</H2></A> 
@@ -33,16 +34,20 @@
  from.
  </P>
  <P>
- The <A href="03-The-Service-Layer">ServiceLayer</A> needs to be kept thin (see Martin Fowlers article on
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s basically provides the user (via the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>) access to <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, so that the
+ user (via the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>) can work on them.
+ </P>
+ <P>
+ <A href="https://en.wikipedia.org/?title=Object-oriented_programming"> Object
+ Orientated Programming</A> favors to put business logic and the validation
+ logic into the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s (and sometimes
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s) as much as possible.
+ <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s should therefore not contain business
+ logic or validation logic, but delegate the work to collaborations of
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>, in order to prevent
  the <A href="http://martinfowler.com/bliki/AnemicDomainModel.html">Anemic
- Domain Model</A> <A href="http://en.wikipedia.org/wiki/Anti-pattern">anti-pattern</A>). Therefore
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s should not contain business rules/logic or validation
- rules/logic, but delegate work to collaborations of domain objects in the
- next layer down. Business logic and validation logic should be placed in
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s as much as possible. If you put them in other places,
- such as <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s, changes are that the business logic and
- validation logic will be scattered over different locations, making extending
- or de-buging code difficult and expensive.
+ Domain Model</A> - <A href="http://en.wikipedia.org/wiki/Anti-pattern">anti-pattern</A>.
  </P>
  <P>
  A web shop example:
@@ -57,11 +62,13 @@
  </UL>
  </P>
  <P>
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s do not have state and therefore do not have properties
- (no getter and setter methods). To me a <A href="03-The-Service-Layer#service-objects">ServiceObject</A> with state is a
- good indicator of a <A href="http://en.wikipedia.org/wiki/Code_smell">code-smell</A>, which you can
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s do not need state and do not have properties (no
+ getter and setter methods), because <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s only
+ delegate the work to collaborations of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s. My personal opinion is that a
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A> with state is a <A href="http://en.wikipedia.org/wiki/Code_smell">code-smell</A>, which you can
  solve by moving the <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s that share state
- (fields) to an new or existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.
+ (fields) to an new or existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s.
  </P>
  <P>
  Service objects contain:
@@ -71,6 +78,7 @@
  <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
  </UL>
  </P>
+ 
  
  
  <H3>Naming</H3> <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are normally named to the
@@ -137,15 +145,26 @@
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s always have one ore more <A>ActionMethod</A>s.
  </P>
  <UL>
- <LI>These <A>ActionMethod</A>s are displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as menu options in the main menu or in a form tab
- that represents the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
- <LI>Examples: an CustomerService object may have an <A>ActionMethod</A> such as
- findCustomer(CustomerSearchArgument searchArgument).</LI>
+ <LI>These <A>ActionMethod</A>s are displayed by the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as menu options in the main menu or in a form
+ tab that represents the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
+ <LI>Examples: an CustomerService object may have an <A>ActionMethod</A> such
+ as findCustomer(CustomerSearchArgument searchArgument).</LI>
  </UL>
  
  <P>
- Note that business logic should be placed in <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and therefore have no place in <A>ActionMethod</A>s in service objects! <A>ActionMethod</A>s in service objects should only give access to  
+ <A href="https://en.wikipedia.org/?title=Object-oriented_programming"> Object
+ Orientated Programming</A> favors to put business logic and the validation
+ logic into the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s (and sometimes
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s) as much as possible.
+ <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s should therefore not contain business
+ logic or validation logic, but delegate the work to collaborations of
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>, in order to prevent
+ the <A href="http://martinfowler.com/bliki/AnemicDomainModel.html">Anemic
+ Domain Model</A> - <A href="http://en.wikipedia.org/wiki/Anti-pattern">anti-pattern</A>.
  </P>
+ 
+ 
  
  
 
@@ -163,7 +182,16 @@
  <LI>The method is public (not private)</LI>
  <LI>The method is NOT static</LI>
  </UL>
- 
+ <H3>Action method names</H3>
+ <P>
+ The name of an <A>ActionMethod</A> should describe the action and match the
+ <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
+ Language</A> (in terms understood by both users and developers). Keep in mind
+ that the goal of a user is almost never to create, update or delete objects.
+ Method names like: createPerson, updatePerson and removePerson should
+ therefore be avoided where possible. Method names like registerNewBirth,
+ registerMarriage, registerPersonDeceased would be better names.
+ </P>
  <H3>Action method parameter</H3>
  <P>
  An action method either has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as
@@ -195,7 +223,7 @@
  </UL>
  </P>
  <H3>Action execution modes</H3> <A>ActionMethod</A>s can be annotated, so
- that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> know how the <A>ActionMethod</A>
+ that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> knows how the <A>ActionMethod</A>
  needs to be invoked after the user has clicked on the corresponding menu
  item.
  <UL>
@@ -218,6 +246,7 @@
  behavior and presentation of actions methods, such as their display name,
  icon, visibility, enabled state, etc with help of annotations or behavior
  methods. See chapter on <A href="07-Object-behavior">ObjectBehavior</A>.
+ 
  
  
 

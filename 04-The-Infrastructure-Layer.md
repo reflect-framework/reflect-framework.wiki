@@ -30,7 +30,7 @@
  The <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s have NO references to objects in the upper
  <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>, <A href="03-The-Service-Layer">ServiceLayer</A> nor <A href="02-The-Domain-Layer">DomainLayer</A></LI>
  <LI>The <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s may have references to the objects in
- the lower <A href="05-The-Provider-Layer">ProviderLayer</A> but not visa versa!</LI>
+ the lower <A href="05-The-Provider-Layer">ProviderLayer</A>, but not visa versa!</LI>
  </UL>
  <A name="Infrastructure Objects"><H2>Infrastructure Objects</H2></A> 
 

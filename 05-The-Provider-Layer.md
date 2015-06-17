@@ -7,10 +7,11 @@
  technical capabilities to support the higher layers (see
  <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>)<BR>
  The <A href="05-The-Provider-Layer">ProviderLayer</A> is implemented by the <A>ProviderContainer</A><BR>
- Note that this layer is the bottom layer, which means that objects in the
- upper layers may know the objects in this layer but not visa versa! See
- <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>
- 
+ <P>
+ Note that this layer is the bottom layer (see <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>
+ ), which means that objects in the upper layers may know the objects in this
+ layer but not visa versa!
+ </P>
  
  <A name="Provider Objects"><H2>Provider Objects</H2></A> 
 

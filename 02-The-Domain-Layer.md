@@ -6,32 +6,41 @@
  situation, and business rules. State that reflects the business situation is
  controlled and used here.<BR>
  <BR>
- Because there is many debate on the naming within a layered architecture,
- the domain layer is sometimes also called:
+ Because there is many debate on the naming within a layered architecture, the
+ domain layer is sometimes also called:
  <UL>
- <LI><A href="http://en.wikipedia.org/wiki/Business_logic">Business</A>  layer</LI>
- <LI><A href="http://en.wikipedia.org/wiki/Business_logic">Business logic</A> layer</LI>
- <LI><A href="http://en.wikipedia.org/wiki/Domain_model">Domain model</A> layer</LI>
+ <LI><A href="http://en.wikipedia.org/wiki/Business_logic">Business</A> layer</LI>
+ <LI><A href="http://en.wikipedia.org/wiki/Business_logic">Business logic</A>
+ layer</LI>
+ <LI><A href="http://en.wikipedia.org/wiki/Domain_model">Domain model</A>
+ layer</LI>
  </UL>
  The domain layer is basically where all the domain objects are. <BR>
  <BR>
- Note that this layer is a middle layer: the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s have no
- knowledge of the objects in the higher layers (<A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> or
- <A href="03-The-Service-Layer">ServiceLayer</A>). The <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may know the objects in the
- lower <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> but not visa versa!
+ Note that the <A href="02-The-Domain-Layer">DomainLayer</A> is a middle layer (see
+ <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>):
+ <UL>
+ <LI>
+ The <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s have NO references to objects in the upper
+ <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> nor <A href="03-The-Service-Layer">ServiceLayer</A></LI>
+ <LI>The <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have references to the objects in the lower
+ <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> or <A href="05-The-Provider-Layer">ProviderLayer</A>, but not visa versa!</LI>
+ </UL>
  
  <A name="Domain Objects"><H2>Domain Objects</H2></A> 
- 
 
- Domain objects represent entities; the nouns of the domain. If your
+ <P>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s represent entities; the nouns of the domain. If your
  application domain is a sales application it&#8217;s likely that your domain model
- contains domain objects such as: customers, products and orders. <BR>
- <BR>
- Domain objects are created by a developer or are reused from an existing
+ contains domain objects such as: customers, products and orders.
+ </P>
+ <P>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are created by a developer or are reused from an existing
  application that needs to be re-written. They can be created from scratch or
  generated from a schema (in example from a <A href="http://en.wikipedia.org/wiki/Database_schema">database schema</A>, <A href="http://nl.wikipedia.org/wiki/XML_Schema">XML schema</A> or <A href="http://en.wikipedia.org/wiki/Web_Services_Description_Language">web
- service</A>)<BR>
- <BR>
+ service</A>)
+ </P>
+ 
  Domain objects contain:
  <UL>
  <LI>Getter and setter methods (and possible fields): that define <A href="http://en.wikipedia.org/wiki/Property_(programming)">properties</A></LI>
@@ -40,9 +49,13 @@
  <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
  </UL>
  
- <H3>Naming</H3> Domain objects names are nouns, such as customer, product and
- order. They basically describe the things that are important in your
- application.
+ <H3>Naming</H3>
+ <P>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s names are nouns, such as customer, product and order.
+ They basically describe the things that are important in your application.
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s names need to match the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
+ Language</A> (in terms understood by both users and developers).
+ </P>
  
  <H3>Construction</H3>
  <P>
@@ -55,13 +68,13 @@
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can be created by different objects e.g.:
  <UL>
  <LI>By a <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A> such as
- CustomerService.createNewCustomer()
+ customerService.createNewCustomer()
  <LI>By a <A href="02-The-Domain-Layer#action-methods">DomainObjectActionMethod</A></LI></LI>
  <LI>By a <A>DomainContainer</A> such as
  domainContainer.getObject(Customer.class)</LI>
  <LI>By a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> method such as
- OrderRepository.allOpenOrders() or
- ShoppingCartFactory.createForCustomer(Customer customer).</LI>
+ orderRepository.allOpenOrders() or
+ shoppingCartFactory.createForCustomer(Customer customer).</LI>
  </UL>
  <BR>
  There are 2 ways to create new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s:
@@ -253,7 +266,7 @@
  <UL>
  <LI>These <A>ActionMethod</A>s are displayed as menu options in a form tab
  that represents the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
- <LI>Examples: an ShoppingCar object may have an <A>ActionMethod</A> such as
+ <LI>Example: an ShoppingCar object may have an <A>ActionMethod</A> such as
  checkout().</LI>
  </UL>
  <H3>Action Methods for Domain Object Properties</H3>
@@ -267,14 +280,15 @@
  <LI>The name of the <A>ActionMethod</A> for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
  must begin with the name of the property, followed with a description of what
  is does.</LI>
- <LI>Examples:
+ </UL>
+ Examples:
  <UL>
- <LI>A ShoppingCar object may have </LI></UL></LI>
+ <LI>A ShoppingCar object may have <A>ActionMethod</A> such as
+ lineItemsAdd(LineItem lineItem) or lineItemsRemove(LineItem lineItem) or
+ lineItemsRemoveAll().</LI>
  <LI>A Customer object may have <A>ActionMethod</A> such as
  adressMoveToNewAddress(Address new Address).</LI>
  </UL>
- 
- 
  </P>
  
 
@@ -292,7 +306,16 @@
  <LI>The method is public (not private)</LI>
  <LI>The method is NOT static</LI>
  </UL>
- 
+ <H3>Action method names</H3>
+ <P>
+ The name of an <A>ActionMethod</A> should describe the action and match the
+ <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
+ Language</A> (in terms understood by both users and developers). Keep in mind
+ that the goal of a user is almost never to create, update or delete objects.
+ Method names like: createPerson, updatePerson and removePerson should
+ therefore be avoided where possible. Method names like registerNewBirth,
+ registerMarriage, registerPersonDeceased would be better names.
+ </P>
  <H3>Action method parameter</H3>
  <P>
  An action method either has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as
@@ -324,7 +347,7 @@
  </UL>
  </P>
  <H3>Action execution modes</H3> <A>ActionMethod</A>s can be annotated, so
- that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> know how the <A>ActionMethod</A>
+ that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> knows how the <A>ActionMethod</A>
  needs to be invoked after the user has clicked on the corresponding menu
  item.
  <UL>

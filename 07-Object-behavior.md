@@ -1,12 +1,12 @@
 <A name="Object behavior"><H1>Object behavior</H1></A>
  
 
- This section is concerned with adding to, or modifying, the behaviour of
+ This section is concerned with adding to, or modifying, the behavior of
  domain objects and service objects, in order to build a richer application.
  
  Behavior can be added with:
  <UL>
- <LI>methods that are recognized bin the introspect framework</LI>
+ <LI>methods that are recognized bin the Introspect framework</LI>
  <LI>methods that are recognized book the Introspect framework</LI>
  </UL>
  TO-DO RECOGNIZED METHODS (see naked objects doc)
