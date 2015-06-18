@@ -27,14 +27,27 @@
  (TODO toString method + example)
  
  (TODO titlebuilder + example)
- 
+ <P>
  For domain objects it makes sence to override the title so that the domain
  object can be better identified. For example: the default title for a
  customer object will be &#8220;Customer&#8221;. It makes since to override the title with
  the name of the customer, so that the customer object can be better
- identified in the user interface <H3>Visible In Form</H3> (TODO specific on
- form)Public properties and methods are visible by default but they can be
- hidden.
+ identified in the user interface
+ </P>
+ <H3>Description</H3> 
+ (TODO description what this does) (TODO annotation) (TODO
+ method)
+ 
+ <H3>Icon</H3> (TODO description what this does) (TODO annotation) (TODO
+ method)
+ 
+ <H3>Visible</H3> 
+ (TODO description what this does) (TODO annotation) (TODO
+ method)
+ 
+ 
+ <H3>Visible In Form</H3> (TODO specific on form)Public properties and methods
+ are visible by default but they can be hidden.
  
  Methods that are not public are not visible or access able. (TODO visible
  annotation) (TODO visible method)
@@ -60,9 +73,6 @@
  does) (TODO annotation) <H3>Parameter Factory</H3> (TODO description what
  this does) (TODO annotation) (TODO method)
  
- <H3>Icons</H3> (TODO description what this does) (TODO annotation) (TODO
- method)
- 
  <H3>FieldMode</H3> (TODO description what this does) (TODO annotation) (TODO
  method)
  
@@ -74,6 +84,8 @@
  <A>LanguageProvider</A>)
  
  TODO example
+ 
+ <H3>Formatting</H3> TODO explain + example
  
  
 

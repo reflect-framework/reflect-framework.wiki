@@ -10,7 +10,7 @@
  <P>
  The <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
  represents the <A href="03-The-Service-Layer">ServiceLayer</A> and holds and manages
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s.<BR>
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s.
  </P>
  <P>
  Note that the <A href="03-The-Service-Layer">ServiceLayer</A> is a middle layer(see
@@ -159,7 +159,7 @@
  <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s) as much as possible.
  <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s should therefore not contain business
  logic or validation logic, but delegate the work to collaborations of
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>, in order to prevent
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s, in order to prevent
  the <A href="http://martinfowler.com/bliki/AnemicDomainModel.html">Anemic
  Domain Model</A> - <A href="http://en.wikipedia.org/wiki/Anti-pattern">anti-pattern</A>.
  </P>
@@ -201,7 +201,7 @@
  <H3>Action method return value</H3>
  <P>
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the output of a method, depending
- on type of the action method return value:
+ on the type of the action method return value:
  <UL>
  <LI>No return value (void method): The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
  display a short message when the method has been executed</LI>

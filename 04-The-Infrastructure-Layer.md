@@ -34,9 +34,10 @@
  </UL>
  <A name="Infrastructure Objects"><H2>Infrastructure Objects</H2></A> 
 
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s 
- provide generic technical capabilities to support the higher layers. <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s are often <A href="https://en.wikipedia.org/wiki/Utility_class">utility classes</A> (e.g. logging), or often communicate with other systems (such as databases, mail servers, SOAP servers, etc) or create objects (<A href="https://en.wikipedia.org/wiki/Factory_(object-oriented_programming)">factory classes</A>).  
- <BR>
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s provide generic technical capabilities to
+ support the higher layers. <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s are often <A href="https://en.wikipedia.org/wiki/Utility_class">utility classes</A> (e.g.
+ logging), or often communicate with other systems (such as databases, mail
+ servers, SOAP servers, etc) or create objects (<A href="https://en.wikipedia.org/wiki/Factory_(object-oriented_programming)">factory classes</A>). <BR>
  <H3>Naming</H3> The name of an <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s depends on what
  it does. It is common practice to use the following naming:
  <UL>
@@ -56,7 +57,7 @@
  <P>
  The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
  Object' (POJO)</A> can function as a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>. In other
- words: a service class does not have to inherit from any special class, nor
+ words: a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> class does not have to inherit from any special class, nor
  implement any particular interface, nor have any specific attributes.
  </P>
  <P>
@@ -66,7 +67,8 @@
  write new <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s.</LI>
  <LI>reuse <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s from existing projects</LI>
  <LI>use or extend one of the <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s of one of the
- <A>Introspect</A>Infrastructure projects. Open the type hierarchy of the <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>, to see all these convenience classes</LI>
+ <A>Introspect</A>Infrastructure projects. Open the type hierarchy of the
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>, to see all these convenience classes</LI>
  <LI>or use or extend <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s from other (open source)
  projects</LI>
  </UL>

@@ -223,13 +223,17 @@
  in text, which will be validated and formatted according to the value type.
  Certainly value types may provide alternative mechanisms for user input, such
  as a calendar-selector for a date field.</LI>
- <LI>Reference Property: A 'reference property' is one where the type is
- another <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. Reference properties are thus sometimes
+ <LI>Enumeration property: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display
+ these types as as a <A href="http://en.wikipedia.org/wiki/Combo_box">combo-box</A>, containing the
+ different enumeration values as text.</LI>
+ <LI>Reference Property: A 'reference property' or 'entity' is one where the
+ type is another <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. Reference properties are thus sometimes
  referred to as 'associations'. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
- display a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> property as a <A href="http://en.wikipedia.org/wiki/Combo_box">combo-box</A>, containing the
- referenced object (as an icon and title). The button of the combo-box will
- open a <A href="http://en.wikipedia.org/wiki/Context_menu">context menu</A>,
- that contains <A>ActionMethod</A>s to manipulate the property value.</LI>
+ display a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> property as a <A href="http://en.wikipedia.org/wiki/Text_box">textbox</A>, containing the
+ referenced object (as an icon and title) and a menu button. The menu button
+ will open a <A href="http://en.wikipedia.org/wiki/Context_menu">context
+ menu</A>, that contains <A>ActionMethod</A>s to manipulate the property
+ value.</LI>
  <LI>Collection Property: A 'collection property' is a property that returns
  an collection of either value properties (<A href="null">primitive data type</A>) or reference properties (<A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s).
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display these types as a table. If
@@ -238,9 +242,10 @@
  you will need to annotate the getter method with a @<A>GenericReturnType</A>
  annotation in which you need to define the property type. Collections must be
  initialized (collection properties should never return null). Collection
- properties should not contain large collections. If you have a big collection associated with a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>
- it is better to return the collection from an <A>ActionMethod</A> in the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>, so that
- the table is displayed on a new tab.</LI>
+ properties should not contain large collections. If you have a big collection
+ associated with a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> it is better to return the collection
+ from an <A>ActionMethod</A> in the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>, so that the table
+ is displayed on a new tab.</LI>
  </UL>
  
  <H3>Property behavior</H3>
@@ -325,7 +330,7 @@
  <H3>Action method return value</H3>
  <P>
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the output of a method, depending
- on type of the action method return value:
+ on the type of the action method return value:
  <UL>
  <LI>No return value (void method): The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
  display a short message when the method has been executed</LI>
