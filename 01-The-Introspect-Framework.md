@@ -172,16 +172,23 @@ Almost everyday new
  <LI>Inbound external interface modules (eg web service handlers) should not
  contain business logic.</LI>
  </UL>
+ <P>
  These multi layer architecture design principles try to prevent <A href="http://en.wikipedia.org/wiki/Spaghetti_code"> spaghetti code</A>, which
  is hard to extend, hard to trouble shoot, hard to test, hard to keep <A href="http://en.wikipedia.org/wiki/Software_bug#Etymology">bug</A> free.<BR>
- <BR>
+ </P>
  
- There are many different opinions on how a multi layered architecture should
- <A href="https://www.google.nl/search?q=layered+architecture&tbm=isch">look
- like</A>. It really doesn&#8217;t matter what it should look like, as long as your
- multi layered architecture complies with the design principles above. <BR>
+ <P>
+ There are many different opinions and definitions on the number of layers,
+ the names of the layers and what each layer should do (see these <A href="https://www.google.nl/search?q=layered+architecture&tbm=isch">examples</A>). It would be nice if everyone would use the same model and
+ naming. I think that <A href="http://www.herrodius.com/blog/wp-content/uploads/2010/03/LayeredArchitecture.png">the definition of layers</A> from Eric Evans <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven Design approach</A> is the most commonly
+ used. The most important thing is that your multi layered architecture
+ complies with the design principles above.
+ </P>
  
- The <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A> uses the following layer definition (you are free to use different layers or layer names): 
+ <P>
+ The <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A> uses the following layer definition, which
+ is pretty close to <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Eric Evans Domain
+ Driven Design</A> approach.:
  <UL>
  <LI><A href="06-The-UserInterface-Layer">UserInterfaceLayer</A></LI>
  <LI><A href="03-The-Service-Layer">ServiceLayer</A></LI>
@@ -189,10 +196,12 @@ Almost everyday new
  <LI><A href="04-The-Infrastructure-Layer">InfrastructureLayer</A></LI>
  <LI><A href="05-The-Provider-Layer">ProviderLayer</A></LI>
  </UL>
+ </P>
+ Each layer is implemented by an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A><BR>
+ <BR>
  
- Each layer is implemented by an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A><BR><BR>
- 
- <IMG src="IntrospectArchitecture.png"><BR><BR>
+ <IMG src="IntrospectArchitecture.png"><BR>
+ <BR>
  
  Red objects are provided by the Introspect framework<BR>
  Yellow objects need to be written or included by the developer. 

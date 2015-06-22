@@ -35,19 +35,11 @@
  contains domain objects such as: customers, products and orders.
  </P>
  <P>
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are created by a developer or are reused from an existing
- application that needs to be re-written. They can be created from scratch or
- generated from a schema (in example from a <A href="http://en.wikipedia.org/wiki/Database_schema">database schema</A>, <A href="http://nl.wikipedia.org/wiki/XML_Schema">XML schema</A> or <A href="http://en.wikipedia.org/wiki/Web_Services_Description_Language">web
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are created by a developer or are reused from an
+ existing application that needs to be re-written. They can be created from
+ scratch or generated from a schema (in example from a <A href="http://en.wikipedia.org/wiki/Database_schema">database schema</A>, <A href="http://nl.wikipedia.org/wiki/XML_Schema">XML schema</A> or <A href="http://en.wikipedia.org/wiki/Web_Services_Description_Language">web
  service</A>)
  </P>
- 
- Domain objects contain:
- <UL>
- <LI>Getter and setter methods (and possible fields): that define <A href="http://en.wikipedia.org/wiki/Property_(programming)">properties</A></LI>
- <LI><A href="02-The-Domain-Layer#action-methods">DomainObjectActionMethod</A>s: that define user actions</LI>
- <LI>Methods: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
- <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
- </UL>
  
  <H3>Naming</H3>
  <P>
@@ -104,8 +96,9 @@
  <A>ServiceContainer</A> (which is done by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>)</LI></UL></UL>
  
  
- <H3>Presentation</H3> An <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> can display domain
- objects in 3 ways:<BR>
+ <H3>Presentation</H3>
+ <P>
+ An <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> can display domain objects in 3 ways:<BR>
  <UL>
  <LI>Domain object as form:<BR>
  <IMG src="ObjectAsForm.png"></LI>
@@ -114,7 +107,20 @@
  <LI>Domain object as a row in a table:<BR>
  <IMG src="ObjectAsTable.png"></LI>
  </UL>
- <BR>
+ </P>
+ 
+ <H3>Domain object members</H3>
+ <P>
+ Domain objects contain:
+ <UL>
+ <LI>Getter and setter methods (and possible fields): that define <A href="http://en.wikipedia.org/wiki/Property_(programming)">properties</A></LI>
+ <LI><A href="02-The-Domain-Layer#action-methods">DomainObjectActionMethod</A>s: that define user actions</LI>
+ <LI>Methods: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
+ <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
+ </UL>
+ These members are discussed in more detail in the following paragraphs.
+ </P>
+ 
  <A name="Properties"><H2>Properties</H2></A> 
 
  Domain objects have <A href="http://en.wikipedia.org/wiki/State_(computer_science)">state</A>. This
@@ -361,7 +367,7 @@
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</A>): the
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a confirmation dialog. The method is
- executed after the user has confirmed by the user. The method is NOT executed
+ executed after the user activates the confirmation button. The method is NOT executed
  when the user cancels the confirmation dialog.</LI>
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</A>): the

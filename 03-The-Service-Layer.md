@@ -25,6 +25,19 @@
  </P>
  <A name="Service Objects"><H2>Service Objects</H2></A> 
 
+ According to Eric Evans book Domain Driven design, a good
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A> has three characteristics:
+ <UL>
+ <LI>
+ The operation relates to a domain concept that is not a natural part of an
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> (Entities or Value Objects).</LI>
+ <LI>The interface is defined in terms of other elements of the domain model.</LI>
+ <LI>The operation is state-less</LI>
+ </UL>
+ These characteristics are discussed in more detail in the following
+ paragraphs.
+ 
+ <H3>Service objects operations relate a domain concept</H3>
  <P>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s contain <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s. The
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays these methods as menu items and
@@ -33,11 +46,31 @@
  where the user does not have an existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> to navigate
  from.
  </P>
+ <H3>Service objects define an interface in terms of the domain model</H3>
  <P>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s basically provides the user (via the
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>) access to <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, so that the
- user (via the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>) can work on them.
+ user can work on them (via the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>).
  </P>
+ 
+ <H3>Service objects are state-less</H3>
+ <P>
+ According to Eric Evans: <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s should be state-less.
+ State-less here means that any client can use any instance of the
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s without regard to the instance&#8217;s individual history.
+ The execution of the service will use information that is accessible
+ globally, and may even change that global information (have side-effects).
+ But it does not hold state of its own that affects its behavior, as most
+ domain objects do.
+ </P>
+ <P>
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s do not have state and therefore should not have
+ properties (no getter and setter methods). My personal opinion is that a
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A> with state is a <A href="http://en.wikipedia.org/wiki/Code_smell">code-smell</A>, which you can
+ solve by moving the <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s that share state
+ (fields) to an new or existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s.
+ </P>
+ <H3>Service Objects should be flat</H3>
  <P>
  <A href="https://en.wikipedia.org/?title=Object-oriented_programming"> Object
  Orientated Programming</A> favors to put business logic and the validation
@@ -59,31 +92,17 @@
  ProductRepository</LI>
  <LI>This method will return a list of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s that meet the
  search criteria</LI>
- </UL>
- </P>
- <P>
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s do not need state and do not have properties (no
- getter and setter methods), because <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s only
- delegate the work to collaborations of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s. My personal opinion is that a
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A> with state is a <A href="http://en.wikipedia.org/wiki/Code_smell">code-smell</A>, which you can
- solve by moving the <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s that share state
- (fields) to an new or existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s.
- </P>
- <P>
- Service objects contain:
- <UL>
- <LI><A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s: that define user actions</LI>
- <LI>Methods: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
- <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
+ <LI>The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the found list of
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s as a table in a new tab.</LI>
  </UL>
  </P>
  
- 
- 
- <H3>Naming</H3> <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are normally named to the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s that they service (e.g. CustomerService, OrderService,
- etc).
+ * <H3>Naming</H3>
+ <P>
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are normally named after the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s
+ that they service and have the suffix 'Service' (e.g. CustomerService,
+ OrderService, etc).
+ </P>
  
  <H3>Construction</H3>
  <P>
@@ -132,6 +151,17 @@
  
  
  <H3>Presentation</H3> TODO menu items <BR>
+ 
+ <H3>Service object members</H3>
+ <P>
+ Service objects contain:
+ <UL>
+ <LI><A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s: that define user actions</LI>
+ <LI>Methods: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
+ <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
+ </UL>
+ These members are discussed in more detail in the following paragraphs.
+ </P>
  <A name="Action Methods"><H2>Action Methods</H2></A> 
 
  <P>
@@ -232,7 +262,7 @@
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</A>): the
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a confirmation dialog. The method is
- executed after the user has confirmed by the user. The method is NOT executed
+ executed after the user activates the confirmation button. The method is NOT executed
  when the user cancels the confirmation dialog.</LI>
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</A>): the
