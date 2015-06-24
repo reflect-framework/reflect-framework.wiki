@@ -34,31 +34,36 @@
  </UL>
  <A name="Infrastructure Objects"><H2>Infrastructure Objects</H2></A> 
 
+ <P>
  <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s provide generic technical capabilities to
- support the higher layers. <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s are often <A href="https://en.wikipedia.org/wiki/Utility_class">utility classes</A> (e.g.
- logging), or often communicate with other systems (such as databases, mail
- servers, SOAP servers, etc) or create objects (<A href="https://en.wikipedia.org/wiki/Factory_(object-oriented_programming)">factory classes</A>). <BR>
- <H3>Naming</H3> The name of an <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s depends on what
- it does. It is common practice to use the following naming:
+ support the higher layers. <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s communicate with
+ other systems such as external hardware (like disks), databases,
+ web-services, etc...
+ </P>
+ <H3>Function and naming of InfrastructureObjects</H3>
+ <P>
+ The name of an <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s depends on what it does. It is
+ common practice to use the following naming:
  <UL>
- <LI>Communicating with an database:<BR>
- classes are named ...Repository<BR>
- e.g.: CustomerRepository, OrderRepository, etc)</LI>
- <LI>Communicating with an other system:<BR>
- classes are named ...Client<BR>
- e.g.: EmailClient, GoogleMapsClient, SOAPClient, etc)</LI>
- <LI>Logging:<BR>
- classes are named ...Logger</LI>
- <LI>Creating objects:<BR>
- classes are named ...Factory<BR>
- e.g.: ReportFactory, etc</LI>
+ <LI>Communicating with a <A href="https://en.wikipedia.org/wiki/Database">database</A>:<BR>
+ class names end with 'Repository', e.g.: CustomerRepository, OrderRepository,
+ etc...</LI>
+ <LI>Communicating with a <A href="null">web-service</A>:<BR>
+ class names end with 'Client', e.g.: EmailClient, GoogleMapsClient,
+ SOAPClient, etc..</LI>
+ <LI>Creating objects with a <A href="https://en.wikipedia.org/wiki/Factory_(object-oriented_programming)">factory</A> class:<BR>
+ class names end with 'Factory', e.g.: ReportFactory, etc..</LI>
+ <LI><A href="https://en.wikipedia.org/wiki/Logfile">Logging</A>:<BR>
+ class names end with 'Logger'</LI>
  </UL>
+ </P>
  <H3>Construction</H3>
  <P>
  The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
  Object' (POJO)</A> can function as a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>. In other
- words: a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> class does not have to inherit from any special class, nor
- implement any particular interface, nor have any specific attributes.
+ words: a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> class does not have to inherit from any
+ special class, nor implement any particular interface, nor have any specific
+ attributes.
  </P>
  <P>
  You can:
@@ -72,7 +77,7 @@
  <LI>or use or extend <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s from other (open source)
  projects</LI>
  </UL>
- TODO dependency injection
+ TODO dependency injection (see <A href="03-The-Service-Layer#service-objects">ServiceObject</A>)
  </P>
 
  

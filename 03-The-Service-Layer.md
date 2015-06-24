@@ -135,15 +135,15 @@
  
 ```
  <P>
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s can have references to other objects (being other
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s, <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s
- or <A href="05-The-Provider-Layer#provider-objects">Provider</A> objects). These reference objects are injected into the
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A> as constructor parameter during the creation of the
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A> by the <A href="01-The-Introspect-Framework">IntrospectFramework</A> (by the
- <A>ServiceContainer</A>). This constructor can than be linked to a private
- final field, so that it can be used throughout the class.
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s can have references to other objects. These reference
+ objects are injected into the <A href="03-The-Service-Layer#service-objects">ServiceObject</A> as constructor parameter
+ during the creation of the <A href="03-The-Service-Layer#service-objects">ServiceObject</A> by the
+ <A href="01-The-Introspect-Framework">IntrospectFramework</A> (by the <A>ServiceContainer</A>). This
+ constructor can than be linked to a private final field, so that it can be
+ used throughout the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>.
  </P>
  In example:
+ 
  
 ```
  public class ProductService {
@@ -181,12 +181,12 @@
  </P>
  <P>
  Note that it is good practice to link the constructor parameter (reference
- object) to a <A href="https://en.wikibooks.org/wiki/Java_Programming/Keywords/private">private</A> <A href="https://en.wikipedia.org/wiki/Final_(Java)#Final_variables">final</A> field, so that it is encapsulated and 
- immutable.
+ object) to a <A href="https://en.wikibooks.org/wiki/Java_Programming/Keywords/private">private</A> <A href="https://en.wikipedia.org/wiki/Final_(Java)#Final_variables">final</A>
+ field, so that it is encapsulated and immutable.
  </P>
  <P>
  Note that that if your <A href="03-The-Service-Layer#service-objects">ServiceObject</A> needs a lot of references to
- other objects (to many constructor parameters), your <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
+ other objects (too many constructor parameters), your <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
  has most likely to many responsibilities, which could be solved by splitting
  up a <A href="03-The-Service-Layer#service-objects">ServiceObject</A>.
  </P>
@@ -206,10 +206,10 @@
  <A name="Action Methods"><H2>Action Methods</H2></A> 
 
  <P>
- An action is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is
- displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An Action
- method is invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when the user clicks
- on the menu item.
+ An action is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> that
+ is displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An
+ <A>ActionMethod</A> is invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when
+ the user clicks on the menu item.
  </P>
  <H3>Action Methods for Service Objects</H3>
  <P>
