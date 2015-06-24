@@ -23,7 +23,7 @@
  <LI>And others</LI>
  </UL>
  If you want to start coding right now (even if you are a beginner) please go
- to <A href="08-Getting-Started">IntrospectGettingStarted</A><A href="08-Getting-Started">IntrospectGettingStarted</A>. If you want to know more about the
+ to <A href="08-Getting-Started">IntrospectGettingStarted</A>. If you want to know more about the
  Introspect Framework continue reading....
 
  <A name="Why the Introspect framework was developed"><H2>Why the Introspect framework was developed</H2></A>

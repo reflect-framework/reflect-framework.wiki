@@ -2,7 +2,7 @@
  
 
  <P>The <A href="05-The-Provider-Layer">ProviderLayer</A> contains <A href="05-The-Provider-Layer#provider-objects">Provider</A> objects that provide generic
- <A href="01-The-Introspect-Framework">IntrospectFramework</A> capabilities to support the higher layers (see
+ <A href="01-The-Introspect-Framework">IntrospectFramework</A> capabilities (<A href="cross cutting concerns">cross cutting concerns</A>) to support the higher layers (see
  <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>)</P>
  <P>The <A>ProviderContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
  represents the <A href="05-The-Provider-Layer">ProviderLayer</A> and holds and manages
@@ -15,7 +15,7 @@
  
  <A name="Provider Objects"><H2>Provider Objects</H2></A> 
 
- <A href="05-The-Provider-Layer#provider-objects">Provider</A>s are responsible for different aspects within the
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A>s are responsible for different <A href="cross cutting concerns">cross cutting concerns</A> within the
  <A href="01-The-Introspect-Framework">IntrospectFramework</A> such as:
  <UL>
  <LI>Authorization (see <A>AuthorizationProvider</A>)</LI>
