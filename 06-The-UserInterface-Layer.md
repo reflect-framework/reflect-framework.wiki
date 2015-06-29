@@ -36,8 +36,7 @@
  </UL>
  
  Please see the class hierarchy to find all the different user interface
- implementations.<BR> &lt;T&gt;
- 
+ implementations.<BR>
  
  
 
