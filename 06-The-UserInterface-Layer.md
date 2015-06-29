@@ -1,15 +1,23 @@
 <A name="The UserInterface Layer"><H1>The UserInterface Layer</H1></A>
  
 
- The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> is part if the <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>. <BR>
- The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> is also know as presentation layer (but that wouldn't really do it justice)
- The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> contains the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>, which is responsible for displaying and controlling the user interface<BR>
- The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> is implemented by the <A>UserInterfaceContainer</A><BR>
+ 
+ The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> is also know as presentation layer (although I
+ think that 'presentation layer' is a poor name, because it is responsible for
+ so much more). The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> contains the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>, which is responsible for displaying and
+ controlling the user interface<BR>
+ <P>
+ The <A>UserInterfaceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
+ represents the <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> and holds and manages the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>.
+ </P>
 
- Note that this layer is the top layer, which means it may know all the objects in the lower layers but not visa versa! See <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>
+ Note that this layer is the top layer, which means it may know all the
+ objects in the lower layers but not visa versa! See
+ <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>
  
- <A name="UserInterfaceController"><H2>UserInterfaceController</H2></A>
- 
+ <A name="UserInterfaceController"><H2>UserInterfaceController</H2></A> 
 
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> is responsible for displaying and
  controlling the user interface. An user interface could be any type of user

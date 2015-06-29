@@ -5,9 +5,9 @@
  The <A href="03-The-Service-Layer">ServiceLayer</A> (sometimes also called <A href="application layer">application layer</A>) gives the user access to the
  <A href="02-The-Domain-Layer#s">DomainObject</A>s so that the user can work on them.
  </P>
- The <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
+ <P>The <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
  represents the <A href="03-The-Service-Layer">ServiceLayer</A> and holds and manages
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s. 
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s. </P>
  <P>
  Note that the <A href="03-The-Service-Layer">ServiceLayer</A> is a middle layer(see
  <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>):
