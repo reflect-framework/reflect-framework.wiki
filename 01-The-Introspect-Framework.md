@@ -104,7 +104,7 @@ Almost everyday new
  design</A>.</LI>
  <LI>The Introspect Framework should not create a <A href="http://en.wikipedia.org/wiki/Vendor_lock-in">vendor lock-in</A> (not
  that there is such a thing as an Introspect Framework Vendor, since it is
- open source). <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s, <A href="03-The-Service-Layer#service-objects">ServiceObject</A>'s and
+ open source). <A href="02-The-Domain-Layer#s">DomainObject</A>'s, <A href="03-The-Service-Layer#service-objects">ServiceObject</A>'s and
  <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s should have no (are almost no) dependencies
  with the Introspect Framework so that the Introspect Framework could easily
  (within a few hours) be replaced with another dependency injection framework
@@ -128,7 +128,7 @@ Almost everyday new
  <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s are going to be used by the framework.</LI>
  <LI>Which <A href="03-The-Service-Layer#service-objects">ServiceObject</A> classes and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>
  classes are going to be used by the framework.</LI>
- <LI>The <A>Behavior</A> of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s and <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
+ <LI>The <A>Behavior</A> of <A href="02-The-Domain-Layer#s">DomainObject</A>'s and <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
  's (how the domain needs to handled by Introspect framework)</LI>
  </UL>
  Furthermore the Introspect framework prefers &#8220;Configure by Exception&#8221;. This
@@ -232,10 +232,8 @@ Almost everyday new
  </P>
  <P>
  The <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A> consists of several layers. Each layer has
- its own <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that is responsible for creating new
- objects (and cashing them when needed) within that layer and if needed
- linking the new objects to other objects within the same layer or objects in
- the lower layers:
+ its own <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that is for managing the objects in the
+ same layer:
  <UL>
  <LI><A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>: <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> object is
  managed by a <A>UserInterfaceContainer</A>. The
@@ -243,7 +241,7 @@ Almost everyday new
  <LI><A href="03-The-Service-Layer">ServiceLayer</A>: <A href="03-The-Service-Layer#service-objects">ServiceObject</A>'s are managed by a
  <A>ServiceContainer</A>. The <A>ServiceContainer</A> knows the
  <A>DomainContainer</A></LI>
- <LI><A href="02-The-Domain-Layer">DomainLayer</A>: <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s are managed by a
+ <LI><A href="02-The-Domain-Layer">DomainLayer</A>: <A href="02-The-Domain-Layer#s">DomainObject</A>'s are managed by a
  <A>DomainContainer</A>. The <A>DomainContainer</A> knows the
  <A>InfrastructureContainer</A></LI>
  <LI><A href="04-The-Infrastructure-Layer">InfrastructureLayer</A>: <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s are managed
@@ -253,12 +251,19 @@ Almost everyday new
  <A>ProviderContainer</A>.</LI>
  </UL>
  </P>
+ 
+ <H3>Constructor Injection</H3>
  <P>
- The <A href="01-The-Introspect-Framework">IntrospectFramework</A> favours constructor injection (see <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</A>'s easy to
- read <A href="http://martinfowler.com/articles/injection.html">article</A>
+ 
+
+ <P>The <A href="01-The-Introspect-Framework">IntrospectFramework</A> favors constructor injection (see <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</A>'s easy to
+ read <A href="http://martinfowler.com/articles/injection.html#ConstructorVersusSetterInjection">article</A></P>
  for the arguments why).
- TODO add example IntrospectArchitecture
- </P> 
+ </P>
+ 
+ TODO example + explain that references are injected as constructor parameter and that only known types are supported and linking constructor parameters to a field (see service object)
+  IntrospectArchitecture
+  
    
  <A name="The Introspect Application"><H2>The Introspect Application</H2></A> 
  

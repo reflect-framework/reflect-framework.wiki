@@ -2,16 +2,12 @@
  
 
  <P>
- The <A href="03-The-Service-Layer">ServiceLayer</A> (sometimes also called <A href="application layer">application layer</A>) defines what the software is
- supposed to do. It is called upon by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and
- redirects the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s to work
- out the complicated stuff.
+ The <A href="03-The-Service-Layer">ServiceLayer</A> (sometimes also called <A href="application layer">application layer</A>) gives the user access to the
+ <A href="02-The-Domain-Layer#s">DomainObject</A>s so that the user can work on them.
  </P>
- <P>
  The <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
  represents the <A href="03-The-Service-Layer">ServiceLayer</A> and holds and manages
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s.
- </P>
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s. 
  <P>
  Note that the <A href="03-The-Service-Layer">ServiceLayer</A> is a middle layer(see
  <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>):
@@ -20,17 +16,27 @@
  The <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s have NO references to objects in the
  <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A></LI>
  <LI>The <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s may have references to the objects in the
- lower <A href="02-The-Domain-Layer">DomainLayer</A>, <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> and <A href="05-The-Provider-Layer">ProviderLayer</A>, but not visa versa!</LI>
+ lower <A href="02-The-Domain-Layer">DomainLayer</A>, <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> and
+ <A href="05-The-Provider-Layer">ProviderLayer</A>, but not visa versa!</LI>
  </UL>
  </P>
  <A name="Service Objects"><H2>Service Objects</H2></A> 
 
+ <P>
+ The word 'service' implies: <UL>
+ <LI>
+ There is a client that needs to be served (the user, trough the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>)</LI>
+ <LI>There are activities\ operations (defined as <A>ActionMethod</A>'s)</LI>
+ <LI>An activity\ operation is done with other things ( <A>ActionMethod</A> parameters and return values should be <A href="02-The-Domain-Layer#s">DomainObject</A>s)</LI>
+ </UL>
+ </P>
  Eric Evans explains in his book <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven
  Design</A>, that a good <A href="03-The-Service-Layer#service-objects">ServiceObject</A> has three characteristics:
  <UL>
  <LI>
  The operation relates to a domain concept that is not a natural part of a
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> (Entities or Value Objects).</LI>
+ <A href="02-The-Domain-Layer#s">DomainObject</A> (Entities or Value Objects).</LI>
  <LI>The interface is defined in terms of other elements of the domain model.</LI>
  <LI>The operation is state-less</LI>
  </UL>
@@ -43,14 +49,14 @@
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s contain <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s. The
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays these methods as menu items and
  invokes these methods once a user clicks on the menu item.
- <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s create or retrieve <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s
- where the user does not have an existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> to navigate
+ <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s create or retrieve <A href="02-The-Domain-Layer#s">DomainObject</A>s
+ where the user does not have an existing <A href="02-The-Domain-Layer#s">DomainObject</A> to navigate
  from.
  </P>
  <H3>Service objects define an interface in terms of the domain model</H3>
  <P>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s basically provides the user (via the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>) access to <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, so that the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>) access to <A href="02-The-Domain-Layer#s">DomainObject</A>s, so that the
  user can work on them (via the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>).
  </P>
  
@@ -69,38 +75,38 @@
  properties (no getter and setter methods). My personal opinion is that a
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A> with state is a <A href="http://en.wikipedia.org/wiki/Code_smell">code-smell</A>, which you can
  solve by moving the <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s that share state
- (fields) to an new or existing <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s.
+ (fields) to an new or existing <A href="02-The-Domain-Layer#s">DomainObject</A>s.
  </P>
  <H3>Service Objects should be flat</H3>
  <P>
  <A href="https://en.wikipedia.org/?title=Object-oriented_programming"> Object
  Orientated Programming</A> favors to put business logic and the validation
- logic into the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s (and sometimes
+ logic into the <A href="02-The-Domain-Layer#s">DomainObject</A>s (and sometimes
  <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s) as much as possible.
  <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s should therefore not contain business
  logic or validation logic, but delegate the work to collaborations of
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>, in order to prevent
+ <A href="02-The-Domain-Layer#s">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>, in order to prevent
  the <A href="http://martinfowler.com/bliki/AnemicDomainModel.html">Anemic
  Domain Model</A> - <A href="http://en.wikipedia.org/wiki/Anti-pattern">anti-pattern</A>.
  </P>
- <P>
- A web shop example:
+ <P></P>
+ <H3>A web shop example</H3>
  <UL>
  <LI>The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> class calls the
  <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A> findProduct(searchCriteria) method on
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>: ProductService</LI>
  <LI>This method will call the findProduct on <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>:
  ProductRepository</LI>
- <LI>This method will return a list of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s that meet the
+ <LI>This method will return a list of <A href="02-The-Domain-Layer#s">DomainObject</A>s that meet the
  search criteria</LI>
  <LI>The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the found list of
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s as a table in a new tab.</LI>
+ <A href="02-The-Domain-Layer#s">DomainObject</A>s as a table in a new tab.</LI>
  </UL>
- </P>
  
+
  <H3>Naming</H3>
  <P>
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are normally named after the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are normally named after the <A href="02-The-Domain-Layer#s">DomainObject</A>s
  that they service and have the suffix 'Service' (e.g. CustomerService,
  OrderService, etc).
  </P>
@@ -206,7 +212,7 @@
  <A name="Action Methods"><H2>Action Methods</H2></A> 
 
  <P>
- An action is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> that
+ An action is a method in a <A href="02-The-Domain-Layer#s">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> that
  is displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An
  <A>ActionMethod</A> is invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when
  the user clicks on the menu item.
@@ -218,7 +224,7 @@
  <UL>
  <LI>These <A>ActionMethod</A>s are displayed by the
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as menu options in the main menu or in a form
- tab that represents the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
+ tab that represents the <A href="02-The-Domain-Layer#s">DomainObject</A>.</LI>
  <LI>Examples: an CustomerService object may have an <A>ActionMethod</A> such
  as findCustomer(CustomerSearchArgument searchArgument).</LI>
  </UL>
@@ -226,11 +232,11 @@
  <P>
  <A href="https://en.wikipedia.org/?title=Object-oriented_programming"> Object
  Orientated Programming</A> favors to put business logic and the validation
- logic into the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s (and sometimes
+ logic into the <A href="02-The-Domain-Layer#s">DomainObject</A>s (and sometimes
  <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s) as much as possible.
  <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A>s should therefore not contain business
  logic or validation logic, but delegate the work to collaborations of
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s, in order to prevent
+ <A href="02-The-Domain-Layer#s">DomainObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s, in order to prevent
  the <A href="http://martinfowler.com/bliki/AnemicDomainModel.html">Anemic
  Domain Model</A> - <A href="http://en.wikipedia.org/wiki/Anti-pattern">anti-pattern</A>.
  </P>
@@ -241,11 +247,11 @@
 
  <H3>Action Methods Convention</H3>
  <P>
- Any method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
+ Any method in a <A href="02-The-Domain-Layer#s">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
  Action method, provided that it complies with the following convention:
  </P>
  <UL>
- <LI>The method has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> parameter</LI>
+ <LI>The method has no parameter or a single <A href="02-The-Domain-Layer#s">DomainObject</A> parameter</LI>
  <LI>Its return type (if any) are types recognized by the Introspect framework
  (see below)</LI>
  <LI>The method is not a getter method or a setter method (see
@@ -265,7 +271,7 @@
  </P>
  <H3>Action method parameter</H3>
  <P>
- An action method either has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as
+ An action method either has no parameter or a single <A href="02-The-Domain-Layer#s">DomainObject</A> as
  a parameter. If not, the Introspect Framework will not recognize a method as
  an <A>ActionMethod</A>.
  </P>
@@ -280,13 +286,13 @@
  primitive data type</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display a
  message dialog that displays the return value after the method is been
  executed</LI>
- <LI>A <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
- domain object in a form on a new tab.</LI>
+ <LI>A <A href="02-The-Domain-Layer#s">DomainObject</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
+ <A href="02-The-Domain-Layer#s">DomainObject</A> in a form on a new tab.</LI>
  <LI>A <A href="http://en.wikipedia.org/wiki/Java_collections_framework">collection</A>
- of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
- domain objects in table on a new tab. Note that you will need to annotate the
+ of <A href="02-The-Domain-Layer#s">DomainObject</A>s: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
+ <A href="02-The-Domain-Layer#s">DomainObject</A>s in table on a new tab. Note that you will need to annotate the
  Action method with a @<A>GenericReturnType</A> annotation in which you need
- to define the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type.</LI>
+ to define the <A href="02-The-Domain-Layer#s">DomainObject</A> type.</LI>
  <LI>A URI: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the contents of the
  URI on a new tab.</LI>
  <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
@@ -308,8 +314,8 @@
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</A>): the
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a form on a new tab, so that the user
- can modify (edit) the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. The method is executed with the
- edited <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as the method parameter, when the user clicks the
+ can modify (edit) the <A href="02-The-Domain-Layer#s">DomainObject</A>. The method is executed with the
+ edited <A href="02-The-Domain-Layer#s">DomainObject</A> as the method parameter, when the user clicks the
  confirmation button on the button bar. The method is NOT executed when the
  user clicks on cancel in the bottom bar.</LI>
  </UL>

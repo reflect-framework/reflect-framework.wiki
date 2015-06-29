@@ -58,11 +58,11 @@
  example: you could write an implementation that uses:
  <UL>
  <LI>
- the <A>DefaultAuthorizationProvider</A> always returns true on the
- <A>.userInRole(String)</A> method</LI>
+ the <A>DefaultAuthorizationProvider</A> (always returns true on the
+ <A>.userInRole(String)</A> method)</LI>
  <LI>hard coded authorization</LI>
  <LI>file based authorization</LI>
- <LI>database authorisation</LI>
+ <LI>database authorization</LI>
  <LI>web container authorization (e.g. <A href="https://tomcat.apache.org/tomcat-7.0-doc/realm-howto.html">Apache
  Tomcat Realm</A>)</LI>
  <LI><A href="https://nl.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol">LDAP</A></LI>
@@ -87,7 +87,7 @@
  <P>
  You can get a reference to the <A>AuthorizationProvider</A> by adding a
  <A>AuthorizationProvider</A> parameter in the constructor of your
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>, <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>.
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>, <A href="02-The-Domain-Layer#s">DomainObject</A> or <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>.
  The registered <A>AuthorizationProvider</A> will than be given to the
  constructor when the object in which you need it will be instantiated by the
  <A href="01-The-Introspect-Framework">IntrospectFramework</A>. You can then link the constructor parameter to a
@@ -97,7 +97,6 @@
  </P>
  
  Code example
- 
  
 ```
  public class OrderService {
@@ -133,7 +132,7 @@
  Note that <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s are
  automatically created by the framework. DomainObjects that need dependency
  injection will need to be created using the <A>ServiceContainer</A> (see
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> chapter).
+ <A href="02-The-Domain-Layer#s">DomainObject</A> chapter).
  </P>
  
  <H3>Validation Provider</H3>
