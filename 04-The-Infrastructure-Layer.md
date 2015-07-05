@@ -79,6 +79,10 @@
  </UL>
  TODO dependency injection (see <A href="03-The-Service-Layer#service-objects">ServiceObject</A>)
  </P>
+ <H3>Infrastructure Object Presentation</H3>
+ <P>
+ The methods of infrastructure object are unknown to the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and are not displayed on the <A href="https://en.wikipedia.org/wiki/User_interface">User Interface</A>.</P>
 
  
  

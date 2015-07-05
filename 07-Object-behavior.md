@@ -6,8 +6,8 @@
  
  Behavior can be added with:
  <UL>
- <LI>methods that are recognized bin the Introspect framework</LI>
- <LI>methods that are recognized book the Introspect framework</LI>
+ <LI>methods that are recognized by the <A href="01-The-Introspect-Framework">IntrospectFramework</A></LI>
+ <LI>annotations that are recognized by the <A href="01-The-Introspect-Framework">IntrospectFramework</A></LI>
  </UL>
  TO-DO RECOGNIZED METHODS (see naked objects doc)
  

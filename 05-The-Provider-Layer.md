@@ -33,7 +33,9 @@
  Providers are interfaces and can have multiple implementations (depending on
  what type of application you are using/writing). Which implementation of each
  provider needs to be used within an application is defined in the
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> class
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> class. You are free to implement your own
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A> implementation and register it by overwriting one of the
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.get...ProviderClass()</A> methods
  </P>
  <H3>Authorization Provider</H3>
  <P>
@@ -87,7 +89,7 @@
  <P>
  You can get a reference to the <A>AuthorizationProvider</A> by adding a
  <A>AuthorizationProvider</A> parameter in the constructor of your
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>, <A href="02-The-Domain-Layer#s">DomainObject</A> or <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>.
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>, <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>.
  The registered <A>AuthorizationProvider</A> will than be given to the
  constructor when the object in which you need it will be instantiated by the
  <A href="01-The-Introspect-Framework">IntrospectFramework</A>. You can then link the constructor parameter to a
@@ -132,7 +134,7 @@
  Note that <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s are
  automatically created by the framework. DomainObjects that need dependency
  injection will need to be created using the <A>ServiceContainer</A> (see
- <A href="02-The-Domain-Layer#s">DomainObject</A> chapter).
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> chapter).
  </P>
  
  <H3>Validation Provider</H3>
@@ -159,6 +161,21 @@
  <P>
  
  </P>
+ 
+ <H3>Provider Construction</H3>
+ <P>
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s are instantiated by the <A href="01-The-Introspect-Framework">IntrospectFramework</A> with
+ the <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A>. <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s may have references to
+ other providers by adding the reference providers as a constructor parameter.
+ These providers are passed to the constructor as a parameter when the
+ provider is instantiated.
+ </P>
+ <H3>Provider Presentation</H3>
+ <P>
+ The methods of <A href="05-The-Provider-Layer#provider-objects">Provider</A> object are unknown to the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and are not displayed on the <A href="https://en.wikipedia.org/wiki/User_interface">User Interface</A>.</P> Nils ten Hoeve
+ 
+ 
  
  
 

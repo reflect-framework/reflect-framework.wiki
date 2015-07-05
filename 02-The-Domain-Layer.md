@@ -17,27 +17,27 @@
  </UL>
  <P>
  The domain layer is basically where all the domain objects are. The <A>DomainContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
- that can be used to create and hold <A href="02-The-Domain-Layer#s">DomainObject</A>'s that need dependency injection.
+ that can be used to create and hold <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s that need dependency injection.
  </P>
  Note that the <A href="02-The-Domain-Layer">DomainLayer</A> is a middle layer (see
  <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>):
  <UL>
  <LI>
- The <A href="02-The-Domain-Layer#s">DomainObject</A>s have NO references to objects in the upper
+ The <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s have NO references to objects in the upper
  <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> nor <A href="03-The-Service-Layer">ServiceLayer</A></LI>
- <LI>The <A href="02-The-Domain-Layer#s">DomainObject</A>s may have references to the objects in the lower
+ <LI>The <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have references to the objects in the lower
  <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> or <A href="05-The-Provider-Layer">ProviderLayer</A>, but not visa versa!</LI>
  </UL>
  
- <A name="s"><H2>s</H2></A> 
+ <A name="Domain Objects"><H2>Domain Objects</H2></A> 
 
  <P>
- <A href="02-The-Domain-Layer#s">DomainObject</A>s represent entities; the nouns of the domain. If your
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s represent entities; the nouns of the domain. If your
  application domain is a sales application it&#8217;s likely that your domain model
- contains <A href="02-The-Domain-Layer#s">DomainObject</A>s such as: customers, products and orders.
+ contains <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s such as: customers, products and orders.
  </P>
  <P>
- <A href="02-The-Domain-Layer#s">DomainObject</A>s are created by a developer or are reused from an
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are created by a developer or are reused from an
  existing application that needs to be re-written. They can be created from
  scratch or generated from a schema (in example from a <A href="http://en.wikipedia.org/wiki/Database_schema">database schema</A>, <A href="http://nl.wikipedia.org/wiki/XML_Schema">XML schema</A> or <A href="http://en.wikipedia.org/wiki/Web_Services_Description_Language">web
  service</A>)
@@ -45,9 +45,9 @@
  
  <H3>Naming</H3>
  <P>
- <A href="02-The-Domain-Layer#s">DomainObject</A>s names are nouns, such as customer, product and order.
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s names are nouns, such as customer, product and order.
  They basically describe the things that are important in your application.
- <A href="02-The-Domain-Layer#s">DomainObject</A>s names need to match the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s names need to match the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
  Language</A> (in terms understood by both users and developers).
  </P>
  
@@ -59,7 +59,7 @@
  particular interface, nor have any specific attributes.
  </P>
 
- <A href="02-The-Domain-Layer#s">DomainObject</A>s can be created by different objects e.g.:
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can be created by different objects e.g.:
  <UL>
  <LI>By a <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A> such as
  customerService.createNewCustomer()
@@ -71,26 +71,26 @@
  shoppingCartFactory.createForCustomer(Customer customer).</LI>
  </UL>
  <BR>
- There are 2 ways to create new <A href="02-The-Domain-Layer#s">DomainObject</A>s:
+ There are 2 ways to create new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s:
  <UL>
- <LI>Creating a new <A href="02-The-Domain-Layer#s">DomainObject</A> with the new keyword:<BR>
+ <LI>Creating a new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> with the new keyword:<BR>
  In example: Order order=new OrderLine()</LI>
  <LI>Creating a domain object using Dependency Injection:<BR>
- Sometimes you want a new <A href="02-The-Domain-Layer#s">DomainObject</A> to have references to other
- objects (being other <A href="02-The-Domain-Layer#s">DomainObject</A>s, <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s or
+ Sometimes you want a new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> to have references to other
+ objects (being other <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s or
  <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects). In example: A Customer object needs a references to
  a ShoppingCartFactory object. The Customer object can therefore be created by
  the <A>DomainContainer</A> with Customer customer=(Customer)
  domainContainer.getObject(Customer.class). The ShopingCart object will
  automatically be injected as a constructor parameter of the Customer class.
- In order to create <A href="02-The-Domain-Layer#s">DomainObject</A>s using dependency injection you need
+ In order to create <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s using dependency injection you need
  to:</LI>
  <UL>
  <LI>Add the reference object as a parameter in the constructor and link it to
  a private field, so that it can be used throughout the class. TODO what
  happens see above</LI>
  <LI>Override the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</A> method and
- return a list of <A href="02-The-Domain-Layer#s">DomainObject</A>s that need to be created using
+ return a list of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s that need to be created using
  Dependency Injection</LI>
  <LI>The object that creates the Customer objects needs to have a reference to
  the <A>DomainContainer</A>. A CustomerService object can get a reference to
@@ -235,15 +235,15 @@
  these types as as a <A href="http://en.wikipedia.org/wiki/Combo_box">combo-box</A>, containing the
  different enumeration values as text.</LI>
  <LI>Reference Property: A 'reference property' or 'entity' is one where the
- type is another <A href="02-The-Domain-Layer#s">DomainObject</A>. Reference properties are thus sometimes
+ type is another <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. Reference properties are thus sometimes
  referred to as 'associations'. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
- display a <A href="02-The-Domain-Layer#s">DomainObject</A> property as a <A href="http://en.wikipedia.org/wiki/Text_box">textbox</A>, containing the
+ display a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> property as a <A href="http://en.wikipedia.org/wiki/Text_box">textbox</A>, containing the
  referenced object (as an icon and title) and a menu button. The menu button
  will open a <A href="http://en.wikipedia.org/wiki/Context_menu">context
  menu</A>, that contains <A>ActionMethod</A>s to manipulate the property
  value.</LI>
  <LI>Collection Property: A 'collection property' is a property that returns
- an collection of either value properties (<A href="null">primitive data type</A>) or reference properties (<A href="02-The-Domain-Layer#s">DomainObject</A>s).
+ an collection of either value properties (<A href="null">primitive data type</A>) or reference properties (<A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s).
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display these types as a table. If
  the user clicks on a row a <A href="http://en.wikipedia.org/wiki/Context_menu">context menu</A> opens,
  containing <A>ActionMethod</A>s to manipulate the property value. Note that
@@ -251,8 +251,8 @@
  annotation in which you need to define the property type. Collections must be
  initialized (collection properties should never return null). Collection
  properties should not contain large collections. If you have a big collection
- associated with a <A href="02-The-Domain-Layer#s">DomainObject</A> it is better to return the collection
- from an <A>ActionMethod</A> in the <A href="02-The-Domain-Layer#s">DomainObject</A>, so that the table
+ associated with a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> it is better to return the collection
+ from an <A>ActionMethod</A> in the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>, so that the table
  is displayed on a new tab.</LI>
  </UL>
  
@@ -266,30 +266,30 @@
  <A name="Action Methods"><H2>Action Methods</H2></A> 
 
  <P>
- An action is a method in a <A href="02-The-Domain-Layer#s">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> that is
+ An action is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> that is
  displayed by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An Action
  method is invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when the user clicks
  on the menu item.
  </P>
  <H3>Action Methods for Domain Objects</H3>
  <P>
- <A href="02-The-Domain-Layer#s">DomainObject</A>s may have <A>ActionMethod</A>s that to do something with
- or for the given <A href="02-The-Domain-Layer#s">DomainObject</A>.
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have <A>ActionMethod</A>s that to do something with
+ or for the given <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.
  </P>
  <UL>
  <LI>These <A>ActionMethod</A>s are displayed as menu options in a form tab
- that represents the <A href="02-The-Domain-Layer#s">DomainObject</A>.</LI>
+ that represents the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
  <LI>Example: an ShoppingCar object may have an <A>ActionMethod</A> such as
  checkout().</LI>
  </UL>
  <H3>Action Methods for Domain Object Properties</H3>
  <P>
- <A href="02-The-Domain-Layer#s">DomainObject</A>s may have <A>ActionMethod</A>s to do something with the
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have <A>ActionMethod</A>s to do something with the
  value of a property (e.g. manipulate it).
  <UL>
  <LI>These <A>ActionMethod</A>s are displayed as menu options of a
  <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> in a form tab that represents the
- <A href="02-The-Domain-Layer#s">DomainObject</A>.</LI>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>.</LI>
  <LI>The name of the <A>ActionMethod</A> for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
  must begin with the name of the property, followed with a description of what
  is does.</LI>
@@ -307,11 +307,11 @@
 
  <H3>Action Methods Convention</H3>
  <P>
- Any method in a <A href="02-The-Domain-Layer#s">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
+ Any method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
  Action method, provided that it complies with the following convention:
  </P>
  <UL>
- <LI>The method has no parameter or a single <A href="02-The-Domain-Layer#s">DomainObject</A> parameter</LI>
+ <LI>The method has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> parameter</LI>
  <LI>Its return type (if any) are types recognized by the Introspect framework
  (see below)</LI>
  <LI>The method is not a getter method or a setter method (see
@@ -331,7 +331,7 @@
  </P>
  <H3>Action method parameter</H3>
  <P>
- An action method either has no parameter or a single <A href="02-The-Domain-Layer#s">DomainObject</A> as
+ An action method either has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as
  a parameter. If not, the Introspect Framework will not recognize a method as
  an <A>ActionMethod</A>.
  </P>
@@ -346,13 +346,13 @@
  primitive data type</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display a
  message dialog that displays the return value after the method is been
  executed</LI>
- <LI>A <A href="02-The-Domain-Layer#s">DomainObject</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
- <A href="02-The-Domain-Layer#s">DomainObject</A> in a form on a new tab.</LI>
+ <LI>A <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> in a form on a new tab.</LI>
  <LI>A <A href="http://en.wikipedia.org/wiki/Java_collections_framework">collection</A>
- of <A href="02-The-Domain-Layer#s">DomainObject</A>s: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
- <A href="02-The-Domain-Layer#s">DomainObject</A>s in table on a new tab. Note that you will need to annotate the
+ of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s in table on a new tab. Note that you will need to annotate the
  Action method with a @<A>GenericReturnType</A> annotation in which you need
- to define the <A href="02-The-Domain-Layer#s">DomainObject</A> type.</LI>
+ to define the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type.</LI>
  <LI>A URI: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the contents of the
  URI on a new tab.</LI>
  <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
@@ -374,8 +374,8 @@
  <LI>@<A>ExecutionMode</A>(
  <A>ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</A>): the
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a form on a new tab, so that the user
- can modify (edit) the <A href="02-The-Domain-Layer#s">DomainObject</A>. The method is executed with the
- edited <A href="02-The-Domain-Layer#s">DomainObject</A> as the method parameter, when the user clicks the
+ can modify (edit) the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. The method is executed with the
+ edited <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as the method parameter, when the user clicks the
  confirmation button on the button bar. The method is NOT executed when the
  user clicks on cancel in the bottom bar.</LI>
  </UL>

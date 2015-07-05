@@ -104,7 +104,7 @@ Almost everyday new
  design</A>.</LI>
  <LI>The Introspect Framework should not create a <A href="http://en.wikipedia.org/wiki/Vendor_lock-in">vendor lock-in</A> (not
  that there is such a thing as an Introspect Framework Vendor, since it is
- open source). <A href="02-The-Domain-Layer#s">DomainObject</A>'s, <A href="03-The-Service-Layer#service-objects">ServiceObject</A>'s and
+ open source). <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s, <A href="03-The-Service-Layer#service-objects">ServiceObject</A>'s and
  <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s should have no (are almost no) dependencies
  with the Introspect Framework so that the Introspect Framework could easily
  (within a few hours) be replaced with another dependency injection framework
@@ -128,7 +128,7 @@ Almost everyday new
  <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s are going to be used by the framework.</LI>
  <LI>Which <A href="03-The-Service-Layer#service-objects">ServiceObject</A> classes and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>
  classes are going to be used by the framework.</LI>
- <LI>The <A>Behavior</A> of <A href="02-The-Domain-Layer#s">DomainObject</A>'s and <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
+ <LI>The <A>Behavior</A> of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s and <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
  's (how the domain needs to handled by Introspect framework)</LI>
  </UL>
  Furthermore the Introspect framework prefers &#8220;Configure by Exception&#8221;. This
@@ -241,7 +241,7 @@ Almost everyday new
  <LI><A href="03-The-Service-Layer">ServiceLayer</A>: <A href="03-The-Service-Layer#service-objects">ServiceObject</A>'s are managed by a
  <A>ServiceContainer</A>. The <A>ServiceContainer</A> knows the
  <A>DomainContainer</A></LI>
- <LI><A href="02-The-Domain-Layer">DomainLayer</A>: <A href="02-The-Domain-Layer#s">DomainObject</A>'s are managed by a
+ <LI><A href="02-The-Domain-Layer">DomainLayer</A>: <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s are managed by a
  <A>DomainContainer</A>. The <A>DomainContainer</A> knows the
  <A>InfrastructureContainer</A></LI>
  <LI><A href="04-The-Infrastructure-Layer">InfrastructureLayer</A>: <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s are managed
@@ -257,29 +257,59 @@ Almost everyday new
  
 
  <P>The <A href="01-The-Introspect-Framework">IntrospectFramework</A> favors constructor injection (see <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</A>'s easy to
- read <A href="http://martinfowler.com/articles/injection.html#ConstructorVersusSetterInjection">article</A></P>
- for the arguments why).
+ read <A href="http://martinfowler.com/articles/injection.html#ConstructorVersusSetterInjection">article</A></P> for the arguments why).
  </P>
  
- TODO example + explain that references are injected as constructor parameter and that only known types are supported and linking constructor parameters to a field (see service object)
+ TODO example 
+ TODO explain that references are injected as constructor parameter and that only known types are supported and linking constructor parameters to a field (see service object)
   IntrospectArchitecture
   
    
  <A name="The Introspect Application"><H2>The Introspect Application</H2></A> 
  
 
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> is used as initialization parameter for the <A>Introspect</A> framework.<BR>
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> is used as initialization parameter for the
+ <A>Introspect</A> framework.<BR>
  An Introspect application has several purposes:
  <UL>
- <LI>It provides the name, icon and description of the application (see object behavior)</LI>
+ <LI>It provides the name, icon and description of the application (see
+ <A href="07-Object-behavior">ObjectBehavior</A>)</LI>
  <LI>It provides the location of the distribution package (jar, war)</LI>
- <LI>It provides the <A href="05-The-Provider-Layer#provider-objects">Provider</A> types, needed for the application. Each application type (commandline, swing, vaadin) requires different implementations of the providers</LI>
- <LI>It provides a list of <A href="03-The-Service-Layer#service-objects">ServiceObject</A> types, that basically provide the actionable/menu items</LI>
- <LI>It provides a list of <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> types, that basically communicate to the outside world (i.e. data base access objects, email clients, soap clients, etc)</LI>
+ <LI>It provides the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> type, needed for the
+ application with the
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getUserInterfaceControllerClass()</A> method. Each
+ application type (commandline, swing, vaadin) requires different
+ implementations of the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A></LI>
+ <LI>It provides a list of <A href="03-The-Service-Layer#service-objects">ServiceObject</A> types with the
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</A> method.
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s basically provide the actionable/menu items</LI>
+ <LI>It provides a list of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> types that need to be created
+ using dependency injection, with the
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</A> method.</LI>
+ <LI>It provides a list of <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> types with the
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getInfrastructureClasses()</A> method.
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s basically communicate to the outside world
+ (i.e. data base access objects, email clients, soap clients, etc)</LI>
+ <LI>It provides the <A href="05-The-Provider-Layer#provider-objects">Provider</A> types with the
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.get...ProviderClass()</A> methods. <A href="05-The-Provider-Layer#provider-objects">Provider</A>
+ Objects help with <A href="https://en.wikipedia.org/wiki/Cross-cutting_concern">cross cutting
+ concerns</A>. Each application type (commandline, swing, vaadin) requires
+ different implementations of the providers</LI>
  </UL>
- Each application type (command line, Android, Vaadin, etc..) has its own implementation of <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> to help initializing the framework.<BR>
- See the type hierarchy of <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> to learn which classes can be used and view their java doc to learn how to use them.<BR>
- <BR>
+ <P>
+ Each application type (command line, Android, Vaadin, etc..) has its own
+ implementation of <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> to help initializing the
+ framework. See the type hierarchy of <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> to learn
+ which classes can be used and view their java doc to learn how to use them.
+ </P>
+ <P>
+ If you create a new application you will be extending one of these classes.
+ You will only need to implement some of the methods mentioned above (at least
+ the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</A> method).
+ </P>
+ <P>
+ For examples see the <A href="08-Getting-Started">IntrospectGettingStarted</A> section.
+ </P>
  
  <A name="Starting a new Introspect Project"><H2>Starting a new Introspect Project</H2></A> 
  
