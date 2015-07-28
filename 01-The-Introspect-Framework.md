@@ -266,12 +266,11 @@
  </P>
  
  <H3>Constructor Injection</H3>
- <P>
  
 
  <P>
  The <A href="01-The-Introspect-Framework">IntrospectFramework</A> favors constructor injection (see <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</A>'s easy to
- read <A href="null">article</A></P> for the arguments why).
+ read <A href="null">article</A> for the arguments why).
  </P>
  <P>
  All objects within an <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> can have references to
@@ -328,8 +327,6 @@
  <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> by overriding the get...Classes() or
  get...Class() methods.</LI>
  </UL>
-  IntrospectArchitecture
- 
  
  <A name="The Introspect Application"><H2>The Introspect Application</H2></A> 
 
