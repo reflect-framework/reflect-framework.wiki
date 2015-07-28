@@ -5,12 +5,12 @@
  The <A href="03-The-Service-Layer">ServiceLayer</A> (sometimes also called <A href="application layer">application layer</A>) gives the user access to the
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s so that the user can work on them.
  </P>
- <P>The <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
+ <P>The <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that
  represents the <A href="03-The-Service-Layer">ServiceLayer</A> and holds and manages
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s. </P>
  <P>
  Note that the <A href="03-The-Service-Layer">ServiceLayer</A> is a middle layer(see
- <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>):
+ <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>):
  <UL>
  <LI>
  The <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s have NO references to objects in the
@@ -148,56 +148,6 @@
  constructor can than be linked to a private final field, so that it can be
  used throughout the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>.
  </P>
- In example:
- 
- 
-```
- public class ProductService {
- 
- 	private final ProductRepository productRepository;
- 
- 	public ProductService(ProductRepository productRepository) {
- 		this.productRepository = productRepository;
- 	}
- 
- 	&#064;GenericReturnType(Product.class)
- 	public List&lt;Product&gt; findProduct(ProductSearchCritiria searchCritiria) {
- 		return productRepository.findProduct(searchCritiria);
- 	}
- 
- 	// other action methods...
- }
- 
-```
- <P>
- Note that you can only inject reference object types (use constructor
- parameters types) that are known to the <A href="01-The-Introspect-Framework">IntrospectFramework</A>.
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s can be injected with the following types (see also
- <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>):
- <UL>
- <LI>The <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> class</LI>
- <LI>Types registered to the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</A>
- method</LI>
- <LI>Types registered to the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</A>
- method</LI>
- <LI>Types registered to the
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getInfrastructureClasses()</A> method</LI>
- <LI>The <A href="05-The-Provider-Layer#provider-objects">Provider</A> classes</LI>
- </UL>
- </P>
- <P>
- Note that it is good practice to link the constructor parameter (reference
- object) to a <A href="https://en.wikibooks.org/wiki/Java_Programming/Keywords/private">private</A> <A href="https://en.wikipedia.org/wiki/Final_(Java)#Final_variables">final</A>
- field, so that it is encapsulated and immutable.
- </P>
- <P>
- Note that that if your <A href="03-The-Service-Layer#service-objects">ServiceObject</A> needs a lot of references to
- other objects (too many constructor parameters), your <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
- has most likely to many responsibilities, which could be solved by splitting
- up a <A href="03-The-Service-Layer#service-objects">ServiceObject</A>.
- </P>
- 
- <H3>Presentation</H3> TODO main menu's, object menu's, property menu's <BR>
  
  <H3>Service object members</H3>
  <P>

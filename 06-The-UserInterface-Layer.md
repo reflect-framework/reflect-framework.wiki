@@ -5,23 +5,23 @@
  The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> is also know as presentation layer (although I
  think that 'presentation layer' is a poor name, because it is responsible for
  so much more). The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> contains the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>, which is responsible for showing information to the user and processing the information from the user using the objects in the lower layers (see <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>).
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>, which is responsible for showing information to the user and processing the information from the user using the objects in the lower layers (see <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>).
  <P>
- The <A>UserInterfaceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
+ The <A>UserInterfaceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that
  represents the <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> and holds and manages the
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>.
  </P>
 
  Note that this layer is the top layer, which means it may know all the
  objects in the lower layers but not visa versa! See
- <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>
+ <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>
  
  <A name="UserInterfaceController"><H2>UserInterfaceController</H2></A> 
 
  <P>
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> is responsible for showing information to
  the user and processing the information from the user using the objects in
- the lower layers (see <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>).
+ the lower layers (see <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>).
  </P>
  <P>
  An user interface could be any type of user interface, in example:
@@ -99,7 +99,7 @@
  
  <H3>JUnit interface</H3> 
  <UL>
- <LI>The JUnit interface is an interface to test objects in te lower layers (see <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>), using the <A href="https://en.wikipedia.org/wiki/JUnit">JUnit test framework</A></LI>
+ <LI>The JUnit interface is an interface to test objects in te lower layers (see <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>), using the <A href="https://en.wikipedia.org/wiki/JUnit">JUnit test framework</A></LI>
  <LI>The user is the JUnit test framework</LI>
  <LI>See <A>IntrospectApplicationForJUnit</A>.</LI>
  </UL>

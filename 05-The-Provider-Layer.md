@@ -3,13 +3,13 @@
 
  <P>The <A href="05-The-Provider-Layer">ProviderLayer</A> contains <A href="05-The-Provider-Layer#provider-objects">Provider</A> objects that provide generic
  <A href="01-The-Introspect-Framework">IntrospectFramework</A> capabilities (<A href="cross cutting concerns">cross cutting concerns</A>) to support the higher layers (see
- <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>)</P>
- <P>The <A>ProviderContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
+ <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>)</P>
+ <P>The <A>ProviderContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that
  represents the <A href="05-The-Provider-Layer">ProviderLayer</A> and holds and manages
  <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects.</P>
  
  <P>
- Note that this layer is the bottom layer (see <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>
+ Note that this layer is the bottom layer (see <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>
  ), which means that objects in the upper layers may haved references to <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects, but not visa versa!
  </P>
  
@@ -23,7 +23,7 @@
  <LI>Multi language (see <A>LanguageProvider</A>)</LI>
  <LI>Notifications (see <A>NotificationProvider</A>)</LI>
  <LI>File path information (see <A>PathProvider</A>)</LI>
- <LI>Domain object information (see <A>DomainProvider</A>)</LI>
+ <LI>Object meta information (see <A>ReflectionProvider</A>)</LI>
  <LI>Version information (see <A>AboutProvider</A>)</LI>
  </UL>
  <P>
@@ -153,7 +153,7 @@
  <P>
  
  </P>
- <H3>Domain Provider</H3>
+ <H3>Reflection Provider</H3>
  <P>
  
  </P>
@@ -165,7 +165,7 @@
  <H3>Provider Construction</H3>
  <P>
  <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s are instantiated by the <A href="01-The-Introspect-Framework">IntrospectFramework</A> with
- the <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A>. <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s may have references to
+ the <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A>. <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s may have references to
  other providers by adding the reference providers as a constructor parameter.
  These providers are passed to the constructor as a parameter when the
  provider is instantiated.

@@ -18,13 +18,13 @@
  </UL>
  </P>
  <P>
- The <A>InfrastructureContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection">IntrospectContainer</A> that
+ The <A>InfrastructureContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that
  represents the <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> and holds and manages
  <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s.<BR>
  </P>
 
  Note that the <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> is a middle layer (see
- <A href="01-The-Introspect-Framework#-architecture-of-an-introspect-application">IntrospectArchitecture</A>):
+ <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>):
  <UL>
  <LI>
  The <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s have NO references to objects in the upper
