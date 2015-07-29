@@ -15,8 +15,8 @@
  
  <A name="Provider Objects"><H2>Provider Objects</H2></A> 
 
- <A href="05-The-Provider-Layer#provider-objects">Provider</A>s are responsible for different <A href="cross cutting concerns">cross cutting concerns</A> within the
- <A href="01-The-Introspect-Framework">IntrospectFramework</A> such as:
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A>s are responsible for different <A href="cross cutting concerns">cross cutting concerns</A> within an
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> such as:
  <UL>
  <LI>Authorization (see <A>AuthorizationProvider</A>)</LI>
  <LI>Validation (see <A>ValidationProvider</A>)</LI>
@@ -37,7 +37,21 @@
  <A href="05-The-Provider-Layer#provider-objects">Provider</A> implementation and register it by overwriting one of the
  <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.get...ProviderClass()</A> methods
  </P>
- <H3>Authorization Provider</H3>
+ 
+ <H3>Provider Construction</H3>
+ <P>
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s are instantiated by the <A>ProviderContainer</A> (see
+ <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A>) <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects can have
+ references to other <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects. These objects are injected into
+ the <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects (see the <A>ConstructionInjection</A> section.
+ </P>
+ <H3>Provider Presentation</H3>
+ <P>
+ The methods of <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects are not displayed by the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>.
+ </P>
+   
+ <A name="Authorization Provider"><H2>Authorization Provider</H2></A>
  <P>
  
 
@@ -137,45 +151,30 @@
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> chapter).
  </P>
  
- <H3>Validation Provider</H3>
+ <A name="Validation Provider"><H2>Validation Provider</H2></A>
  <P>
  
  </P>
- <H3>Language Provider</H3>
+ <A name="Language Provider"><H2>Language Provider</H2></A>
  <P>
  
  </P>
- <H3>Notification Provider</H3>
+ <A name="Notification Provider"><H2>Notification Provider</H2></A>
  <P>
  
  </P>
- <H3>Path Provider</H3>
+ <A name="Path Provider"><H2>Path Provider</H2></A>
  <P>
  
  </P>
- <H3>Reflection Provider</H3>
+ <A name="Reflection Provider"><H2>Reflection Provider</H2></A>
  <P>
  
  </P>
- <H3>About Provider</H3>
+ <A name="About Provider"><H2>About Provider</H2></A>
  <P>
  
  </P>
- 
- <H3>Provider Construction</H3>
- <P>
- <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s are instantiated by the <A href="01-The-Introspect-Framework">IntrospectFramework</A> with
- the <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A>. <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s may have references to
- other providers by adding the reference providers as a constructor parameter.
- These providers are passed to the constructor as a parameter when the
- provider is instantiated.
- </P>
- <H3>Provider Presentation</H3>
- <P>
- The methods of <A href="05-The-Provider-Layer#provider-objects">Provider</A> object are unknown to the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and are not displayed on the <A href="https://en.wikipedia.org/wiki/User_interface">User Interface</A>.</P> Nils ten Hoeve
- 
- 
  
  
 

@@ -77,7 +77,9 @@
  <LI>or use or extend <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s from other (open source)
  projects</LI>
  </UL>
- TODO dependency injection (see <A href="03-The-Service-Layer#service-objects">ServiceObject</A>)
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s can have references to other objects. These objects are
+ injected into the InfrastructureObjects (see the <A>ConstructionInjection</A>
+ section.)
  </P>
  <H3>Infrastructure Object Presentation</H3>
  <P>

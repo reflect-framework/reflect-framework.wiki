@@ -65,7 +65,7 @@
 
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can be created by different objects e.g.:
  <UL>
- <LI>By a <A href="03-The-Service-Layer#action-methods">ServiceObjectActionMethod</A> such as
+ <LI>By a <A>ServiceObjectActionMethod</A> such as
  customerService.createNewCustomer()
  <LI>By a <A>DomainObjectActionMethod</A></LI></LI>
  <LI>By a <A>DomainContainer</A> such as
