@@ -1,6 +1,106 @@
 <A name="Action Methods"><H1>Action Methods</H1></A>
  
 
+ <P>
+ An <A href="07-Action-Methods">ActionMethod</A> is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A> that is displayed by the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An <A href="07-Action-Methods">ActionMethod</A> is
+ invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when the user clicks on the
+ menu item.
+ </P>
+ <A name="Action Methods for Domain Objects"><H2>Action Methods for Domain Objects</H2></A>
+ <P>
+ 
+
+ <P>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have <A href="07-Action-Methods">ActionMethod</A>s that to do something
+ with or for the given <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>. In example: an ShoppingCart
+ object may have an ActionMethod such as checkout().
+ </P>
+ <H3>Domain Object Menu</H3>
+ <P>
+ 
+
+ TODO PICTURE Domain object MENU and table row context menu
+ <P>
+ <A href="07-Action-Methods">ActionMethod</A>s of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are displayed as menu items in
+ the <A>DomainObjectMenu</A></P>.
+ </P>
+ <P>
+ The <A>DomainObjectMenu</A> is displayed on the <A href="https://en.wikipedia.org/wiki/Toolbar">toolbar</A> of a
+ <A>FormView</A> (that displays a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>) or as a <A href="">context
+ menu</A> when the user clicks on a row of a table view. The <A>DomainObjectMenu</A>
+ allows a user to perform an action on or with a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. An
+ <A>DomainObjectMenu</A> contains all the <A href="07-Action-Methods">ActionMethod</A>s of the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> and all
+ <A href="07-Action-Methods">ActionMethod</A> s of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that take the
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as a parameter. Each <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is displayed
+ as a sub menu.
+ </P>
+ 
+ 
+ <A name="Action Methods for Domain Object Properties"><H2>Action Methods for Domain Object Properties</H2></A>
+ <P>
+ 
+
+ <P>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have <A href="07-Action-Methods">ActionMethod</A>s that do something with
+ the value of a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></P> (e.g. manipulate it).
+ </P>
+ <P>
+ The name of the ActionMethod for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> must begin
+ with the action name, followed by its property name
+ </P>
+ Examples:
+ <UL>
+ <LI>A ShoppingCar object may have an property lineItems that has a
+ <A>DomainObjectPropertyActionMethod</A>s such as addLineItems(LineItem
+ lineItem) or removeLineItem(LineItem lineItem) or removeAllLineItems().</LI>
+ <LI>A Customer object may have an property address that has a
+ PropertyActionMethod such as moveToNewAddress(Address new Address)</LI>
+ </UL>
+ <A href="07-Action-Methods">ActionMethod</A>s of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are displayed as menu items in
+ the PropertyMenu.
+ 
+ <H3>Domain Object Property Menu</H3> 
+ <P>
+ &lt;@insert DomainObjectPropertyMenu}
+ </P> 
+ 
+ <A name="Action Methods for Service Objects"><H2>Action Methods for Service Objects</H2></A>
+ <P>
+ 
+
+ <P>
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s exist because they always have one ore more
+ <A href="07-Action-Methods">ActionMethod</A>s. ActionMethods of serviceObjects can appear as menu
+ items in the <A>MainMenu</A>, <A>DomainObjectMenu</A>, or
+ <A>DomainObjectPropertyMenu</A></P>
+ </P>
+ <P>
+ In Example: a CustomerService object may have an <A href="07-Action-Methods">ActionMethod</A> such as
+ findCustomer(CustomerSearchArgument searchArgument) that is displayed in the
+ <A>MainMenu</A>.
+ </P>
+ <H3>Main menu</H3> 
+
+ TODO PICTURE MAIN MENU
+ <P>
+ The <A>MainMenu</A> is displayed on a panel on the left hand side of the user
+ interface (sometimes this panel is hidden but it can always be made visible
+ again using the main toolbar. The main menu provides the user access to the
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s so that the user can work on them. The <A>MainMenu</A> contains all
+ <A href="07-Action-Methods">ActionMethod</A>s of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that either have no method parameter or have
+ an parameterFactory_TODO_LINK.
+ </P>
+ <P>
+ <A href="07-Action-Methods">ActionMethod</A>s of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that take a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as a parameter and
+ have no parameterFactory_TODO_LINK are displayed in <A>DomainObjectMenu</A>s and
+ propertyMenus.
+ </P>
+ Each <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is always displayed as a sub menu
+ 
+ 
+ 
  <H3>Action Methods Convention</H3>
  <P>
  Any method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
@@ -12,6 +112,7 @@
  (see below)</LI>
  <LI>The method is not a getter method or a setter method (see
  <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>)</LI>
+ <LI>The method is not a BehaviorMethod_TODO-LINK</LI>
  <LI>The method is public (not private)</LI>
  <LI>The method is NOT static</LI>
  </UL>
@@ -46,39 +147,30 @@
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> in a form on a new tab.</LI>
  <LI>A <A href="http://en.wikipedia.org/wiki/Java_collections_framework">collection</A>
  of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s in table on a new tab. Note that you will need to annotate the
- Action method with a @<A>GenericReturnType</A> annotation in which you need
- to define the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type.</LI>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s in table on a new tab. Note that you will need to
+ annotate the Action method with a @<A>GenericReturnType</A> annotation in
+ which you need to define the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type.</LI>
  <LI>A URI: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the contents of the
  URI on a new tab.</LI>
  <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
  "Save as" dialog" so that the file can be down loaded.</LI>
  </UL>
  </P>
- <H3>Action execution modes</H3> <A href="07-Action-Methods">ActionMethod</A>s can be annotated, so
- that the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> knows how the <A href="07-Action-Methods">ActionMethod</A>
- needs to be invoked after the user has clicked on the corresponding menu
- item.
- <UL>
- <LI>@<A>ExecutionMode</A>(<A>ExecutionModeType.EXECUTE_METHOD_DIRECTLY</A>
- ): executes the method directly without user intervention</LI>
- <LI>@<A>ExecutionMode</A>(
- <A>ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</A>): the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a confirmation dialog. The method is
- executed after the user activates the confirmation button. The method is NOT executed
- when the user cancels the confirmation dialog.</LI>
- <LI>@<A>ExecutionMode</A>(
- <A>ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</A>): the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a form on a new tab, so that the user
- can modify (edit) the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. The method is executed with the
- edited <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as the method parameter, when the user clicks the
- confirmation button on the button bar. The method is NOT executed when the
- user clicks on cancel in the bottom bar.</LI>
- </UL>
- <H3>Action behavior</H3> You can specify certain things about both the
- behavior and presentation of actions methods, such as their display name,
- icon, visibility, enabled state, etc with help of annotations or behavior
- methods. See chapter on <A href="08-Object-behavior">ObjectBehavior</A>.
+ <H3>Action execution modes</H3>
+ <P>
+ <A href="07-Action-Methods">ActionMethod</A>s can be annotated, so that the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> knows how the <A href="07-Action-Methods">ActionMethod</A> needs to
+ be invoked after the user has clicked on the corresponding menu item. For
+ more information see <A>ExecutionMode</A>
+ </P>
+ 
+ <H3>Action behavior</H3>
+ <P>
+ You can specify certain things about both the behavior and presentation of
+ actions methods, such as their display name, icon, visibility, enabled state,
+ etc with help of annotations or behavior methods. See the sections on
+ <A href="08-Object-behavior">ObjectBehavior</A>.
+ </P>
  
  
 

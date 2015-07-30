@@ -1,22 +1,121 @@
 <A name="Object behavior"><H1>Object behavior</H1></A>
  
 
- This section is concerned with adding to, or modifying, the behavior of
- domain objects and service objects, in order to build a richer application.
- 
- Behavior can be added with:
+ The <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>, <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s and
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can have behavior that defines how the objects act or
+ how they are displayed. Behavior can be defined with:
  <UL>
  <LI>methods that are recognized by the <A href="01-The-Introspect-Framework">IntrospectFramework</A></LI>
  <LI>annotations that are recognized by the <A href="01-The-Introspect-Framework">IntrospectFramework</A></LI>
  </UL>
- TO-DO RECOGNIZED METHODS (see naked objects doc)
+ TODO RECOGNIZED METHODS (see naked objects doc) TODO RECOGNIZED ANNOTATIONS
+ TODO verify if we missed a chapter by inspecting ClassInfo and MethodInfo and
+ PropertyInfo
  
- TO-DO RECOGNIZED ANNOTATIONS
+ <A name="Display Name"><H2>Display Name</H2></A>
+ <P>
  
- (TODO verify if we missed a chapter by inspecting ClassInfo and MethodInfo
- and PropertyInfo)
+
+ <P>
+ The <A>Class</A>Names, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Names and
+ <A href="07-Action-Methods">ActionMethod</A>Names are part of the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">ambiguous
+ language</A></P> (in terms both understand by users and developers) and should
+ therefore match both the code and user interface.
+ </P>
  
- <H3>Title</H3> The Application object, domain objects and service objects
+ <H3>DisplayName Default</H3>
+ <P>
+ 
+
+ <P>
+ <A>Class</A>Names, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Names and
+ <A href="07-Action-Methods">ActionMethod</A>Names in the <A href="https://en.wikipedia.org/wiki/Codebase">codebase</A> use names such as
+ OrderService, orderLines, addOrderLine (using no spaces, <A href="https://nl.wikipedia.org/wiki/CamelCase">camelCase</A> and no special
+ characters). If the user is a an human, more user friendly names are needed
+ such as &#8220;Orders&#8221; &#8220;Order lines&#8221; and &#8220;Add order line&#8221;. The <A href="01-The-Introspect-Framework">IntrospectFramework</A></P>
+ will therefore convert these names to a human readable format when needed.
+ </P>
+ <P>
+ The framework supports DisplayNames for multiple languages. The
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> calls the <A>LanguageProvider</A> to get the
+ displayNames from a language specific property file. For more information see
+ <A>LanguageProvider</A>.
+ </P>
+ <P>
+ TODO IMPLEMENT:
+ 
+ It is recommended that the DisplayName of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s is the
+ plural form of the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> that the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
+ represents. In example: The displayName of CustomerService is &#8220;Customers&#8221;.
+ The <A href="01-The-Introspect-Framework">IntrospectFramework</A> creates the plural DisplayName for
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s by removing the &#8220;Service&#8221; suffix and append an &#8220;s&#8221; at
+ the end (or replace the last &#8220;y&#8221; with &#8220;ies&#8221;). Use the DisplayName annotation
+ if the default plural form is incorrect.
+ </P>
+ 
+ <H3>DisplayName Annotation</H3>
+ <P>
+ 
+
+ In some cases the default DisplayName does not suffices, in example when:
+ <UL>
+ <LI>A different use of capital case is needed</LI>
+ <LI>Special characters are needed that can not be used in the code</LI>
+ <LI>The plural form of the default displayName of a ServiceObject is
+ incorrect</LI>
+ </UL>
+ <P></P>
+ In these cases you can use the @DisplayName annotation before the class
+ keyword, before the getter method of a property or before the ActionMethod.
+ </P>
+ TODO EXAMPLE ACMEWebShop
+ <P>
+ Note that the @DisplayAnnotation is intended for the English language only.
+ Use the DisplayName for multilanguage for other languages
+ </P>
+ 
+ 
+ <A name="Title"><H2>Title</H2></A> 
+ <P>
+ 
+
+ <P>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>s that have identity (entities) need to have a dynamic
+ title that help users to distinguish objects of the same type (e.g. Type
+ customer versus &#8220;John Doe&#8221;). This title should exist of all the properties
+ that identify the object. The title is therefore dynamic: it changes when the
+ value of these properties change.
+ </P>
+ 
+ <P>
+ In example: The title of a customer could be a customer number, followed by
+ the given name, followed by the family name. If the customer changes it&#8217;s
+ name, than so does the title (but not its identity)
+ </P>
+ 
+ <H3>Title Default</H3>
+ <P>
+ 
+
+ The <A href="01-The-Introspect-Framework">IntrospectFramework</A> provides a default title based on the
+ properties that are normally displayed in tables. This is a best guess. It is
+ therefore recommended to always implement the toString method.
+ </P>
+ 
+ <H3>Title (toString) method</H3>
+ <P>
+ 
+
+ <P>
+ You can define the title by overriding the the toString() method of your
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>
+ </P>
+ (TODO example with Customer toString and TitleBuilder)
+ 
+ 
+ 
+ 
+ The Application object, domain objects and service objects
  have a title which is displayed in the user interface. This title defaults to
  the class name, but you can override the title.
  
@@ -34,15 +133,13 @@
  the name of the customer, so that the customer object can be better
  identified in the user interface
  </P>
- <H3>Description</H3> 
- (TODO description what this does) (TODO annotation) (TODO
- method)
+ <H3>Description</H3> (TODO description what this does) (TODO annotation)
+ (TODO method)
  
  <H3>Icon</H3> (TODO description what this does) (TODO annotation) (TODO
  method)
  
- <H3>Visible</H3> 
- (TODO description what this does) (TODO annotation) (TODO
+ <H3>Visible</H3> (TODO description what this does) (TODO annotation) (TODO
  method)
  
  
