@@ -63,8 +63,20 @@
  
  <H3>Domain Object Property Menu</H3> 
  <P>
- &lt;@insert DomainObjectPropertyMenu}
- </P> 
+ 
+
+ TODO PICTURE property context MENU and field table row
+ context menu
+ <P>
+ The <A>DomainObjectPropertyMenu</A> is displayed as a <A href="https://en.wikipedia.org/wiki/Context_menu">context menu</A> in a
+ formview when the menu button of a referenceProperty or a row of a
+ collectionproperty is clicked. The propertyMenu allows a user to manipulate a
+ <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>. It contains all
+ <A>DomainObjectPropertyActionMethod</A>s of and all <A href="07-Action-Methods">ActionMethod</A>s of
+ <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that take the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as a parameter.
+ Each <A href="03-The-Service-Layer#service-objects">ServiceObject</A></P> is displayed as a sub menu.
+ </P>
+  
  
  <A name="Action Methods for Service Objects"><H2>Action Methods for Service Objects</H2></A>
  <P>
@@ -101,7 +113,7 @@
  
  
  
- <H3>Action Methods Convention</H3>
+ <A name="Action Methods Convention"><H2>Action Methods Convention</H2></A>
  <P>
  Any method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
  Action method, provided that it complies with the following convention:
@@ -116,7 +128,7 @@
  <LI>The method is public (not private)</LI>
  <LI>The method is NOT static</LI>
  </UL>
- <H3>Action method names</H3>
+ <A name="Action method names"><H2>Action method names</H2></A>
  <P>
  The name of an <A href="07-Action-Methods">ActionMethod</A> should describe the action and match the
  <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
@@ -126,13 +138,13 @@
  therefore be avoided where possible. Method names like registerNewBirth,
  registerMarriage, registerPersonDeceased would be better names.
  </P>
- <H3>Action method parameter</H3>
+ <A name="Action method parameter"><H2>Action method parameter</H2></A>
  <P>
  An action method either has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as
  a parameter. If not, the Introspect Framework will not recognize a method as
  an <A href="07-Action-Methods">ActionMethod</A>.
  </P>
- <H3>Action method return value</H3>
+ <A name="Action method return value"><H2>Action method return value</H2></A>
  <P>
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the output of a method, depending
  on the type of the action method return value:
@@ -156,7 +168,7 @@
  "Save as" dialog" so that the file can be down loaded.</LI>
  </UL>
  </P>
- <H3>Action execution modes</H3>
+ <A name="Action execution modes"><H2>Action execution modes</H2></A>
  <P>
  <A href="07-Action-Methods">ActionMethod</A>s can be annotated, so that the
  <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> knows how the <A href="07-Action-Methods">ActionMethod</A> needs to
@@ -164,7 +176,7 @@
  more information see <A>ExecutionMode</A>
  </P>
  
- <H3>Action behavior</H3>
+ <A name="Action behavior"><H2>Action behavior</H2></A>
  <P>
  You can specify certain things about both the behavior and presentation of
  actions methods, such as their display name, icon, visibility, enabled state,

@@ -23,7 +23,7 @@
  therefore match both the code and user interface.
  </P>
  
- <H3>DisplayName Default</H3>
+ <H3>Description Default</H3>
  <P>
  
 
@@ -32,46 +32,42 @@
  <A href="07-Action-Methods">ActionMethod</A>Names in the <A href="https://en.wikipedia.org/wiki/Codebase">codebase</A> use names such as
  OrderService, orderLines, addOrderLine (using no spaces, <A href="https://nl.wikipedia.org/wiki/CamelCase">camelCase</A> and no special
  characters). If the user is a an human, more user friendly names are needed
- such as &#8220;Orders&#8221; &#8220;Order lines&#8221; and &#8220;Add order line&#8221;. The <A href="01-The-Introspect-Framework">IntrospectFramework</A></P>
- will therefore convert these names to a human readable format when needed.
+ such as &#8220;Orders&#8221; &#8220;Order lines&#8221; and &#8220;Add order line&#8221;. The
+ <A href="01-The-Introspect-Framework">IntrospectFramework</A></P> will therefore convert these names to a human
+ readable format when needed.
  </P>
  <P>
- The framework supports DisplayNames for multiple languages. The
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> calls the <A>LanguageProvider</A> to get the
- displayNames from a language specific property file. For more information see
+ The <A href="01-The-Introspect-Framework">IntrospectFramework</A> supports DisplayNames for multiple languages.
+ The <A>LanguageProvider</A> is used to get the default displayNames from a
+ language specific property files. For more information see
  <A>LanguageProvider</A>.
  </P>
  <P>
  TODO IMPLEMENT:
  
- It is recommended that the DisplayName of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s is the
+ It is recommended that the Description of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s is the
  plural form of the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> that the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
  represents. In example: The displayName of CustomerService is &#8220;Customers&#8221;.
- The <A href="01-The-Introspect-Framework">IntrospectFramework</A> creates the plural DisplayName for
+ The <A href="01-The-Introspect-Framework">IntrospectFramework</A> creates the plural Description for
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s by removing the &#8220;Service&#8221; suffix and append an &#8220;s&#8221; at
- the end (or replace the last &#8220;y&#8221; with &#8220;ies&#8221;). Use the DisplayName annotation
+ the end (or replace the last &#8220;y&#8221; with &#8220;ies&#8221;). Use the Description annotation
  if the default plural form is incorrect.
  </P>
  
- <H3>DisplayName Annotation</H3>
+ <H3>Description Annotation</H3>
  <P>
  
 
- In some cases the default DisplayName does not suffices, in example when:
- <UL>
- <LI>A different use of capital case is needed</LI>
- <LI>Special characters are needed that can not be used in the code</LI>
- <LI>The plural form of the default displayName of a ServiceObject is
- incorrect</LI>
- </UL>
- <P></P>
- In these cases you can use the @DisplayName annotation before the class
- keyword, before the getter method of a property or before the ActionMethod.
- </P>
- TODO EXAMPLE ACMEWebShop
  <P>
- Note that the @DisplayAnnotation is intended for the English language only.
- Use the DisplayName for multilanguage for other languages
+ You can override the default description value for the English language, by
+ putting the <A>Description</A> annotation before the getter method of a
+ <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or before an <A href="07-Action-Methods">ActionMethod</A></P>
+ </P>
+ TODO EXAMPLE
+ <P>
+ Note that the <A>Description</A> annotation is intended for the English
+ language only. Use the Description default if you want to use multiple
+ languages
  </P>
  
  
@@ -144,32 +140,40 @@
  TODO implement naked object style
  
  
- 
- 
- The Application object, domain objects and service objects
- have a title which is displayed in the user interface. This title defaults to
- the class name, but you can override the title.
- 
- (TODO title annotation + example)
- 
- (TODO title method + example)
- 
- (TODO toString method + example)
- 
- (TODO titlebuilder + example)
+ <A name="Description"><H2>Description</H2></A> 
  <P>
- For domain objects it makes sence to override the title so that the domain
- object can be better identified. For example: the default title for a
- customer object will be &#8220;Customer&#8221;. It makes since to override the title with
- the name of the customer, so that the customer object can be better
- identified in the user interface
+ 
+
+ <P>
+ Each <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></P> can have a text to
+ explain the class member in more detail. This description is often displayed
+ in a graphical user interface when the user hovers over the property or
+ action menu.
  </P>
- <H3>Description</H3> (TODO description what this does) (TODO annotation)
- (TODO method)
  
- <H3>Icon</H3> (TODO description what this does) (TODO annotation) (TODO
- method)
+ <H3>Description Default</H3>
+ <P>
  
+
+ <P>
+ By default the description is the same as the Description, therefore it is
+ recommended to override the default value where needed. You can override the
+ default value by defining the description in the language property files (see
+ <A>LanguageProvider</A></P>) or by adding a description annotation.
+ </P>
+ 
+ 
+  <H3>Description Annotation</H3>
+ <P>
+ 
+
+ See <A>Description</A> annotation
+ </P>
+ 
+ <A name="Icon"><H2>Icon</H2></A> 
+ <P>
+ 
+ </P>
  <H3>Visible</H3> (TODO description what this does) (TODO annotation) (TODO
  method)
  
