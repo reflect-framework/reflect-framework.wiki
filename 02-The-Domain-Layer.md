@@ -121,8 +121,8 @@
  <UL>
  <LI>Getter and setter methods (and possible fields): that define <A href="http://en.wikipedia.org/wiki/Property_(programming)">properties</A></LI>
  <LI><A>DomainObjectActionMethod</A>s: that define user actions</LI>
- <LI>Methods: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
- <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
+ <LI>Methods: that define <A href="08-Object-behavior">ObjectBehavior</A></LI>
+ <LI>Annotations: that define <A href="08-Object-behavior">ObjectBehavior</A></LI>
  </UL>
  These members are discussed in more detail in the following paragraphs.
  </P>
@@ -244,26 +244,26 @@
  display a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> property as a <A href="http://en.wikipedia.org/wiki/Text_box">textbox</A>, containing the
  referenced object (as an icon and title) and a menu button. The menu button
  will open a <A href="http://en.wikipedia.org/wiki/Context_menu">context
- menu</A>, that contains <A>ActionMethod</A>s to manipulate the property
+ menu</A>, that contains <A href="07-Action-Methods">ActionMethod</A>s to manipulate the property
  value.</LI>
  <LI>Collection Property: A 'collection property' is a property that returns
  an collection of either value properties (<A href="null">primitive data type</A>) or reference properties (<A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s).
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display these types as a table. If
  the user clicks on a row a <A href="http://en.wikipedia.org/wiki/Context_menu">context menu</A> opens,
- containing <A>ActionMethod</A>s to manipulate the property value. Note that
+ containing <A href="07-Action-Methods">ActionMethod</A>s to manipulate the property value. Note that
  you will need to annotate the getter method with a @<A>GenericReturnType</A>
  annotation in which you need to define the property type. Collections must be
  initialized (collection properties should never return null). Collection
  properties should not contain large collections. If you have a big collection
  associated with a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> it is better to return the collection
- from an <A>ActionMethod</A> in the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>, so that the table
+ from an <A href="07-Action-Methods">ActionMethod</A> in the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>, so that the table
  is displayed on a new tab.</LI>
  </UL>
  
  <H3>Property behavior</H3>
  You can specify certain things about both the behavior and presentation of
  properties by adding specific attributes or methods. See section
- <A href="07-Object-behavior">ObjectBehavior</A>.
+ <A href="08-Object-behavior">ObjectBehavior</A>.
 
  </P></P>
  

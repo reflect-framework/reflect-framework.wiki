@@ -15,7 +15,7 @@
  
  <A name="Provider Objects"><H2>Provider Objects</H2></A> 
 
- <A href="05-The-Provider-Layer#provider-objects">Provider</A>s are responsible for different <A href="cross cutting concerns">cross cutting concerns</A> within an
+ <A href="05-The-Provider-Layer#provider-objects">Provider</A>s are responsible for different <A href="cross cutting concerns">cross cutting concerns</A> within an 
  <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> such as:
  <UL>
  <LI>Authorization (see <A>AuthorizationProvider</A>)</LI>
@@ -73,9 +73,6 @@
  implementations, depending on the authorization mechanism you prefer. In
  example: you could write an implementation that uses:
  <UL>
- <LI>
- the <A>DefaultAuthorizationProvider</A> (always returns true on the
- <A>.userInRole(String)</A> method)</LI>
  <LI>hard coded authorization</LI>
  <LI>file based authorization</LI>
  <LI>database authorization</LI>
@@ -101,79 +98,169 @@
  
  <H3>Using an AuthorizationProvider</H3>
  <P>
- You can get a reference to the <A>AuthorizationProvider</A> by adding a
- <A>AuthorizationProvider</A> parameter in the constructor of your
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>, <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>.
- The registered <A>AuthorizationProvider</A> will than be given to the
- constructor when the object in which you need it will be instantiated by the
- <A href="01-The-Introspect-Framework">IntrospectFramework</A>. You can then link the constructor parameter to a
- private field so you can use the <A>AuthorizationProvider</A> throughout the
- class. It is often used with behavioral enabled and visible methods (see
- chapter <A href="07-Object-behavior">ObjectBehavior</A>).
+ The <A>AuthorizationProvider</A> is used by the @Hidden and @Disabled
+ annotations (see <A href="08-Object-behavior">ObjectBehavior</A>). If you want to use the
+ <A>AuthorizationProvider</A> in your code you need to inject it into your
+ object (see <A>ConstructionInjection</A>)
  </P>
- 
- Code example
- 
-```
- public class OrderService {
- 
- 	private final AuthorizationProvider authorizationProvider;
- 	private final AuthorizationProvider OrderRepository;
- 
- 	public OrderService(AuthorizationProvider authorizationProvider,
- 			OrderRepository orderRepository) {
- 		this.authorizationProvider = authorizationProvider;
- 	}
- 
- 	public List&lt;Orders&gt; ordersWaitingForPayment() {
- 		orderrepository.ordersWaitingForPayment();
- 	}
- 
- 	public boolean ordersWaitingForPaymentVisible() {
- 		return authorizationProvider.userInRole(UserRoles.SalesManager);
- 	}
- }
- 
- 
-```
- 
- <P>
- Note that if an user is not authorized to change a
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or call an <A>ActionMethod</A> it is best to
- hide the method or property instead of disabling it. In general you do not
- want to confuse users with options that they are not allowed to use anyway.
- </P>
- 
- <P>
- Note that <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s are
- automatically created by the framework. DomainObjects that need dependency
- injection will need to be created using the <A>ServiceContainer</A> (see
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> chapter).
- </P>
- 
  <A name="Validation Provider"><H2>Validation Provider</H2></A>
  <P>
  
+
+ <P>
+ The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> sometimes let&#8217;s the user edit an
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> before it is passed as an <A href="07-Action-Methods">ActionMethod</A> parameter
+ (depending on how the ActionMethod is annotated, see <A>ExecutionMode</A> ).
+ The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> then validates the edited
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> using the <A>ValidationProvider</A> before the
+ <A href="07-Action-Methods">ActionMethod</A> is called.The <A>ValidationProvider</A> will use
+ ValidationAnnotationsTODO_LINK and ValidationMethods_TODO_LINK that are
+ located in the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>s them selves so that they can be
+ validated.
  </P>
+ 
+ <H3>ValidationProvider implementation</H3>
+ <P>
+ There are many validation libraries and frameworks available. The
+ IntrospectFramework complies with the JSR303 by using the TODO!!!! library,
+ combined with its own BehaviouralMethods_TODO_LINK. You are free to implement or extend
+ your own implementation and register it to your <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> by
+ overriding the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getValidationProviderClass()</A> method
+ </P>
+ 
  <A name="Language Provider"><H2>Language Provider</H2></A>
  <P>
  
+
+ <P>
+ The <A>LanguageProvider</A> makes multilingual support possible. The
+ <A href="01-The-Introspect-Framework">IntrospectFramework</A> supports the English language by default because
+ these texts are embedded in the code as part of the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
+ Language</A></P> (it does not make sense to mix an other language into your
+ code).
  </P>
+ <H3>Language property files</H3>
+ <P>
+ Texts for other languages are stored in property files. The name of the need
+ to have the following file name: TODO VERIFY FORMAT &lt;application
+ configuration folder&gt;/Resources_&lt;Language_code&gt;.properties
+ </P>
+ Where:
+ <UL>
+ <LI>
+ &lt;application configuration folder&gt; These files need to be located at
+ the configuration folder of the application. See PathProvider for more
+ information</LI>
+ <LI>&lt;Language_code&gt; two letter language code (see java <A>Locale</A>)</LI>
+ </UL>
+ 
+ <P>
+ The language property files comply to the Java <A href="https://en.wikipedia.org/wiki/.properties">.properties</A> standard and
+ thus contain key value pairs.
+ <UL>
+ <LI>
+ The key is an reference to part of the code. Keys have the following format:
+ &lt;packageName&gt;.&lt;classname&gt; or
+ &lt;packageName&gt;.&lt;classname&gt;.&lt;propertyName&gt; or
+ &lt;packageName&gt;.&lt;classname&gt;.&lt;actionMethodName&gt;, followed by
+ .displayname or.description (see examples below)</LI>
+ <LI>The value is the translated text. Special characters are supported with
+ Unicode (&#92;u&lt;number&gt; e.g. &#92;u20AC=&#8364;). There are several free tools
+ available to edit .properties file with good Unicode support.</LI>
+ </UL>
+ </P>
+ <P>
+ Examples of key value lines in property files:
+ <UL>
+ <LI>
+ com.acme.order.ShoppingCart.displayname=Winkel wagen</LI>
+ <LI>com.acme.product.ProductService.displayname=Producten</LI>
+ </UL></P>
+ 
+ <H3>Getting the translated text</H3>
+ <P>
+ The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will call the <A>LanguageProvider</A> to
+ try and get the appropriate text from the language property files (depending
+ on the selected language in the graphical user interface). If it can&#8217;t find
+ this value it will display the default values (in English)
+ </P>
+ <P>
+ An other way to get a translated text is to inject the
+ <A>LanguageProvider</A> into the object that needs it and use it in your
+ code (see <A>ConstructionInjection</A>)
+ </P>
+ <UL>
+ <LI>TODO CODE EXAMPLE OF VALIDATION TEXTS OR EXCEPTION TEXTS</LI>
+ <LI>TODO EXPLAIN HOW THE LANGUAGE IS SELECTED</LI>
+ <LI>TODO HOW TO SET DEFAULT TEXT OTHER THAN DEFAULT</LI>
+ <LI>TODO EXPLAIN HOW TO GENERATE OR UPDATE LANGUAGE PROPERTY FILES WITH A
+ SPECIAL INTROSPECT APPLICATION</LI>
+ </UL>
+ 
  <A name="Notification Provider"><H2>Notification Provider</H2></A>
  <P>
+ 
+
+ <UL>
+ <LI>TODO What it does</LI>
+ <LI>TODO How you can use it (or explain who uses it)</LI>
+ <LI>TODO Code example</LI>
+ <LI>TODO How to register a custom ... provider</LI>
+ </UL>
  
  </P>
  <A name="Path Provider"><H2>Path Provider</H2></A>
  <P>
  
+
+ <P></P>
+ The PathProvider provides the locations of files that are needed within an
+ IntrospectApplication.
  </P>
+ <P>
+ The actual file location depends on the type of introspectApplication used.
+ </P>
+ <UL>
+ <LI>TODO explain interface</LI>
+ <LI>TODO explain the different file locations for swing, android, vaadin</LI>
+ </UL>
+ The <A>PathProvider</A> is used by the user interfaceController and can also
+ be used in other objects: TODO Code example file path to database in
+ <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>
+ 
+ <P>
+ You can provide your own implementation of the <A>PathProvider</A>. You can register
+ your customizer <A>PathProvider</A> implementation by overriding the
+ <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getPathProviderClass()</A> method.
+ </P>
+ 
  <A name="Reflection Provider"><H2>Reflection Provider</H2></A>
  <P>
  
+
+ The <A>ReflectionProvider</A> provides information on objects (
+ <A>ClassInfo</A>), properties (<A>PropertyInfo</A>) of <A href="07-Action-Methods">ActionMethod</A>
+ (<A>MethodInfo</A>) using <A href="https://en.wikipedia.org/wiki/Reflection_(computer_programming)">reflection</A>. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> uses this information to
+ know how the user interface should look like and behave.
+ 
+ You can use the <A>ReflectionProvider</A> in your code when you need meta
+ information (See <A>ConstructionInjection</A>)
+ 
+ TODO Code example
  </P>
  <A name="About Provider"><H2>About Provider</H2></A>
  <P>
  
+
+ The <A>AboutProvider</A> provides the following information on all objects
+ used in an <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>:
+ <UL>
+ <LI>The class name</LI>
+ <LI>The package name (jar,war,etc...)</LI>
+ <LI>The version of the jar file (from the meta info file)</LI>
+ <LI>The authors of the jar file (from the meta info file)</LI>
+ </UL>
+ This about information can be displayed on a graphical user interface.
  </P>
  
  

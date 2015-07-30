@@ -29,10 +29,10 @@
  There is a client that needs to be served. For the IntrospectFramework this
  is the user, trough the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A></LI>
  <LI>There are activities\ operations. For the IntrospectFramework these are
- defined as <A>ActionMethod</A>'s</LI>
+ defined as <A href="07-Action-Methods">ActionMethod</A>'s</LI>
  <LI>An activity\ operation is done with other things. For the
  IntrospectFramework these operations are done with or on <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>
- s trough <A>ActionMethod</A> parameters and return values</LI>
+ s trough <A href="07-Action-Methods">ActionMethod</A> parameters and return values</LI>
  </UL>
  </P>
  Eric Evans explains in his book <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven
@@ -154,13 +154,13 @@
  Service objects contain:
  <UL>
  <LI><A>ServiceObjectActionMethod</A>s: that define user actions</LI>
- <LI>Methods: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
- <LI>Annotations: that define <A href="07-Object-behavior">ObjectBehavior</A></LI>
+ <LI>Methods: that define <A href="08-Object-behavior">ObjectBehavior</A></LI>
+ <LI>Annotations: that define <A href="08-Object-behavior">ObjectBehavior</A></LI>
  </UL>
  These members are discussed in more detail in the following paragraphs.
  </P>
  <A name="Action Methods"><H2>Action Methods</H2></A> 
-<P><A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are all about <A>ActionMethod</A>s that represent the main menu items (see section <A>ServiceObjectActionMethod</A>)
+<P><A href="03-The-Service-Layer#service-objects">ServiceObject</A>s are all about <A href="07-Action-Methods">ActionMethod</A>s that represent the main menu items (see section <A>ServiceObjectActionMethod</A>)
 </P>
  
  

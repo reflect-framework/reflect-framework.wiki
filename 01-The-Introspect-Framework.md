@@ -30,7 +30,7 @@
  </P>
  <P>
  If you want to start coding right now (even if you are a beginner) please go
- to the <A href="08-Getting-Started">IntrospectGettingStarted</A> section. If you want to know more about the
+ to the <A href="09-Getting-Started">IntrospectGettingStarted</A> section. If you want to know more about the
  Introspect Framework keep reading....
  </P>
  <A name="Why the Introspect framework was developed"><H2>Why the Introspect framework was developed</H2></A> 
@@ -335,7 +335,7 @@
  An Introspect application has several purposes:
  <UL>
  <LI>It provides the name, icon and description of the application (see
- <A href="07-Object-behavior">ObjectBehavior</A>)</LI>
+ <A href="08-Object-behavior">ObjectBehavior</A>)</LI>
  <LI>It provides the location of the distribution package (jar, war)</LI>
  <LI>It provides the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> type, needed for the
  application with the
@@ -402,7 +402,7 @@
  
 ```
  <P>
- For more (detailed) examples see the <A href="08-Getting-Started">IntrospectGettingStarted</A> section.
+ For more (detailed) examples see the <A href="09-Getting-Started">IntrospectGettingStarted</A> section.
  </P>
  
  <A name="Starting a new Introspect Project"><H2>Starting a new Introspect Project</H2></A> 
@@ -413,7 +413,7 @@
  </P>
  <P>
  First decide on the type of application you want to create. Then look up the
- corresponding paragraph in the <A href="08-Getting-Started">IntrospectGettingStarted</A> section.
+ corresponding paragraph in the <A href="09-Getting-Started">IntrospectGettingStarted</A> section.
  There you will learn how to create a java project that contains an
  application class that extends the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> class. This
  class will initialize and start the <A href="01-The-Introspect-Framework">IntrospectFramework</A>. This class
