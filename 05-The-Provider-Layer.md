@@ -1,5 +1,4 @@
-<A name="The Provider Layer"><H1>The Provider Layer</H1></A>
- 
+<A name="The Provider Layer"><H1>The Provider Layer</H1></A> 
 
  <P>The <A href="05-The-Provider-Layer">ProviderLayer</A> contains <A href="05-The-Provider-Layer#provider-objects">Provider</A> objects that provide generic
  <A href="01-The-Introspect-Framework">IntrospectFramework</A> capabilities (<A href="cross cutting concerns">cross cutting concerns</A>) to support the higher layers (see

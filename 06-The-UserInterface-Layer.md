@@ -1,5 +1,4 @@
-<A name="The UserInterface Layer"><H1>The UserInterface Layer</H1></A>
- 
+<A name="The UserInterface Layer"><H1>The UserInterface Layer</H1></A> 
 
  
  The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> is also know as presentation layer (although I

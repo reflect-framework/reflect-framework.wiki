@@ -1,5 +1,4 @@
-<A name="The Infrastructure Layer"><H1>The Infrastructure Layer</H1></A>
- 
+<A name="The Infrastructure Layer"><H1>The Infrastructure Layer</H1></A> 
 
  <P>
  The <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> contains <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s that

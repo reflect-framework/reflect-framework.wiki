@@ -1,5 +1,4 @@
-<A name="The Service Layer"><H1>The Service Layer</H1></A>
- 
+<A name="The Service Layer"><H1>The Service Layer</H1></A> 
 
  <P>
  The <A href="03-The-Service-Layer">ServiceLayer</A> (sometimes also called <A href="application layer">application layer</A>) gives the user access to the

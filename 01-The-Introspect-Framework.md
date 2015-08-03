@@ -1,5 +1,4 @@
 <A name="The Introspect Framework"><H1>The Introspect Framework</H1></A> 
- 
 
  <P>
  Introspect is a light weight <A href="http://en.wikipedia.org/wiki/Java_(programming_language)">Java</A> <A href="http://en.wikipedia.org/wiki/Application_framework">Application

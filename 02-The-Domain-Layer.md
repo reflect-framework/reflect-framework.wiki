@@ -1,5 +1,4 @@
-<A name="The Domain Layer"><H1>The Domain Layer</H1></A>
- 
+<A name="The Domain Layer"><H1>The Domain Layer</H1></A> 
 
  The Domain layer is the heart of any Introspect application. The domain layer
  represents:

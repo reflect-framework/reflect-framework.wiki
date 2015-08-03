@@ -1,5 +1,4 @@
-<A name="Development"><H1>Development</H1></A>
- 
+<A name="Development"><H1>Development</H1></A> 
 
  <UL>
  <LI><A href="https://github.com/ntenhoeve/Introspect-Framework/issues">Issue Tracker</A></LI>

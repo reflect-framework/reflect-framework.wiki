@@ -1,5 +1,4 @@
-<A name="Action Methods"><H1>Action Methods</H1></A>
- 
+<A name="Action Methods"><H1>Action Methods</H1></A> 
 
  <P>
  An <A href="07-Action-Methods">ActionMethod</A> is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or
@@ -102,11 +101,11 @@
  again using the main toolbar. The main menu provides the user access to the
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s so that the user can work on them. The <A>MainMenu</A> contains all
  <A href="07-Action-Methods">ActionMethod</A>s of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that either have no method parameter or have
- an parameterFactory_TODO_LINK.
+ an <A>ParameterFactory</A>.
  </P>
  <P>
  <A href="07-Action-Methods">ActionMethod</A>s of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that take a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as a parameter and
- have no parameterFactory_TODO_LINK are displayed in <A>DomainObjectMenu</A>s and
+ have no <A>ParameterFactory</A> are displayed in <A>DomainObjectMenu</A>s and
  propertyMenus.
  </P>
  Each <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is always displayed as a sub menu

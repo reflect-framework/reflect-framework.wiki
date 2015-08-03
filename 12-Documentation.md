@@ -1,6 +1,12 @@
 <A name="Documentation"><H1>Documentation</H1></A>
-   <UL>
- <LI><A href="https://github.com/ntenhoeve/Introspect-Framework/wiki">Documentation as Git Hub Wiki</A></LI>
+ <P>
+ The documentation of the <A href="01-The-Introspect-Framework">IntrospectFramework</A> is generated from its JavaDoc
+ (starting with the <A>IntrospectDocumentation</A> file) and released in different
+ formats and different location with help of the SoftwareDocumentationGenerator:
+ </P>
+ <UL>
+ <LI><A href="https://github.com/ntenhoeve/Introspect-Framework/wiki">Documentation
+ as Git Hub Wiki</A></LI>
  <LI><A href="http://ntenhoeve.github.io">Documentation as Web Page</A></LI>
  </UL>
  
