@@ -223,8 +223,8 @@
 
  <P>
  The <A href="01-The-Introspect-Framework">IntrospectFramework</A> is a dependency injection framework and
- consists of several <A href="http://en.wikipedia.org/wiki/Dependency_injection">dependency
- injection containters</A>.
+ consists of several <A href="http://en.wikipedia.org/wiki/Dependency_injection">dependency injection
+ containers</A>.
  </P>
  <P>
  Please read <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin
@@ -235,7 +235,8 @@
  Each <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> is responsible for:
  <UL>
  <LI>Creating new instances of types that are registered to a
- <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> with the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>.get...Class() or .get...Classes() methods</LI>
+ <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> with the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>
+ .get...Class() or .get...Classes() methods</LI>
  <LI>Linking dependencies (references to other objects) to these new instances
  (using constructor injection)</LI>
  <LI>Caching these new instances, if we only need one instance (like a
@@ -244,8 +245,8 @@
  </P>
  <P>
  The <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A> consists of several layers. Each layer has
- its own <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that is for managing the objects in the
- same layer:
+ its own <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that is for managing the objects
+ in the same layer:
  <UL>
  <LI><A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>: <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> object is
  managed by a <A>UserInterfaceContainer</A>. The
@@ -264,8 +265,7 @@
  </UL>
  </P>
  
- <H3>Constructor Injection</H3>
- 
+ <H3>Constructor Injection</H3> 
 
  <P>
  The <A href="01-The-Introspect-Framework">IntrospectFramework</A> favors constructor injection (see <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</A>'s easy to

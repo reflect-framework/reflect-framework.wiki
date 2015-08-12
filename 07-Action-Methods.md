@@ -123,7 +123,7 @@
  (see below)</LI>
  <LI>The method is not a getter method or a setter method (see
  <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>)</LI>
- <LI>The method is not a BehaviorMethod_TODO-LINK</LI>
+ <LI>The method is not a <A>BehavioralMethod</A></LI>
  <LI>The method is public (not private)</LI>
  <LI>The method is NOT static</LI>
  </UL>

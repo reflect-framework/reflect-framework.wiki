@@ -83,7 +83,46 @@
  <LI>or other</LI>
  </UL>
  
- TODO add example of a hard coded <A>AuthorizationProvider</A>
+ An example of a basic hard coded validation
+ 
+ 
+```
+ public class AcmeAuthorizationProvider implements AuthorizationProvider {
+ 
+ 	private final List&lt;User&gt; users;
+ 	private User currentUser;
+ 
+ 	public AcmeAuthorizationProvider() {
+ 		users = new ArrayList&lt;&gt;();
+ 		users.add(new User(&quot;carla&quot;, &quot;pasword1&quot;, &quot;salesmanager&quot;));
+ 		users.add(new User(&quot;john&quot;, &quot;pasword2&quot;, &quot;customer&quot;));
+ 	}
+ 
+ 	public void login(String userName, String password)
+ 			throws InvalidNameOrPasswordException {
+ 		for (User user : users) {
+ 			if (user.isValid(userName, password)) {
+ 				currentUser = user;
+ 				return;
+ 			}
+ 		}
+ 		throw new InvalidNameOrPasswordException();
+ 	}
+ 
+ 	&#064;Override
+ 	public String getCurrentUserName() {
+ 		return currentUser == null ? &quot;&quot; : currentUser.getName();
+ 	}
+ 
+ 	&#064;Override
+ 	public boolean userInRole(String role) {
+ 		return currentUser == null ? false : currentUser.inRole(role);
+ 	}
+ 
+ }
+ 
+ 
+```
  
  <H3>Registering an AuthorizationProvider</H3>
  <P>
@@ -239,7 +278,7 @@
 
  The <A>ReflectionProvider</A> provides information on objects (
  <A>ClassInfo</A>), properties (<A>PropertyInfo</A>) of <A href="07-Action-Methods">ActionMethod</A>
- (<A>MethodInfo</A>) using <A href="https://en.wikipedia.org/wiki/Reflection_(computer_programming)">reflection</A>. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> uses this information to
+ (<A>ActionMethodInfo</A>) using <A href="https://en.wikipedia.org/wiki/Reflection_(computer_programming)">reflection</A>. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> uses this information to
  know how the user interface should look like and behave.
  
  You can use the <A>ReflectionProvider</A> in your code when you need meta

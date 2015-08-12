@@ -36,18 +36,19 @@
 
  <P>
  <A>BehavioralMethod</A>s are recognized by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>
- and dynamically define how <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s or
- <A href="07-Action-Methods">ActionMethod</A></P>s behave (how they act and how they displayed). Dynamic
- means that the behavior can change over time, depending on the state of the
- object (property values).
+ and dynamically define how <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s,
+ <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s or <A href="07-Action-Methods">ActionMethod</A></P>s behave (how they act
+ and how they displayed). Dynamic means that the behavior can change over
+ time, depending on the state of the object (property values).
  </P>
  
  <H3>Behavioral Method Convention</H3>
  <UL>
- <LI>Syntax: &ltbehaviourName&gt;&ltmemberName&gt;<BR>
- &ltbehaviourName&gt;= A behavior like Icon, Hidden, Disabled, etc)<BR>
- &ltmemberName&gt;= can be a <A>Class</A>Name, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
- Name, or a <A href="07-Action-Methods">ActionMethod</A>Name</LI>
+ <LI>Syntax: &ltmemberName&gt;&ltbehaviourName&gt;<BR>
+ &ltmemberName&gt;= can be a <A>Class</A>Name, a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
+ Name or a <A href="07-Action-Methods">ActionMethod</A>Name<BR>
+ &ltbehaviourName&gt;= A behavior like Icon, Hidden, Disabled, Validation, etc
+ </LI>
  <LI><A>BehavioralMethod</A>s do NOT have any parameters</LI>
  <LI><A>BehavioralMethod</A>s ALWAYS return a value (see
  <A>BehavioralMethod.returnType()</A> of the different implementations</LI>
@@ -71,22 +72,19 @@
 
  <P>
  The <A>Class</A>Names, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Names and
- <A href="07-Action-Methods">ActionMethod</A>Names are part of the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">ambiguous
+ <A href="07-Action-Methods">ActionMethod</A>Names are part of the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">ubiquitous
  language</A></P> (in terms both understand by users and developers) and should
  therefore match both the code and user interface.
  </P>
  
- <H3>Description Default</H3>
- <P>
- 
-
+ <H3>DisplayName Default</H3>
  <P>
  <A>Class</A>Names, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Names and
  <A href="07-Action-Methods">ActionMethod</A>Names in the <A href="https://en.wikipedia.org/wiki/Codebase">codebase</A> use names such as
  OrderService, orderLines, addOrderLine (using no spaces, <A href="https://nl.wikipedia.org/wiki/CamelCase">camelCase</A> and no special
  characters). If the user is a an human, more user friendly names are needed
  such as &#8220;Orders&#8221; &#8220;Order lines&#8221; and &#8220;Add order line&#8221;. The
- <A href="01-The-Introspect-Framework">IntrospectFramework</A></P> will therefore convert these names to a human
+ <A href="01-The-Introspect-Framework">IntrospectFramework</A> will therefore convert these names to a human
  readable format when needed.
  </P>
  <P>
@@ -95,17 +93,8 @@
  language specific property files. For more information see
  <A>LanguageProvider</A>.
  </P>
- <P>
- It is recommended that the Description of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s is the
- plural form of the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> that the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
- represents. In example: The displayName of CustomerService is &#8220;Customers&#8221;.
- The <A href="01-The-Introspect-Framework">IntrospectFramework</A> creates the plural Description for
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s by removing the &#8220;Service&#8221; suffix and append an &#8220;s&#8221; at
- the end (or replace the last &#8220;y&#8221; with &#8220;ies&#8221;). Use the Description annotation
- if the default plural form is incorrect.
- </P>
  
- <H3>Description Annotation</H3>
+ <H3>DisplayName Annotation</H3>
  <P>
  
 
@@ -117,7 +106,7 @@
  incorrect</LI>
  </UL>
  <P>
- In these cases you can use the <A>Description</A></P> annotation before the class
+ In these cases you can use the <A>DisplayName</A></P> annotation before the class
  keyword, before the getter method of a property or before the ActionMethod.
  </P>
  TODO EXAMPLE ACMEWebShop
@@ -148,8 +137,6 @@
  
  <H3>Title Default</H3>
  <P>
- 
-
  The <A href="01-The-Introspect-Framework">IntrospectFramework</A> provides a default title based on the
  properties that are normally displayed in tables. This is a best guess. It is
  therefore recommended to always implement the toString method.
@@ -157,16 +144,14 @@
  
  <H3>Title (toString) method</H3>
  <P>
- 
-
- <P>
  You can define the title by overriding the the toString() method of your
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>
  </P>
+ <P>
  (TODO example with Customer toString and TitleBuilder)
+ </P>
  
- 
-<H3>Title builder</H3>
+ <H3>Title builder</H3>
  <P>
  
 
@@ -211,15 +196,11 @@
  
  <H3>Description Default</H3>
  <P>
- 
-
- <P>
  By default the description is the same as the Description, therefore it is
  recommended to override the default value where needed. You can override the
  default value by defining the description in the language property files (see
- <A>LanguageProvider</A></P>) or by adding a description annotation.
+ <A>LanguageProvider</A>) or by adding a description annotation.
  </P>
- 
  
   <H3>Description Annotation</H3>
  <P>
@@ -333,153 +314,15 @@
  <P>
  
 
- A <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A> is visible on
- the user interface by default,but in some cases you may want to hide them,
- e.g.:
- <UL>
- <LI>Because not all information needs to be displayed in the user interface
- (e.g. a database id key or version number for optimistic locking)</LI>
- <LI>Because you want to limit the number of visible properties in a table
- (e.g. to limit the number of columns in a table to prevent the table to
- become cluttered with to much information)</LI>
- <LI>Depending on the state of a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> you do not want to display
- Irrelevant information</LI>
- <LI>Depending on the state of a domain object you do not want a user to
- activate an action method (e.g. hide an <A href="07-Action-Methods">ActionMethod</A> &#8220;submit&#8221; once the
- domainObject already is submitted)</LI>
- <LI>Because a user is not authorized to see a property value</LI>
- <LI>Because a user is not authorized to activate an <A href="07-Action-Methods">ActionMethod</A></LI>
- </UL>
- 
- <H3>Hidden Annotation</H3>
- <P>
- 
-
- <P>
- You can hide a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> by putting the <A>Hidden</A>
- annotation before the getter method or you can hide an <A href="07-Action-Methods">ActionMethod</A>
- by putting the <A>Hidden</A></P> annotation before the </P><A href="07-Action-Methods">ActionMethod</A>.
+ See <A>HiddenModelFactory</A>
  </P>
- <P>
- Syntax: @Hidden(hiddenFor, exceptForUsers, exceptForRoles)
- </P>
- <P>
- Parameters:
- <UL>
- <LI>hiddenFor: optional and for properties only: to indicate if the property
- should be hidden in <A>FormView</A>s, <A>TableView</A>s or both.</LI>
- <LI>ExceptForUsers: optional comma separated string of users names that are
- allowed to see the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></LI>
- <LI>exceptForRoles: optional comma separated string of user roles that are
- allowed to see the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></LI>
- </UL>
- </P>
- TODO EXAMPLE
- 
- 
- <H3>Hidden Annotation</H3>
- <P>
- 
-
- <P>
- You can hide a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A>DomainObjectActionMethod</A> depending on the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> state
- (the value of its properties). If you have a <A>Hidden</A> annotation and a
- hidden method, both need to be true in order to hide the
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></P>.
- </P>
- <P>
- Syntax: public boolean hidden&lt;property name or actionMethodName&gt;()
- </P>
- <P>
- ReturnValue: a boolean that is true if the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A href="07-Action-Methods">ActionMethod</A> needs to be hidden
- </P>
- 
- 
  
  <A name="Disabled"><H2>Disabled</H2></A>
  <P>
  
 
- <P>
- A <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A> is enabled on the user
- interface by default, but in some cases you may want to disable them. If
- something is disabled they are grayed out on the user interface. Disabled
- properties can not be edited (read only) and disabled <A href="07-Action-Methods">ActionMethod</A></P>s
- can not be invoked.
+ See <A>DisabledModelFactory</A>
  </P>
- <P>
- You may want to disable items when:
- <UL>
- <LI>Not all properties need to be editable on the user interface but the code
- might need a setter method to set the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>value when
- the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> is created from the database</LI>
- <LI>Depending on the state of a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> you do not want the user
- to edit certain <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></LI>
- <LI>Depending on the state of a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> you do not want a user
- to invoke an <A href="07-Action-Methods">ActionMethod</A> (e.g. prevent invoking <A href="07-Action-Methods">ActionMethod</A>
- &#8220;submit&#8221; once the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> already is submitted)</LI>
- <LI>Because a user is not authorized to edit a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
- Value</LI>
- <LI>Because a user is not authorized to invoke an <A href="07-Action-Methods">ActionMethod</A></LI>
- </UL>
- </P>
- <P>
- Note that if an user is not authorized to change a
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or call an <A href="07-Action-Methods">ActionMethod</A> it is best to
- hide the method or property instead of disabling it. In general you do not
- want to confuse users (clutter the user interface) with options that they are
- not allowed to use anyway.
- </P>
- 
- <H3>Disabled Annotation</H3>
- <P>
- 
-
- <P>
- You can disable a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> by putting the
- <A>Disabled</A> annotation before the getter method or you can disable an
- <A href="07-Action-Methods">ActionMethod</A> by putting the <A>Disabled</A> annotation before the
- <A href="07-Action-Methods">ActionMethod</A></P>.
- </P>
- <P>
- Syntax: @Disabled(exceptForUsers, exceptForRoles)
- </P>
- <P>
- Parameters:
- <UL>
- <LI>ExceptForUsers: optional comma separated string of users names that are
- allowed to edit the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or invoke
- <A href="07-Action-Methods">ActionMethod</A></LI>
- <LI>exceptForRoles: optional comma separated string of user roles that are
- allowed to edit the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or invoke
- <A href="07-Action-Methods">ActionMethod</A></LI>
- </UL>
- </P>
- TODO EXAMPLE
- 
- 
- <H3>Disabled Annotation</H3>
- <P>
- 
-
- <P>
- You can disable a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A>DomainObjectActionMethod</A> depending on the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> state
- (the value of its properties). If you have a <A>Disabled</A> annotation and a
- disabled method, both need to be true in order to hide the
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></P>.
- </P>
- <P>
- Syntax: public boolean disabled&lt;property name or actionMethodName&gt;()
- </P>
- <P>
- ReturnValue: a boolean that is true if the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A href="07-Action-Methods">ActionMethod</A> needs to be disabled
- </P>
- 
- 
  
  <A name="Order"><H2>Order</H2></A>
  <P>
@@ -529,7 +372,7 @@
  <P>
  Please see the JavaDoc of the <A>SimpleDateFormat</A> and
  <A>DecimalFormat</A> formatters to learn more about the patterns that can be
- used. See the <A>PropertyInfoFormatFactory</A> to learn how the formating
+ used. See the <A>FormatFactory</A> to learn how the formating
  works for the different <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> types.
  
  </P>
@@ -540,9 +383,9 @@
  <P>
  
 
- <P><A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are rendered by the user interface layer as fields when a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> is displayed in a form view. The <A>FormView</A> will determine in what type of field these <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s are displayed (textbox, combobox, etc). In some cases you can select an alternative field type using the <A>FieldMode</A> annotation. The <A>FieldMode</A> annotation needs to be put before the getter method of a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></P>. Note that the format can not be changed during runtime.
+ <P><A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are rendered by the user interface layer as fields when a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> is displayed in a form view. The <A>FormView</A> will determine in what type of field these <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s are displayed (textbox, combobox, etc). When the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> is a String, you can select an alternative field type using the <A>TextFieldMode</A> annotation. The <A>TextFieldMode</A> annotation needs to be put before the getter method of a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></P>. Note that the format can not be changed during runtime.
 </P><P>
-Syntax: @FieldMode(FieldModeType mode)
+Syntax: @TextFieldMode(FieldModeType mode)
 </P><P>
 Examples of alternative <A>FieldModeType</A>s:
 <UL><LI><A>FieldModeType.TEXT_AREA</A>: renders a text field to edit a string with multiple lines</LI><LI><A>FieldModeType.PASSWORD</A>: renders a field to edit a password string (obscuring the input so that other viewers can not read the secret password)</LI><LI><A>FieldModeType.RICH_TEXT_AREA</A>: renders a field to edit a string, with formatting options such as bold, underline, italic,etc...)</LI></UL></P><P>
@@ -632,7 +475,7 @@ Examples of alternative <A>FieldModeType</A>s:
  <P>
  When adding the <A>ParameterFactory</A> method (normally located after an
  <A href="07-Action-Methods">ActionMethod</A>), the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will first get a
- new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> from the <A>ParameterFactoryMethodModel</A>. This
+ new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> from the <A>ParameterFactoryMethod</A>. This
  object can then be edited by the user (depending how the <A href="07-Action-Methods">ActionMethod</A>
  is annotated, see <A>ExecutionMode</A>) after which it is passed as method
  parameter when the <A href="07-Action-Methods">ActionMethod</A></P> is invoked.
@@ -661,34 +504,97 @@ Examples of alternative <A>FieldModeType</A>s:
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s them selves to validate the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>s.
  </P>
  
- <H3>Validation annotations</H3><P>A <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> can be validated by putting validation annotations before the getter method of a property. Validation annotations are often used for the more basic validations. The following sections will explain the specific validation annotations that can be used.</P><A name="Validation methods"><H2>Validation methods</H2></A><P>Properties and DomainObjects can also be validated with validation methods located in the domain class so that you can do more complicated validation using code. 
-</P><P>
-ValidationMethods conventions:
-<UL><LI>Syntax: validate&lt;<A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Name or businessRuleName&gt;. E.g. for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>: validateStartDate() or for business rule: validateCustommerAlreadyExists()</LI><LI>Method may not have a method parameter</LI><LI>Method must return a ValidationResult</LI><LI>Method must be public</LI><LI>Method may not be static</LI><LI>May not change the state of the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></LI> 
-</UL></P><P>
-The following sections will explain the specific ValidationMethods that can be used.
-</P><H3>Types of validations</H3><P>
-There are different types of validation
-<LI>Is the property mandatory?</LI><LI>Has the property the correct format?</LI><LI>Is the property within the correct range?</LI><LI>Does the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> comply to the defined business rules?</LI></P><H3>Validating mandatory properties</H3><P>
-If a property is mandatory (must have a value) you can add one of the following annotations:</P><UL><LI>&#64;NotNull</LI><LI>&#64;NotEmpty</LI></UL>
-TODO EXAMPLE
-<H3>Validating correct format</H3><P>Some properties require a certain format (such as property types: date, time and currency). This format can be defined by adding the following annotations:</P><UL><LI>&#64;Regexp</LI><LI>&#64;Mask</LI></UL>
-TODO EXAMPLE
+ <H3>Validation annotations</H3>
+ <P>
+ A <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> can be validated by putting validation
+ annotations before the getter method of a property. Validation annotations
+ are often used for the more basic validations. The following sections will
+ explain the specific validation annotations that can be used.
+ </P>
+ <H3>Validation methods</H3>
+ <P>
+ 
 
-<H3>Validating Range</H3><P>
-Add one of the following annotations if a property needs to be within a predefined range:</P>
-&#64;GreatherThan
-TODO SEE JSR??? TO FIND ALL ANNOTATIONS
-TODO EXAMPLE
-
-<H3>Validating business rules</H3><P>Business rules are needed when:</P><UL><LI>Validation is more complex and can not be handled with ValidationAnnotations, but needs to be done with code.</LI><LI>Validation requires multiple property values (e.g. start date must be before end date)</LI><LI>Validation requires a different source in order to validate (e.g. check a repository if a name if unique, or ask the LanguageProvider for the localised format)</LI></UL>
-BusinessRules are defined by ValidationMethods. 
-
-TODO EXAMPLE
-
-TODO SEE JSR AND SEE IF WE ARE MISSING ANNOTATIONS
-
-TODO EXPLAIN VALIDATION RESULT
+ <P>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s can also be validated with <A>ValidationMethod</A>s
+ located in the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P> so that you can do more complicated validation
+ using code.
+ </P>
+ <P>
+ ValidationMethods conventions:
+ <UL>
+ <LI>Syntax: public ValidationResult &lt;<A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Name or
+ businessRuleName&gt;Validation.<BR>
+ E.g. for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> startDate: public ValidationResult
+ startDateValidation()<BR>
+ E.g. for business rule custommerUnique: public ValidationResult
+ custommerUniqueValidation()</LI>
+ <LI>Method may not have a method parameter</LI>
+ <LI>Method must return a ValidationResult</LI>
+ <LI>Method must be public</LI>
+ <LI>Method may not be static</LI>
+ <LI>May not change the state of the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></LI>
+ </UL>
+ </P>
+ 
+ 
+ The following sections will explain the specific ValidationMethods that can
+ be used.  <H3>Types of validations</H3>
+ <P>
+ There are different types of validation
+ <LI>Is the property mandatory?</LI>
+ <LI>Has the property the correct format?</LI>
+ <LI>Is the property within the correct range?</LI>
+ <LI>Does the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> comply to the defined business rules?</LI>
+ </P>
+ <H3>Validating mandatory properties</H3>
+ <P>
+ If a property is mandatory (must have a value) you can add one of the
+ following annotations:
+ </P>
+ <UL>
+ <LI>&#64;NotNull</LI>
+ <LI>&#64;NotEmpty</LI>
+ </UL>
+ TODO EXAMPLE <H3>Validating correct format</H3>
+ <P>
+ Some properties require a certain format (such as property types: date, time
+ and currency). This format can be defined by adding the following
+ annotations:
+ </P>
+ <UL>
+ <LI>&#64;Regexp</LI>
+ <LI>&#64;Mask</LI>
+ </UL>
+ TODO EXAMPLE
+ 
+ <H3>Validating Range</H3>
+ <P>
+ Add one of the following annotations if a property needs to be within a
+ predefined range:
+ </P>
+ &#64;GreatherThan TODO SEE JSR??? TO FIND ALL ANNOTATIONS TODO EXAMPLE
+ 
+ <H3>Validating business rules</H3>
+ <P>
+ Business rules are needed when:
+ </P>
+ <UL>
+ <LI>Validation is more complex and can not be handled with
+ ValidationAnnotations, but needs to be done with code.</LI>
+ <LI>Validation requires multiple property values (e.g. start date must be
+ before end date)</LI>
+ <LI>Validation requires a different source in order to validate (e.g. check a
+ repository if a name if unique, or ask the LanguageProvider for the localised
+ format)</LI>
+ </UL>
+ BusinessRules are defined by ValidationMethods.
+ 
+ TODO EXAMPLE
+ 
+ TODO SEE JSR AND SEE IF WE ARE MISSING ANNOTATIONS
+ 
+ TODO EXPLAIN VALIDATION RESULT
  
  
  
