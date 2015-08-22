@@ -117,6 +117,43 @@
  
  
  
+ <A name="Description"><H2>Description</H2></A>
+ <P>
+ 
+
+ <P>
+ Each <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></P> can have a text to
+ explain the class member in more detail. This description is often displayed
+ in a graphical user interface when the user hovers over the property or
+ action menu.
+ </P>
+ 
+ <H3>Description Default</H3>
+ <P>
+ By default the description is the same as the default <A>DisplayName</A>, therefore it is
+ recommended to override the default value where needed. You can override the
+ default value by defining the description in the language property files (see
+ <A>LanguageProvider</A>) or by adding a description annotation.
+ </P>
+ 
+  <H3>Description Annotation</H3>
+ <P>
+ 
+
+ <P>
+ You can override the default description value for the English language, by
+ putting the <A>Description</A> annotation before the getter method of a
+ <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or before an <A href="07-Action-Methods">ActionMethod</A></P>
+ </P>
+ TODO EXAMPLE
+ <P>
+ Note that the <A>Description</A> annotation is intended for the English
+ language only. Use the Description default if you want to use multiple
+ languages
+ </P>
+ 
+ 
+ 
  <A name="Title"><H2>Title</H2></A>
  <P>
  
@@ -183,132 +220,10 @@
  
  
  
- <A name="Description"><H2>Description</H2></A>
- <P>
- 
-
- <P>
- Each <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></P> can have a text to
- explain the class member in more detail. This description is often displayed
- in a graphical user interface when the user hovers over the property or
- action menu.
- </P>
- 
- <H3>Description Default</H3>
- <P>
- By default the description is the same as the default <A>DisplayName</A>, therefore it is
- recommended to override the default value where needed. You can override the
- default value by defining the description in the language property files (see
- <A>LanguageProvider</A>) or by adding a description annotation.
- </P>
- 
-  <H3>Description Annotation</H3>
- <P>
- 
-
- <P>
- You can override the default description value for the English language, by
- putting the <A>Description</A> annotation before the getter method of a
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or before an <A href="07-Action-Methods">ActionMethod</A></P>
- </P>
- TODO EXAMPLE
- <P>
- Note that the <A>Description</A> annotation is intended for the English
- language only. Use the Description default if you want to use multiple
- languages
- </P>
- 
- 
- 
  <A name="Icon"><H2>Icon</H2></A>
  <P>
  
-
- <P><A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> objects, <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s and
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>s can have icons that are displayed in graphical user
- interfaces. These icons help the user to quickly identify what they are
- looking at.</P>
- 
- <H3>Icon Default</H3>
- <P>
- 
-
- The <A href="01-The-Introspect-Framework">IntrospectFramework</A> will try to find an image with the same
- <A>Class</A>Name or <A href="07-Action-Methods">ActionMethod</A>Name but with the &#8220;.png&#8221; extension
- in the same package.
- <UL>
- <LI>Filename signature for object icon: &lt;package&gt;/&lt;className&gt;.png (e.g.
- c:/MyProject/bin/com/acme/web/shop/customer/CustomerService.png)</LI>
- <LI>Filename signature for ActionMethod icon:
- &lt;package&gt;/&lt;className&gt;_&lt;actionMethodName&gt;.png (e.g.
- c:/MyProject/bin/com/acme/web/shop/customer/CustomerService_findCustomer.png)
- </LI>
- </UL>
- <P></P>
- No icon will be displayed when the icon file can not be found.
  </P>
- <P>
- Currently the PNG image format is the only format that is supported. Adding
- more image types will slow down lookup performance.
- </P>
- 
- 
- <H3>Icon Annotation</H3>
- <P>
- 
-
- <P>
- If you do not want to use the default icon, you can define an alternative
- icon by placing an Icon annotation before the &#8220;class&#8221; key word or before the
- <A href="07-Action-Methods">ActionMethod</A></P>.
- </P>
- 
- <P>
- Syntax: <A>Icon</A>(String iconURI)
- </P>
- <P>
- Parameter iconURI: image file to be used as an icon
- </P>
- The iconURI can be a:
- <UL>
- <LI>
- &lt;fileName&gt; e.g. Cut.jpg that will be located in the
- &lt;imageFolder&gt;/Cut.jpg</LI>
- <LI>&lt;relativePath&gt;/&lt;fileName&gt; e.g. /edit/Cut.jpg that will be
- located in the &lt;imageFolder&gt;/edit/Cut.jpg</LI>
- <LI>&lt;absolutePath&gt;/&lt;fileName&gt; e.g.
- file://c:/MyProject/images/Cut.jpg, or you can use the IntrospectIconUri
- class to give you an absolute URI to one of the standard icons.</LI>
- </UL>
- 
- 
- <H3>Icon Method</H3>
- <P>
- 
-
- <P>Instead of the <A>Icon</A> annotation you can also define the icon with a
- method recognized by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>. This allows you to
- change the icon dynamically during runtime, based on state (e.g. when the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P> Person is a male or female).</P>
- <P>
- Syntax: public string icon&lt;className or actionMethodName&gt;()</P>
- 
- The return value must be an iconURI, which can be a:
- <UL>
- <LI>
- &lt;fileName&gt; e.g. Cut.jpg that will be located in the
- &lt;imageFolder&gt;/Cut.jpg</LI>
- <LI>&lt;relativePath&gt;/&lt;fileName&gt; e.g. /edit/Cut.jpg that will be
- located in the &lt;imageFolder&gt;/edit/Cut.jpg</LI>
- <LI>&lt;absolutePath&gt;/&lt;fileName&gt; e.g.
- file://c:/MyProject/images/Cut.jpg, or you can use the IntrospectIconUri
- class to give you an absolute URI to one of the standard icons.</LI>
- </UL>
- 
- 
- TODO EXAMPLE customer male or female icon
- 
- 
  
  <A name="Hidden"><H2>Hidden</H2></A>
  <P>
@@ -341,7 +256,7 @@
  by putting the <A>Hidden</A></P> annotation before the </P><A href="07-Action-Methods">ActionMethod</A>.
  </P>
  <P>
- Syntax: @Hidden(propertyHiddenFor, exceptForUsers, exceptForRoles)
+ Syntax: @Hidden(propertyHiddenFor, exceptForRoles)
  </P>
  <P>
  Parameters:
@@ -372,7 +287,7 @@
  Note that you can not change the visibility with a ...Hidden method for <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> in a <A>TableView</A>!
  </P>
  <P>
- Syntax: public boolean hidden&lt;property name or actionMethodName&gt;()
+ Syntax: public boolean &lt;property name or actionMethodName&gtHidden;()
  </P>
  <P>
  ReturnValue: a boolean that is true if the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
@@ -443,13 +358,16 @@
 
  <P>
  You can disable a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A>DomainObjectActionMethod</A> depending on the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> state
- (the value of its properties). If you have a <A>Disabled</A> annotation and a
- disabled method, both need to be true in order to hide the
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></P>.
+ <A>DomainObjectActionMethod</A> depending on the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P> state
+ (the value of its properties). 
  </P>
  <P>
- Syntax: public boolean disabled&lt;property name or actionMethodName&gt;()
+ If you have a <A>Disabled</A> annotation and a
+ disabled method, only one needs to be true in order to disable the
+ <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A>.
+ </P>
+ <P>
+ Syntax: public boolean &lt;property name or actionMethodName&gt;Disabled()
  </P>
  <P>
  ReturnValue: a boolean that is true if the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
@@ -605,6 +523,11 @@ Examples of alternative <A>FieldModeType</A>s:
  parameter when the <A href="07-Action-Methods">ActionMethod</A></P> is invoked.
  </P>
  <P>
+ Note that the method parameter (a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>) can only be
+ instantiated by an <A>ParameterFactory</A> annotation if it has a public
+ constructor without parameters. If not use the ...ParameterFactory method.
+ </P>
+ <P>
  Syntax:</P>
  <P>
  TODO EXAMPLE find customer with paramfactory annotation
@@ -619,7 +542,7 @@ Examples of alternative <A>FieldModeType</A>s:
  <P>
  When adding the <A>ParameterFactory</A> method (normally located after an
  <A href="07-Action-Methods">ActionMethod</A>), the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will first get a
- new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> from the <A>ParameterFactoryMethod</A>. This
+ new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> from the <A>ParameterFactoryMethodModel</A>. This
  object can then be edited by the user (depending how the <A href="07-Action-Methods">ActionMethod</A>
  is annotated, see <A>ExecutionMode</A>) after which it is passed as method
  parameter when the <A href="07-Action-Methods">ActionMethod</A></P> is invoked.
