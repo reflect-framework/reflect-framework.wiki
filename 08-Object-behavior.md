@@ -501,11 +501,11 @@ Examples of alternative <A>FieldModeType</A>s:
  <A href="07-Action-Methods">ActionMethod</A></P> is invoked.
  </P>
  <P>
- The <A>MainMenu</A> will display all <A href="07-Action-Methods">ActionMethod</A>s of all registered
+ The <A href="07-Action-Methods#main-menu">MainMenu</A> will display all <A href="07-Action-Methods">ActionMethod</A>s of all registered
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that can directly be executed (without the need of an
  opened <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>). This means that only <A href="07-Action-Methods">ActionMethod</A>s that
  either have no method parameter or have an <A>ParameterFactory</A> are
- displayed as menu items in the <A>MainMenu</A>.
+ displayed as menu items in the <A href="07-Action-Methods#main-menu">MainMenu</A>.
  <P>
  
  <H3>ParameterFactory Annotation</H3>

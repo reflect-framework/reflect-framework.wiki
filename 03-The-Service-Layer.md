@@ -145,7 +145,7 @@
  <P>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s can have references to other objects. These objects
  are injected into the ServiceObject (see the
- <A>ConstructionInjection</A> section)
+ <A href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</A> section)
  </P>
  
  <H3>Service object members</H3>

@@ -84,22 +84,22 @@
  <P>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s exist because they always have one ore more
  <A href="07-Action-Methods">ActionMethod</A>s. ActionMethods of serviceObjects can appear as menu
- items in the <A>MainMenu</A>, <A>DomainObjectMenu</A>, or
+ items in the <A href="07-Action-Methods#main-menu">MainMenu</A>, <A>DomainObjectMenu</A>, or
  <A>DomainObjectPropertyMenu</A></P>
  </P>
  <P>
  In Example: a CustomerService object may have an <A href="07-Action-Methods">ActionMethod</A> such as
  findCustomer(CustomerSearchArgument searchArgument) that is displayed in the
- <A>MainMenu</A>.
+ <A href="07-Action-Methods#main-menu">MainMenu</A>.
  </P>
  <H3>Main menu</H3> 
 
  TODO PICTURE MAIN MENU
  <P>
- The <A>MainMenu</A> is displayed on a panel on the left hand side of the user
+ The <A href="07-Action-Methods#main-menu">MainMenu</A> is displayed on a panel on the left hand side of the user
  interface (sometimes this panel is hidden but it can always be made visible
  again using the main toolbar. The main menu provides the user access to the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s so that the user can work on them. The <A>MainMenu</A> contains all
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s so that the user can work on them. The <A href="07-Action-Methods#main-menu">MainMenu</A> contains all
  <A href="07-Action-Methods">ActionMethod</A>s of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that either have no method parameter or have
  an <A>ParameterFactory</A>.
  </P>

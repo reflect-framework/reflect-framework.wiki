@@ -42,7 +42,7 @@
  <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s are instantiated by the <A>ProviderContainer</A> (see
  <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A>) <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects can have
  references to other <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects. These objects are injected into
- the <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects (see the <A>ConstructionInjection</A> section.
+ the <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects (see the <A href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</A> section.
  </P>
  <H3>Provider Presentation</H3>
  <P>
@@ -139,7 +139,7 @@
  The <A>AuthorizationProvider</A> is used by the @Hidden and @Disabled
  annotations (see <A href="08-Object-behavior">ObjectBehavior</A>). If you want to use the
  <A>AuthorizationProvider</A> in your code you need to inject it into your
- object (see <A>ConstructionInjection</A>)
+ object (see <A href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</A>)
  </P>
  <A name="Validation Provider"><H2>Validation Provider</H2></A>
  <P>
@@ -225,7 +225,7 @@
  <P>
  An other way to get a translated text is to inject the
  <A>LanguageProvider</A> into the object that needs it and use it in your
- code (see <A>ConstructionInjection</A>)
+ code (see <A href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</A>)
  </P>
  <UL>
  <LI>TODO CODE EXAMPLE OF VALIDATION TEXTS OR EXCEPTION TEXTS</LI>
@@ -282,7 +282,7 @@
  know how the user interface should look like and behave.
  
  You can use the <A>ReflectionProvider</A> in your code when you need meta
- information (See <A>ConstructionInjection</A>)
+ information (See <A href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</A>)
  
  TODO Code example
  </P>

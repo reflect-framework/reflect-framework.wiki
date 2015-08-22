@@ -77,7 +77,7 @@
  projects</LI>
  </UL>
  <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s can have references to other objects. These objects are
- injected into the InfrastructureObjects (see the <A>ConstructionInjection</A>
+ injected into the InfrastructureObjects (see the <A href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</A>
  section.)
  </P>
  <H3>Infrastructure Object Presentation</H3>

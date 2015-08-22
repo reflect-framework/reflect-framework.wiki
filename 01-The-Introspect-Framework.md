@@ -190,9 +190,8 @@
  </P>
  
  <P>
- There are many different opinions and definitions on the number of layers,
- the names of the layers and what each layer should do (see these <A href="https://www.google.nl/search?q=layered+architecture&tbm=isch">examples</A>). It would be nice if everyone would use the same model and
- naming. The <A href="null">definition of layers</A> from Eric Evans <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven
+ There are many different opinions on the number of layers,
+ the names of the layers and what each layer should do (see these <A href="https://www.google.nl/search?q=layered+software+architecture&tbm=isch">examples</A>). The <A href="null">definition of layers</A> from Eric Evans <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven
  Design approach</A> is likely the most commonly used. The most important thing is
  that your multi layered architecture complies with the design principles
  above.
@@ -227,8 +226,7 @@
  containers</A>.
  </P>
  <P>
- Please read <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin
- Fowler</A>'s easy to read <A href="http://martinfowler.com/articles/injection.html">article</A> in which
+ If you new to Dependency Injection I recommend reading <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</A>'s <A href="http://martinfowler.com/articles/injection.html">article</A> in which
  he explains the basics dependency injection.
  </P>
  <P>
