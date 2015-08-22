@@ -158,9 +158,7 @@
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> in a form on a new tab.</LI>
  <LI>A <A href="http://en.wikipedia.org/wiki/Java_collections_framework">collection</A>
  of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s in table on a new tab. Note that you will need to
- annotate the Action method with a @<A>GenericReturnType</A> annotation in
- which you need to define the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> type.</LI>
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s in table on a new tab.</LI>
  <LI>A URI: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the contents of the
  URI on a new tab.</LI>
  <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a

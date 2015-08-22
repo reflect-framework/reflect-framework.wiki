@@ -197,7 +197,8 @@
  above)</LI>
  <LI>The getter method name starts with is, followed by the property name in
  <A href="http://en.wikipedia.org/wiki/CamelCase">CamelCase</A> when the
- property type IS a boolean (See the isBonusMember() method in the example above)</LI>
+ property type IS a boolean (See the isBonusMember() method in the example
+ above)</LI>
  <LI>The getter methods are always public (accessible by other objects)</LI>
  </UL>
  <H3>Setter methods</H3>
@@ -229,11 +230,11 @@
  Property types can be divided into 3 groups:
  <UL>
  <LI>Value property: A char, string, boolean, number, date, or other <A href="null">primitive data types</A>. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display
- these types as a <A href="http://en.wikipedia.org/wiki/Text_box">textbox</A>. Assuming that the
- user is allowed to modify that property, they may enter the value by typing
- in text, which will be validated and formatted according to the value type.
- Certainly value types may provide alternative mechanisms for user input, such
- as a calendar-selector for a date field.</LI>
+ these types as a <A href="http://en.wikipedia.org/wiki/Text_box">textbox</A>.
+ Assuming that the user is allowed to modify that property, they may enter the
+ value by typing in text, which will be validated and formatted according to
+ the value type. Certainly value types may provide alternative mechanisms for
+ user input, such as a calendar-selector for a date field.</LI>
  <LI>Enumeration property: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display
  these types as as a <A href="http://en.wikipedia.org/wiki/Combo_box">combo-box</A>, containing the
  different enumeration values as text.</LI>
@@ -249,14 +250,12 @@
  an collection of either value properties (<A href="null">primitive data type</A>) or reference properties (<A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s).
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display these types as a table. If
  the user clicks on a row a <A href="http://en.wikipedia.org/wiki/Context_menu">context menu</A> opens,
- containing <A href="07-Action-Methods">ActionMethod</A>s to manipulate the property value. Note that
- you will need to annotate the getter method with a @<A>GenericReturnType</A>
- annotation in which you need to define the property type. Collections must be
- initialized (collection properties should never return null). Collection
- properties should not contain large collections. If you have a big collection
- associated with a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> it is better to return the collection
- from an <A href="07-Action-Methods">ActionMethod</A> in the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>, so that the table
- is displayed on a new tab.</LI>
+ containing <A href="07-Action-Methods">ActionMethod</A>s to manipulate the property value.
+ Collections must be initialized (collection properties should never return
+ null). Collection properties should not contain large collections. If you
+ have a big collection associated with a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> it is better to
+ return the collection from an <A href="07-Action-Methods">ActionMethod</A> in the
+ <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>, so that the table is displayed on a new tab.</LI>
  </UL>
  
  <H3>Property behavior</H3>

@@ -14,17 +14,17 @@
 
  <P>
  <A>BehavioralAnnotation</A>s are recognized by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>
- and define how objects <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s or
+ and define how <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s or
  <A href="07-Action-Methods">ActionMethod</A></P>s behave (how they act and how they displayed).
  </P>
  <A>BehavioralAnnotation</A>s are normally located before the declaration of
  the member:
  <UL>
- <LI><A>BehavioralAnnotation</A>s for classes: are located before the class key word
+ <LI><A>BehavioralAnnotation</A>s for a class: is located before the class key word
  </LI>
- <LI><A>BehavioralAnnotation</A>s for <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>: are located
+ <LI><A>BehavioralAnnotation</A>s for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>: is located
  before the getter method of a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></LI>
- <LI><A>BehavioralAnnotation</A>s for <A href="07-Action-Methods">ActionMethod</A>: are located before the
+ <LI><A>BehavioralAnnotation</A>s for an <A href="07-Action-Methods">ActionMethod</A>: is located before the
  <A href="07-Action-Methods">ActionMethod</A></LI>
  </UL>
  
@@ -199,24 +199,22 @@
  </P>
  <P>
  In other cases a DomainObject is identified by multiple property values. In
- this case it is recommended to use the StringBuilder (see the example above).
- The TitleBuilder is an extension of the StringBuilder, but has some
- additional functionality such as:
+ this case it is recommended to use the TitleBuilder. The TitleBuilder can be
+ compared with a StringBuilder, but has some additional functionality such as:
  <UL>
  <LI>The &#8220;append&#8221; methods will append a separator and a given value. You can
- use the default separator (a space) or use an &#8220;append&#8221; method where you give
+ use the default separator (a space) or use an &#8220;append&#8221; method where you pass
  the separator as a first parameter followed by the value.</LI>
  <LI>The &#8220;contact&#8221; methods will append a given value without a separator</LI>
  <LI>Both &#8220;append&#8221; and &#8220;contact&#8221; methods will ignore null values or reference
  objects that do not have a toString implementation</LI>
  <LI>Both &#8220;append&#8221; and &#8220;contact&#8221; methods have methods where you can specify
  format values (e.g. date, time and numbers)</LI>
+ <LI>Enumeration values will be translated to a readable format</LI>
  </UL>
  </P>
  
  TODO example
- 
- TODO implement naked object style
  
  
  
