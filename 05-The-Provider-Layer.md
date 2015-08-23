@@ -94,8 +94,8 @@
  
  	public AcmeAuthorizationProvider() {
  		users = new ArrayList<>();
- 		users.add(new User(&quot;carla&quot;, &quot;pasword1&quot;, &quot;salesmanager&quot;));
- 		users.add(new User(&quot;john&quot;, &quot;pasword2&quot;, &quot;customer&quot;));
+ 		users.add(new User("carla", "pasword1", "salesmanager"));
+ 		users.add(new User("john", "pasword2", "customer"));
  	}
  
  	public void login(String userName, String password)
@@ -109,12 +109,12 @@
  		throw new InvalidNameOrPasswordException();
  	}
  
- 	&#064;Override
+ 	@Override
  	public String getCurrentUserName() {
- 		return currentUser == null ? &quot;&quot; : currentUser.getName();
+ 		return currentUser == null ? "" : currentUser.getName();
  	}
  
- 	&#064;Override
+ 	@Override
  	public boolean userInRole(String role) {
  		return currentUser == null ? false : currentUser.inRole(role);
  	}

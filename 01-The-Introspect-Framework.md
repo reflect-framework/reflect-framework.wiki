@@ -281,6 +281,7 @@
  
  
 ```
+```
  public class ProductService {
  
  	private final ProductRepository productRepository;
@@ -377,7 +378,7 @@
  
  	// main method
  
- 	&#064;Override
+ 	@Override
  	public List<Class<?>> getServiceClasses() {
  		List<Class<?>> serviceClasses = new ArrayList<Class<?>>();
  		serviceClasses.add(ShoppingCartService.class);
@@ -385,7 +386,7 @@
  		return serviceClasses;
  	}
  
- 	&#064;Override
+ 	@Override
  	public List<Class<?>> getInfrastructureClasses() {
  		List<Class<?>> infrastructureClasses = new ArrayList<Class<?>>();
  		infrastructureClasses.add(ProductRepository.class);

@@ -130,7 +130,7 @@
  
 ```
  public class WebShop extends IntrospectApplicationFor... {
- 	&#64;Override
+ 	@Override
  	public List<Class<?>> getServiceClasses() {
  		List<Class<?>> serviceClasses = new ArrayList<>();
  		serviceClasses.add(ProductService.class);
