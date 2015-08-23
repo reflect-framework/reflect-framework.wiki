@@ -289,7 +289,7 @@
  		this.productRepository = productRepository;
  	}
  
- 	public List&lt;Product&gt; findProduct(ProductSearchCritiria searchCritiria) {
+ 	public List<Product> findProduct(ProductSearchCritiria searchCritiria) {
  		return productRepository.findProduct(searchCritiria);
  	}
  
@@ -378,16 +378,16 @@
  	// main method
  
  	&#064;Override
- 	public List&lt;Class&lt;?&gt;&gt; getServiceClasses() {
- 		List&lt;Class&lt;?&gt;&gt; serviceClasses = new ArrayList&lt;Class&lt;?&gt;&gt;();
+ 	public List<Class<?>> getServiceClasses() {
+ 		List<Class<?>> serviceClasses = new ArrayList<Class<?>>();
  		serviceClasses.add(ShoppingCartService.class);
  		serviceClasses.add(ProductService.class);
  		return serviceClasses;
  	}
  
  	&#064;Override
- 	public List&lt;Class&lt;?&gt;&gt; getInfrastructureClasses() {
- 		List&lt;Class&lt;?&gt;&gt; infrastructureClasses = new ArrayList&lt;Class&lt;?&gt;&gt;();
+ 	public List<Class<?>> getInfrastructureClasses() {
+ 		List<Class<?>> infrastructureClasses = new ArrayList<Class<?>>();
  		infrastructureClasses.add(ProductRepository.class);
  		infrastructureClasses.add(EmailClient.class);
  		infrastructureClasses.add(PaymentClient.class);

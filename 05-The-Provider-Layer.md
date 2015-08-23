@@ -89,11 +89,11 @@
 ```
  public class AcmeAuthorizationProvider implements AuthorizationProvider {
  
- 	private final List&lt;User&gt; users;
+ 	private final List<User> users;
  	private User currentUser;
  
  	public AcmeAuthorizationProvider() {
- 		users = new ArrayList&lt;&gt;();
+ 		users = new ArrayList<>();
  		users.add(new User(&quot;carla&quot;, &quot;pasword1&quot;, &quot;salesmanager&quot;));
  		users.add(new User(&quot;john&quot;, &quot;pasword2&quot;, &quot;customer&quot;));
  	}
