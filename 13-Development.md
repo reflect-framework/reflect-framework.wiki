@@ -7,4 +7,4 @@
  </UL>
 
 ---
-<A href="12-Documentation">&lt;Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home">&lt;Home&gt;</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<A href="12-Documentation"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

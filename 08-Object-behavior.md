@@ -44,10 +44,10 @@
  
  <H3>Behavioral Method Convention</H3>
  <UL>
- <LI>Syntax: &amp;ltmemberName&amp;gt;&amp;ltbehaviourName&amp;gt;<BR>
- &amp;ltmemberName&amp;gt;= can be a <A>Class</A>Name, a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
+ <LI>Syntax: &ltmemberName&gt;&ltbehaviourName&gt;<BR>
+ &ltmemberName&gt;= can be a <A>Class</A>Name, a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
  Name or a <A href="07-Action-Methods">ActionMethod</A>Name<BR>
- &amp;ltbehaviourName&amp;gt;= A behavior like Icon, Hidden, Disabled, Validation, etc
+ &ltbehaviourName&gt;= A behavior like Icon, Hidden, Disabled, Validation, etc
  </LI>
  <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s do NOT have any parameters</LI>
  <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s ALWAYS return a value (see
@@ -83,7 +83,7 @@
  <A href="07-Action-Methods">ActionMethod</A>Names in the <A href="https://en.wikipedia.org/wiki/Codebase">codebase</A> use names such as
  OrderService, orderLines, addOrderLine (using no spaces, <A href="https://nl.wikipedia.org/wiki/CamelCase">camelCase</A> and no special
  characters). If the user is a an human, more user friendly names are needed
- such as &ldquo;Orders&rdquo; &ldquo;Order lines&rdquo; and &ldquo;Add order line&rdquo;. This format is called the <A href="08-Object-behavior#displayname-annotation">DisplayName</A>. The
+ such as “Orders” “Order lines” and “Add order line”. This format is called the <A href="08-Object-behavior#displayname-annotation">DisplayName</A>. The
  <A href="01-The-Introspect-Framework">IntrospectFramework</A> will automatically convert the names used in the code  to a human
  readable format (<A href="08-Object-behavior#displayname-annotation">DisplayName</A>) when needed.
  </P>
@@ -161,14 +161,14 @@
  <P>
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>s that have identity (entities) need to have a dynamic
  title that help users to distinguish objects of the same type (e.g. Type
- customer versus &ldquo;John Doe&rdquo;). This title should exist of all the properties
+ customer versus “John Doe”). This title should exist of all the properties
  that identify the object. The title is therefore dynamic: it changes when the
  value of these properties change.
  </P>
  
  <P>
  In example: The title of a customer could be a customer number, followed by
- the given name, followed by the family name. If the customer changes it&rsquo;s
+ the given name, followed by the family name. If the customer changes it’s
  name, than so does the title (but not its identity)
  </P>
  
@@ -202,13 +202,13 @@
  this case it is recommended to use the TitleBuilder. The TitleBuilder can be
  compared with a StringBuilder, but has some additional functionality such as:
  <UL>
- <LI>The &ldquo;append&rdquo; methods will append a separator and a given value. You can
- use the default separator (a space) or use an &ldquo;append&rdquo; method where you pass
+ <LI>The “append” methods will append a separator and a given value. You can
+ use the default separator (a space) or use an “append” method where you pass
  the separator as a first parameter followed by the value.</LI>
- <LI>The &ldquo;contact&rdquo; methods will append a given value without a separator</LI>
- <LI>Both &ldquo;append&rdquo; and &ldquo;contact&rdquo; methods will ignore null values or reference
+ <LI>The “contact” methods will append a given value without a separator</LI>
+ <LI>Both “append” and “contact” methods will ignore null values or reference
  objects that do not have a toString implementation</LI>
- <LI>Both &ldquo;append&rdquo; and &ldquo;contact&rdquo; methods have methods where you can specify
+ <LI>Both “append” and “contact” methods have methods where you can specify
  format values (e.g. date, time and numbers)</LI>
  <LI>Enumeration values will be translated to a readable format</LI>
  </UL>
@@ -238,7 +238,7 @@
  <LI>Depending on the state of a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> you do not want to
  display Irrelevant information</LI>
  <LI>Depending on the state of a domain object you do not want a user to
- activate an action method (e.g. hide an <A href="07-Action-Methods">ActionMethod</A> &ldquo;submit&rdquo; once
+ activate an action method (e.g. hide an <A href="07-Action-Methods">ActionMethod</A> “submit” once
  the domainObject already is submitted)</LI>
  <LI>Because a user is not authorized to see a property value</LI>
  <LI>Because a user is not authorized to activate an <A href="07-Action-Methods">ActionMethod</A></LI>
@@ -285,7 +285,7 @@
  Note that you can not change the visibility with a ...Hidden method for <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> in a <A>TableView</A>!
  </P>
  <P>
- Syntax: public boolean &amp;lt;property name or actionMethodName&amp;gtHidden;()
+ Syntax: public boolean &lt;property name or actionMethodName&gtHidden;()
  </P>
  <P>
  ReturnValue: a boolean that is true if the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
@@ -315,7 +315,7 @@
  to edit certain <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></LI>
  <LI>Depending on the state of a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> you do not want a user
  to invoke an <A href="07-Action-Methods">ActionMethod</A> (e.g. prevent invoking <A href="07-Action-Methods">ActionMethod</A>
- &ldquo;submit&rdquo; once the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> already is submitted)</LI>
+ “submit” once the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> already is submitted)</LI>
  <LI>Because a user is not authorized to edit a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
  Value</LI>
  <LI>Because a user is not authorized to invoke an <A href="07-Action-Methods">ActionMethod</A></LI>
@@ -365,7 +365,7 @@
  <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A>.
  </P>
  <P>
- Syntax: public boolean &amp;lt;property name or actionMethodName&amp;gt;Disabled()
+ Syntax: public boolean &lt;property name or actionMethodName&gt;Disabled()
  </P>
  <P>
  ReturnValue: a boolean that is true if the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
@@ -377,7 +377,7 @@
  <P>
  
 
- If the code has both a &quot;disabled annotation&quot; and a &quot;disabled method&quot;, the
+ If the code has both a "disabled annotation" and a "disabled method", the
  <A href="01-The-Introspect-Framework">IntrospectFramework</A> work will disable the item when on of them is true (if the user is not
  authorized by the definition of the <A href="08-Object-behavior#disabled-annotation">Disabled</A> annotation OR if the
  disabled method returns true).
@@ -546,8 +546,8 @@ Examples of alternative <A>FieldModeType</A>s:
  parameter when the <A href="07-Action-Methods">ActionMethod</A></P> is invoked.
  </P>
  <P>
- Syntax: public&amp;lt;domainObject type&amp;gt;
- prameterFactory&amp;lt;actionMethodName&amp;gt;()
+ Syntax: public&lt;domainObject type&gt;
+ prameterFactory&lt;actionMethodName&gt;()
  </P>
  <P>
  TODO EXAMPLE OF ordersWithinPeriod METHOD
@@ -559,7 +559,7 @@ Examples of alternative <A>FieldModeType</A>s:
  
 
  <P>
- The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> sometimes let&rsquo;s the user edit an
+ The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> sometimes let’s the user edit an
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> before it is passed as an <A href="07-Action-Methods">ActionMethod</A> parameter
  (depending on how the <A href="07-Action-Methods">ActionMethod</A> is annotated, see
  <A href="08-Object-behavior#execution-mode">ExecutionMode</A>). The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> then validates
@@ -588,8 +588,8 @@ Examples of alternative <A>FieldModeType</A>s:
  <P>
  ValidationMethods conventions:
  <UL>
- <LI>Syntax: public ValidationResult &amp;lt;<A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Name or
- businessRuleName&amp;gt;Validation.<BR>
+ <LI>Syntax: public ValidationResult &lt;<A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Name or
+ businessRuleName&gt;Validation.<BR>
  E.g. for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> startDate: public ValidationResult
  startDateValidation()<BR>
  E.g. for business rule custommerUnique: public ValidationResult
@@ -618,8 +618,8 @@ Examples of alternative <A>FieldModeType</A>s:
  following annotations:
  </P>
  <UL>
- <LI>&amp;#64;NotNull</LI>
- <LI>&amp;#64;NotEmpty</LI>
+ <LI>&#64;NotNull</LI>
+ <LI>&#64;NotEmpty</LI>
  </UL>
  TODO EXAMPLE <H3>Validating correct format</H3>
  <P>
@@ -628,8 +628,8 @@ Examples of alternative <A>FieldModeType</A>s:
  annotations:
  </P>
  <UL>
- <LI>&amp;#64;Regexp</LI>
- <LI>&amp;#64;Mask</LI>
+ <LI>&#64;Regexp</LI>
+ <LI>&#64;Mask</LI>
  </UL>
  TODO EXAMPLE
  
@@ -638,7 +638,7 @@ Examples of alternative <A>FieldModeType</A>s:
  Add one of the following annotations if a property needs to be within a
  predefined range:
  </P>
- &amp;#64;GreatherThan TODO SEE JSR??? TO FIND ALL ANNOTATIONS TODO EXAMPLE
+ &#64;GreatherThan TODO SEE JSR??? TO FIND ALL ANNOTATIONS TODO EXAMPLE
  
  <H3>Validating business rules</H3>
  <P>
@@ -665,4 +665,4 @@ Examples of alternative <A>FieldModeType</A>s:
  
 
 ---
-<A href="07-Action-Methods">&lt;Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home">&lt;Home&gt;</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="09-Getting-Started">Next&gt;</A>
+<A href="07-Action-Methods"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="09-Getting-Started">Next></A>

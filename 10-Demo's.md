@@ -5,4 +5,4 @@
  
 
 ---
-<A href="09-Getting-Started">&lt;Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home">&lt;Home&gt;</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="11-Downloads">Next&gt;</A>
+<A href="09-Getting-Started"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="11-Downloads">Next></A>

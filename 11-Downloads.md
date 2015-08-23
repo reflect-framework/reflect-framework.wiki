@@ -9,4 +9,4 @@
  
 
 ---
-<A href="10-Demo's">&lt;Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home">&lt;Home&gt;</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="12-Documentation">Next&gt;</A>
+<A href="10-Demo's"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="12-Documentation">Next></A>

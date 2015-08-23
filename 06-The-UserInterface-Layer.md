@@ -107,4 +107,4 @@
  
 
 ---
-<A href="05-The-Provider-Layer">&lt;Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home">&lt;Home&gt;</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="07-Action-Methods">Next&gt;</A>
+<A href="05-The-Provider-Layer"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="07-Action-Methods">Next></A>

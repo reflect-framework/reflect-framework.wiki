@@ -8,7 +8,7 @@
  Get your favorite <A href="null">Integrated
  Development Environment (EDI)</A> installed on your computer. If you are a
  new in developing applications, I recommend to install <A href="http://www.eclipse.org/">Eclipse</A> (open source) since it has been
- used in all the instruction video's. There are also other free IDE&rsquo;s
+ used in all the instruction video's. There are also other free IDE’s
  available that will do just fine. Next step is to download the Introspect
  Libraries from GIT into your IDE with the following link: <A href="https://github.com/ntenhoeve/Introspect-Framework/archive/master.zip">https://github.com/ntenhoeve/Introspect-Framework/archive/master.zip</A>
  </P>
@@ -17,12 +17,12 @@
  <A name="Create your domain object's"><H2>Create your domain object's</H2></A> TODO <A name="Creating your Introspect
  application"><H2>Creating your Introspect
  application</H2></A> With introspect you can create different types of
- applications right out of the box: &bull; Create a command line application &bull;
- Create a desktop application &bull; TODO Create a mobile application &bull; TODO Create
- a web application &bull; TODO Create a soap application &bull; TODO Create a restfull
+ applications right out of the box: • Create a command line application •
+ Create a desktop application • TODO Create a mobile application • TODO Create
+ a web application • TODO Create a soap application • TODO Create a restfull
  XML application
  
- TODO Each application type has it&rsquo;s own &ldquo;getting started&rdquo; video. <A name="Create a
+ TODO Each application type has it’s own “getting started” video. <A name="Create a
  command line application"><H2>Create a
  command line application</H2></A> (TODO youtube video) <A name="Create a desktop
  application"><H2>Create a desktop
@@ -48,4 +48,4 @@
  
 
 ---
-<A href="08-Object-behavior">&lt;Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home">&lt;Home&gt;</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="10-Demo's">Next&gt;</A>
+<A href="08-Object-behavior"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="10-Demo's">Next></A>

@@ -65,12 +65,12 @@
  
  <H3>Service objects are state-less</H3>
  <P>
- Quoting Eric Evans: &ldquo;<A href="03-The-Service-Layer#service-objects">ServiceObject</A>s should be state-less. State-less
+ Quoting Eric Evans: “<A href="03-The-Service-Layer#service-objects">ServiceObject</A>s should be state-less. State-less
  here means that any client can use any instance of the <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s
- without regard to the instance&rsquo;s individual history. The execution of the
+ without regard to the instance’s individual history. The execution of the
  service will use information that is accessible globally, and may even change
  that global information (have side-effects). But it does not hold state of
- its own that affects its behavior, as most domain objects do.&quot;
+ its own that affects its behavior, as most domain objects do."
  </P>
  <P>
  <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s do not have state and therefore should not have
@@ -115,7 +115,7 @@
  
  <H3>Construction</H3>
  <P>
- The principle of &ldquo;naked objects&rdquo; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
+ The principle of “naked objects” is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
  Object' (POJO)</A> can function as a <A href="03-The-Service-Layer#service-objects">ServiceObject</A>. In other words: a
  service class does not have to inherit from any special class, nor implement
  any particular interface, nor have any specific attributes.
@@ -165,4 +165,4 @@
  
 
 ---
-<A href="02-The-Domain-Layer">&lt;Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home">&lt;Home&gt;</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="04-The-Infrastructure-Layer">Next&gt;</A>
+<A href="02-The-Domain-Layer"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="04-The-Infrastructure-Layer">Next></A>
