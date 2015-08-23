@@ -36,7 +36,7 @@
 
  <P>
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s represent entities; the nouns of the domain. If your
- application domain is a sales application it&#8217;s likely that your domain model
+ application domain is a sales application it&rsquo;s likely that your domain model
  contains <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s such as: customers, products and orders.
  </P>
  <P>
@@ -56,7 +56,7 @@
  
  <H3>Construction</H3>
  <P>
- The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
+ The principle of &ldquo;naked objects&rdquo; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
  Object' (POJO)</A> can function as a domain object. In other words: a domain
  class does not have to inherit from any special class, nor implement any
  particular interface, nor have any specific attributes.

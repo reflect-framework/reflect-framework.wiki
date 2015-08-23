@@ -146,7 +146,7 @@
  
 
  <P>
- The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> sometimes let&#8217;s the user edit an
+ The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> sometimes let&rsquo;s the user edit an
  <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> before it is passed as an <A href="07-Action-Methods">ActionMethod</A> parameter
  (depending on how the ActionMethod is annotated, see <A href="08-Object-behavior#execution-mode">ExecutionMode</A> ).
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> then validates the edited
@@ -180,16 +180,16 @@
  <H3>Language property files</H3>
  <P>
  Texts for other languages are stored in property files. The name of the need
- to have the following file name: TODO VERIFY FORMAT &lt;application
- configuration folder&gt;/Resources_&lt;Language_code&gt;.properties
+ to have the following file name: TODO VERIFY FORMAT &amp;lt;application
+ configuration folder&amp;gt;/Resources_&amp;lt;Language_code&amp;gt;.properties
  </P>
  Where:
  <UL>
  <LI>
- &lt;application configuration folder&gt; These files need to be located at
+ &amp;lt;application configuration folder&amp;gt; These files need to be located at
  the configuration folder of the application. See PathProvider for more
  information</LI>
- <LI>&lt;Language_code&gt; two letter language code (see java <A>Locale</A>)</LI>
+ <LI>&amp;lt;Language_code&amp;gt; two letter language code (see java <A>Locale</A>)</LI>
  </UL>
  
  <P>
@@ -198,12 +198,12 @@
  <UL>
  <LI>
  The key is an reference to part of the code. Keys have the following format:
- &lt;packageName&gt;.&lt;classname&gt; or
- &lt;packageName&gt;.&lt;classname&gt;.&lt;propertyName&gt; or
- &lt;packageName&gt;.&lt;classname&gt;.&lt;actionMethodName&gt;, followed by
+ &amp;lt;packageName&amp;gt;.&amp;lt;classname&amp;gt; or
+ &amp;lt;packageName&amp;gt;.&amp;lt;classname&amp;gt;.&amp;lt;propertyName&amp;gt; or
+ &amp;lt;packageName&amp;gt;.&amp;lt;classname&amp;gt;.&amp;lt;actionMethodName&amp;gt;, followed by
  .displayname or.description (see examples below)</LI>
  <LI>The value is the translated text. Special characters are supported with
- Unicode (&#92;u&lt;number&gt; e.g. &#92;u20AC=&#8364;). There are several free tools
+ Unicode (&amp;#92;u&lt;number&gt; e.g. &amp;#92;u20AC=&euro;). There are several free tools
  available to edit .properties file with good Unicode support.</LI>
  </UL>
  </P>
@@ -219,7 +219,7 @@
  <P>
  The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will call the <A href="05-The-Provider-Layer#language-provider">LanguageProvider</A> to
  try and get the appropriate text from the language property files (depending
- on the selected language in the graphical user interface). If it can&#8217;t find
+ on the selected language in the graphical user interface). If it can&rsquo;t find
  this value it will display the default values (in English)
  </P>
  <P>

@@ -8,7 +8,7 @@
  Get your favorite <A href="null">Integrated
  Development Environment (EDI)</A> installed on your computer. If you are a
  new in developing applications, I recommend to install <A href="http://www.eclipse.org/">Eclipse</A> (open source) since it has been
- used in all the instruction video's. There are also other free IDE&#8217;s
+ used in all the instruction video's. There are also other free IDE&rsquo;s
  available that will do just fine. Next step is to download the Introspect
  Libraries from GIT into your IDE with the following link: <A href="https://github.com/ntenhoeve/Introspect-Framework/archive/master.zip">https://github.com/ntenhoeve/Introspect-Framework/archive/master.zip</A>
  </P>
@@ -17,12 +17,12 @@
  <A name="Create your domain object's"><H2>Create your domain object's</H2></A> TODO <A name="Creating your Introspect
  application"><H2>Creating your Introspect
  application</H2></A> With introspect you can create different types of
- applications right out of the box: &#8226; Create a command line application &#8226;
- Create a desktop application &#8226; TODO Create a mobile application &#8226; TODO Create
- a web application &#8226; TODO Create a soap application &#8226; TODO Create a restfull
+ applications right out of the box: &bull; Create a command line application &bull;
+ Create a desktop application &bull; TODO Create a mobile application &bull; TODO Create
+ a web application &bull; TODO Create a soap application &bull; TODO Create a restfull
  XML application
  
- TODO Each application type has it&#8217;s own &#8220;getting started&#8221; video. <A name="Create a
+ TODO Each application type has it&rsquo;s own &ldquo;getting started&rdquo; video. <A name="Create a
  command line application"><H2>Create a
  command line application</H2></A> (TODO youtube video) <A name="Create a desktop
  application"><H2>Create a desktop

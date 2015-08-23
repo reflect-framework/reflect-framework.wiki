@@ -39,8 +39,8 @@
  developer community, many of which reinvent the wheel.
  </P>
  <P>
- This is called the "Yet Another Framework Syndrome" (YAFS), or in more
- general terms "Not Invented Here" (NIH). While innovation is something we
+ This is called the &quot;Yet Another Framework Syndrome&quot; (YAFS), or in more
+ general terms &quot;Not Invented Here&quot; (NIH). While innovation is something we
  should all welcome, YAFS can lead to confusion and frustration for users
  because there's a big risk of it introducing more noise than value.<BR>
  </P>
@@ -64,7 +64,7 @@
  convenience class that contains methods to interact with the Apache Isis
  framework/ object container. Extending such a class is not mandatory, because
  you can implement these methods in your objects, but to me this still ignores
- the principle of "Naked objects" or <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">POJO&#8217;s</A> .</LI>
+ the principle of &quot;Naked objects&quot; or <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">POJO&rsquo;s</A> .</LI>
  <LI><A href="http://isis.apache.org/">Apache Isis</A> uses (depends on) <A href="http://en.wikipedia.org/wiki/Apache_Maven">Maven</A>. Maven has its
  pros (managing dependencies, and standardizing the build process), but is
  also famous for its cons (difficult to configure, steep learning curve, etc,
@@ -130,7 +130,7 @@
  <LI>The Introspect framework should only be a few kilobytes in size.</LI>
  </UL>
  <H3>Simple to configure</H3> The Introspect framework has no configuration
- files (see <A href="null">&#8220;Code or configuration files&#8221;</A> section in Martin Fowlers article for the
+ files (see <A href="null">&ldquo;Code or configuration files&rdquo;</A> section in Martin Fowlers article for the
  arguments why).<BR>
  <BR>
  There are 3 things that need to be configured:
@@ -144,7 +144,7 @@
  's (how the domain needs to handled by the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>)</LI>
  </UL>
  <P>
- Furthermore the Introspect framework prefers &#8220;Configure by Exception&#8221;. This
+ Furthermore the Introspect framework prefers &ldquo;Configure by Exception&rdquo;. This
  means that the Introspect framework uses reasonable defaults wherever
  possible. These default values can be overridden by the developer.
  </P>
@@ -203,7 +203,7 @@
  Driven Design</A> approach.:
  <UL>
  <LI><A href="06-The-UserInterface-Layer">UserInterfaceLayer</A></LI>
- <LI><A href="03-The-Service-Layer">ServiceLayer</A> (called "application layer" by Eric Evans)</LI>
+ <LI><A href="03-The-Service-Layer">ServiceLayer</A> (called &quot;application layer&quot; by Eric Evans)</LI>
  <LI><A href="02-The-Domain-Layer">DomainLayer</A></LI>
  <LI><A href="04-The-Infrastructure-Layer">InfrastructureLayer</A></LI>
  <LI><A href="05-The-Provider-Layer">ProviderLayer</A> (extra layer for <A href="https://en.wikipedia.org/wiki/Cross-cutting_concern">cross cutting concerns</A>)</LI>
@@ -280,7 +280,6 @@
  In example:
  
  
-```
 ```
  public class ProductService {
  

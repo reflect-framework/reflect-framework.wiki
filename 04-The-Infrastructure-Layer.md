@@ -58,7 +58,7 @@
  </P>
  <H3>Construction</H3>
  <P>
- The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
+ The principle of &ldquo;naked objects&rdquo; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
  Object' (POJO)</A> can function as a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>. In other
  words: a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> class does not have to inherit from any
  special class, nor implement any particular interface, nor have any specific

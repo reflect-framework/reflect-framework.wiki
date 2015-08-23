@@ -162,7 +162,7 @@
  <LI>A URI: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the contents of the
  URI on a new tab.</LI>
  <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
- "Save as" dialog" so that the file can be down loaded.</LI>
+ &quot;Save as&quot; dialog&quot; so that the file can be down loaded.</LI>
  </UL>
  </P>
  <A name="Action execution modes"><H2>Action execution modes</H2></A>
