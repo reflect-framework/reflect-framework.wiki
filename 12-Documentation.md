@@ -1,6 +1,6 @@
 <A name="Documentation"><H1>Documentation</H1></A>
  <P>
- The documentation of the <A>IntrospectFramework</A> is generated from its JavaDoc
+ The documentation of the <A href="01-The-Introspect-Framework">IntrospectFramework</A> is generated from its JavaDoc
  (starting with the <A>IntrospectDocumentation</A> file) and released in different
  formats and different location with help of the SoftwareDocumentationGenerator:
  </P>

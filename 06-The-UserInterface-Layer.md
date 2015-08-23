@@ -1,26 +1,26 @@
 <A name="The UserInterface Layer"><H1>The UserInterface Layer</H1></A> 
 
  
- The <A>UserInterfaceLayer</A> is also know as presentation layer (although I
+ The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> is also know as presentation layer (although I
  think that 'presentation layer' is a poor name, because it is responsible for
- so much more). The <A>UserInterfaceLayer</A> contains the
- <A>UserInterfaceController</A>, which is responsible for showing information to the user and processing the information from the user using the objects in the lower layers (see <A>IntrospectArchitecture</A>).
+ so much more). The <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> contains the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>, which is responsible for showing information to the user and processing the information from the user using the objects in the lower layers (see <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>).
  <P>
- The <A>UserInterfaceContainer</A> is an <A>DependencyInjectionContainer</A> that
- represents the <A>UserInterfaceLayer</A> and holds and manages the
- <A>UserInterfaceController</A>.
+ The <A>UserInterfaceContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that
+ represents the <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> and holds and manages the
+ <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A>.
  </P>
 
  Note that this layer is the top layer, which means it may know all the
  objects in the lower layers but not visa versa! See
- <A>IntrospectArchitecture</A>
+ <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>
  
  <A name="UserInterfaceController"><H2>UserInterfaceController</H2></A> 
 
  <P>
- The <A>UserInterfaceController</A> is responsible for showing information to
+ The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> is responsible for showing information to
  the user and processing the information from the user using the objects in
- the lower layers (see <A>IntrospectArchitecture</A>).
+ the lower layers (see <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>).
  </P>
  <P>
  An user interface could be any type of user interface, in example:
@@ -96,13 +96,13 @@
  
  <H3>JUnit interface</H3> 
  <UL>
- <LI>The JUnit interface is an interface to test objects in the lower layers (see <A>IntrospectArchitecture</A>), using the <A href="https://en.wikipedia.org/wiki/JUnit">JUnit test framework</A></LI>
+ <LI>The JUnit interface is an interface to test objects in the lower layers (see <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>), using the <A href="https://en.wikipedia.org/wiki/JUnit">JUnit test framework</A></LI>
  <LI>The user is the JUnit test framework</LI>
  <LI>See <A>IntrospectApplicationForJUnit</A>.</LI>
  </UL>
   
- Please see the class hierarchy of the <A>IntrospectApplication</A> class to find all the different user interface
- implementations. See the <A>IntrospectGettingStarted</A> section with specific instructions for each type of <A>IntrospectApplication</A>
+ Please see the class hierarchy of the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> class to find all the different user interface
+ implementations. See the <A href="09-Getting-Started">IntrospectGettingStarted</A> section with specific instructions for each type of <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>
  
  
 
