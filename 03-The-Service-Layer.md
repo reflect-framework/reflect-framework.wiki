@@ -1,22 +1,22 @@
 <A name="The Service Layer"><H1>The Service Layer</H1></A> 
 
  <P>
- The <A href="03-The-Service-Layer">ServiceLayer</A> (sometimes also called <A href="application layer">application layer</A>) gives the user access to the
- <A href="02-The-Domain-Layer">DomainObject</A>s so that the user can work on them.
+ The <A>ServiceLayer</A> (sometimes also called <A href="application layer">application layer</A>) gives the user access to the
+ <A>DomainObject</A>s so that the user can work on them.
  </P>
- <P>The <A>ServiceContainer</A> is an <A href="01-The-Introspect-Framework">DependencyInjectionContainer</A> that
- represents the <A href="03-The-Service-Layer">ServiceLayer</A> and holds and manages
- <A href="03-The-Service-Layer">ServiceObject</A>s. </P>
+ <P>The <A>ServiceContainer</A> is an <A>DependencyInjectionContainer</A> that
+ represents the <A>ServiceLayer</A> and holds and manages
+ <A>ServiceObject</A>s. </P>
  <P>
- Note that the <A href="03-The-Service-Layer">ServiceLayer</A> is a middle layer (see
- <A href="01-The-Introspect-Framework">IntrospectArchitecture</A>):
+ Note that the <A>ServiceLayer</A> is a middle layer (see
+ <A>IntrospectArchitecture</A>):
  <UL>
  <LI>
- The <A href="03-The-Service-Layer">ServiceObject</A>s have NO references to objects in the
- <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A></LI>
- <LI>The <A href="03-The-Service-Layer">ServiceObject</A>s may have references to the objects in the
- lower <A href="02-The-Domain-Layer">DomainLayer</A>, <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> and
- <A href="05-The-Provider-Layer">ProviderLayer</A>, but not visa versa!</LI>
+ The <A>ServiceObject</A>s have NO references to objects in the
+ <A>UserInterfaceLayer</A></LI>
+ <LI>The <A>ServiceObject</A>s may have references to the objects in the
+ lower <A>DomainLayer</A>, <A>InfrastructureLayer</A> and
+ <A>ProviderLayer</A>, but not visa versa!</LI>
  </UL>
  </P>
  <A name="Service Objects"><H2>Service Objects</H2></A> 
@@ -26,20 +26,20 @@
  <UL>
  <LI>
  There is a client that needs to be served. For the IntrospectFramework this
- is the user, trough the <A href="06-The-UserInterface-Layer">UserInterfaceController</A></LI>
+ is the user, trough the <A>UserInterfaceController</A></LI>
  <LI>There are activities\ operations. For the IntrospectFramework these are
- defined as <A href="07-Action-Methods">ActionMethod</A>'s</LI>
+ defined as <A>ActionMethod</A>'s</LI>
  <LI>An activity\ operation is done with other things. For the
- IntrospectFramework these operations are done with or on <A href="02-The-Domain-Layer">DomainObject</A>
- s trough <A href="07-Action-Methods">ActionMethod</A> parameters and return values</LI>
+ IntrospectFramework these operations are done with or on <A>DomainObject</A>
+ s trough <A>ActionMethod</A> parameters and return values</LI>
  </UL>
  </P>
  Eric Evans explains in his book <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven
- Design</A>, that a good <A href="03-The-Service-Layer">ServiceObject</A> has three characteristics:
+ Design</A>, that a good <A>ServiceObject</A> has three characteristics:
  <UL>
  <LI>
  The operation relates to a domain concept that is not a natural part of a
- <A href="02-The-Domain-Layer">DomainObject</A> (Entities or Value Objects).</LI>
+ <A>DomainObject</A> (Entities or Value Objects).</LI>
  <LI>The interface is defined in terms of other elements of the domain model.</LI>
  <LI>The operation is state-less</LI>
  </UL>
@@ -49,66 +49,66 @@
  <H3>Service objects operations relates to a domain concept that is not a
  natural part of a DomainObject</H3>
  <P>
- <A href="03-The-Service-Layer">ServiceObject</A>s contain <A href="07-Action-Methods">ServiceObjectActionMethod</A>s. The
- <A href="06-The-UserInterface-Layer">UserInterfaceController</A> displays these methods as menu items and
+ <A>ServiceObject</A>s contain <A>ServiceObjectActionMethod</A>s. The
+ <A>UserInterfaceController</A> displays these methods as menu items and
  invokes these methods once a user clicks on the menu item.
- <A href="07-Action-Methods">ServiceObjectActionMethod</A>s create or retrieve <A href="02-The-Domain-Layer">DomainObject</A>s
- where the user does not have an existing <A href="02-The-Domain-Layer">DomainObject</A> to navigate
+ <A>ServiceObjectActionMethod</A>s create or retrieve <A>DomainObject</A>s
+ where the user does not have an existing <A>DomainObject</A> to navigate
  from.
  </P>
  <H3>Service objects define an interface in terms of the domain model</H3>
  <P>
- <A href="03-The-Service-Layer">ServiceObject</A>s basically provides the user (via the
- <A href="06-The-UserInterface-Layer">UserInterfaceController</A>) access to <A href="02-The-Domain-Layer">DomainObject</A>s, so that the
- user can work on them (via the <A href="06-The-UserInterface-Layer">UserInterfaceController</A>).
+ <A>ServiceObject</A>s basically provides the user (via the
+ <A>UserInterfaceController</A>) access to <A>DomainObject</A>s, so that the
+ user can work on them (via the <A>UserInterfaceController</A>).
  </P>
  
  <H3>Service objects are state-less</H3>
  <P>
- Quoting Eric Evans: &#8220;<A href="03-The-Service-Layer">ServiceObject</A>s should be state-less. State-less
- here means that any client can use any instance of the <A href="03-The-Service-Layer">ServiceObject</A>s
+ Quoting Eric Evans: &#8220;<A>ServiceObject</A>s should be state-less. State-less
+ here means that any client can use any instance of the <A>ServiceObject</A>s
  without regard to the instance&#8217;s individual history. The execution of the
  service will use information that is accessible globally, and may even change
  that global information (have side-effects). But it does not hold state of
  its own that affects its behavior, as most domain objects do."
  </P>
  <P>
- <A href="03-The-Service-Layer">ServiceObject</A>s do not have state and therefore should not have
+ <A>ServiceObject</A>s do not have state and therefore should not have
  properties (no getter and setter methods). My personal opinion is that a
- <A href="03-The-Service-Layer">ServiceObject</A> with state is a <A href="http://en.wikipedia.org/wiki/Code_smell">code-smell</A>, which you can
- solve by moving the <A href="07-Action-Methods">ServiceObjectActionMethod</A>s that share state
- (fields) to new or existing <A href="02-The-Domain-Layer">DomainObject</A>s.
+ <A>ServiceObject</A> with state is a <A href="http://en.wikipedia.org/wiki/Code_smell">code-smell</A>, which you can
+ solve by moving the <A>ServiceObjectActionMethod</A>s that share state
+ (fields) to new or existing <A>DomainObject</A>s.
  </P>
  <H3>Service Objects should be flat</H3>
  <P>
  <A href="https://en.wikipedia.org/?title=Object-oriented_programming"> Object
  Orientated Programming</A> favors to put business logic and the validation
- logic into the <A href="02-The-Domain-Layer">DomainObject</A>s (and sometimes
- <A href="04-The-Infrastructure-Layer">InfrastructureObject</A>s) as much as possible.
- <A href="07-Action-Methods">ServiceObjectActionMethod</A>s should therefore not contain business
+ logic into the <A>DomainObject</A>s (and sometimes
+ <A>InfrastructureObject</A>s) as much as possible.
+ <A>ServiceObjectActionMethod</A>s should therefore not contain business
  logic or validation logic, but delegate the work to collaborations of
- <A href="02-The-Domain-Layer">DomainObject</A>s and <A href="04-The-Infrastructure-Layer">InfrastructureObject</A>s, in order to prevent
+ <A>DomainObject</A>s and <A>InfrastructureObject</A>s, in order to prevent
  the <A href="http://martinfowler.com/bliki/AnemicDomainModel.html">Anemic
  Domain Model</A> - <A href="http://en.wikipedia.org/wiki/Anti-pattern">anti-pattern</A>.
  </P>
  <P></P>
  <H3>A web shop example</H3>
  <UL>
- <LI>The <A href="06-The-UserInterface-Layer">UserInterfaceController</A> class calls the
- <A href="07-Action-Methods">ServiceObjectActionMethod</A> findProduct(searchCriteria) method on
- <A href="03-The-Service-Layer">ServiceObject</A>: ProductService</LI>
- <LI>This method will call the findProduct on the <A href="04-The-Infrastructure-Layer">InfrastructureObject</A>
+ <LI>The <A>UserInterfaceController</A> class calls the
+ <A>ServiceObjectActionMethod</A> findProduct(searchCriteria) method on
+ <A>ServiceObject</A>: ProductService</LI>
+ <LI>This method will call the findProduct on the <A>InfrastructureObject</A>
  : ProductRepository</LI>
- <LI>This method will return a list of <A href="02-The-Domain-Layer">DomainObject</A>s that meet the
+ <LI>This method will return a list of <A>DomainObject</A>s that meet the
  search criteria</LI>
- <LI>The <A href="06-The-UserInterface-Layer">UserInterfaceController</A> displays the found list of
- <A href="02-The-Domain-Layer">DomainObject</A>s as a table in a new tab.</LI>
+ <LI>The <A>UserInterfaceController</A> displays the found list of
+ <A>DomainObject</A>s as a table in a new tab.</LI>
  </UL>
  
  
  <H3>Naming</H3>
  <P>
- <A href="03-The-Service-Layer">ServiceObject</A>s are normally named after the <A href="02-The-Domain-Layer">DomainObject</A>s
+ <A>ServiceObject</A>s are normally named after the <A>DomainObject</A>s
  that they service and have the suffix 'Service' (e.g. CustomerService,
  OrderService, etc).
  </P>
@@ -116,14 +116,14 @@
  <H3>Construction</H3>
  <P>
  The principle of &#8220;naked objects&#8221; is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
- Object' (POJO)</A> can function as a <A href="03-The-Service-Layer">ServiceObject</A>. In other words: a
+ Object' (POJO)</A> can function as a <A>ServiceObject</A>. In other words: a
  service class does not have to inherit from any special class, nor implement
  any particular interface, nor have any specific attributes.
  </P>
  <P>
- <A href="03-The-Service-Layer">ServiceObject</A>s are instiantated by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>,
+ <A>ServiceObject</A>s are instiantated by the <A>IntrospectFramework</A>,
  and therefore need to be registered to the
- <A href="01-The-Introspect-Framework">IntrospectApplication.getServiceClasses()</A> method.
+ <A>IntrospectApplication.getServiceClasses()</A> method.
  </P>
  In example:
  
@@ -143,23 +143,23 @@
  
 ```
  <P>
- <A href="03-The-Service-Layer">ServiceObject</A>s can have references to other objects. These objects
+ <A>ServiceObject</A>s can have references to other objects. These objects
  are injected into the ServiceObject (see the
- <A href="01-The-Introspect-Framework">ConstructionInjection</A> section)
+ <A>ConstructionInjection</A> section)
  </P>
  
  <H3>Service object members</H3>
  <P>
  Service objects contain:
  <UL>
- <LI><A href="07-Action-Methods">ServiceObjectActionMethod</A>s: that define user actions</LI>
- <LI>Methods: that define <A href="08-Object-behavior">ObjectBehavior</A></LI>
- <LI>Annotations: that define <A href="08-Object-behavior">ObjectBehavior</A></LI>
+ <LI><A>ServiceObjectActionMethod</A>s: that define user actions</LI>
+ <LI>Methods: that define <A>ObjectBehavior</A></LI>
+ <LI>Annotations: that define <A>ObjectBehavior</A></LI>
  </UL>
  These members are discussed in more detail in the following paragraphs.
  </P>
  <A name="Action Methods"><H2>Action Methods</H2></A> 
-<P><A href="03-The-Service-Layer">ServiceObject</A>s are all about <A href="07-Action-Methods">ActionMethod</A>s that represent the main menu items (see section <A href="07-Action-Methods">ServiceObjectActionMethod</A>)
+<P><A>ServiceObject</A>s are all about <A>ActionMethod</A>s that represent the main menu items (see section <A>ServiceObjectActionMethod</A>)
 </P>
  
  
