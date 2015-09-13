@@ -203,7 +203,7 @@
  compared with a StringBuilder, but has some additional functionality such as:
  <UL>
  <LI>The “append” methods will append a separator and a given value. You can
- use the default separator (a space) or use an “append” method where you pass
+ use the default separator (a comma and a space) or use an “append” method where you pass
  the separator as a first parameter followed by the value.</LI>
  <LI>The “contact” methods will append a given value without a separator</LI>
  <LI>Both “append” and “contact” methods will ignore null values or reference
@@ -540,7 +540,7 @@ Examples of alternative <A>FieldModeType</A>s:
  <P>
  When adding the <A>ParameterFactory</A> method (normally located after an
  <A href="07-Action-Methods">ActionMethod</A>), the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will first get a
- new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> from the <A href="08-Object-behavior#parameterfactory-method">ParameterFactoryMethodModel</A>. This
+ new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> from the <A href="08-Object-behavior#parameterfactory-method">ParameterFactoryMethod</A>. This
  object can then be edited by the user (depending how the <A href="07-Action-Methods">ActionMethod</A>
  is annotated, see <A href="08-Object-behavior#execution-mode">ExecutionMode</A>) after which it is passed as method
  parameter when the <A href="07-Action-Methods">ActionMethod</A></P> is invoked.
@@ -571,10 +571,11 @@ Examples of alternative <A>FieldModeType</A>s:
  
  <H3>Validation annotations</H3>
  <P>
- A <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> can be validated by putting validation
- annotations before the getter method of a property. Validation annotations
- are often used for the more basic validations. The following sections will
- explain the specific validation annotations that can be used.
+ A <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s can be validated by putting validation
+ annotations before the getter method of a property. The
+ <A href="01-The-Introspect-Framework">IntrospectFramework</A> uses the JSR303 complient Apache BVal library for
+ validation. Please read the BVal documentation on how to annotate the getter
+ methods of the properties.
  </P>
  <H3>Validation methods</H3>
  <P>
@@ -588,78 +589,24 @@ Examples of alternative <A>FieldModeType</A>s:
  <P>
  ValidationMethods conventions:
  <UL>
- <LI>Syntax: public ValidationResult &lt;<A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Name or
- businessRuleName&gt;Validation.<BR>
- E.g. for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> startDate: public ValidationResult
- startDateValidation()<BR>
- E.g. for business rule custommerUnique: public ValidationResult
- custommerUniqueValidation()</LI>
+ <LI>Syntax: public <A>ValidationViolations</A> &lt;<A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Name&gt;&lt;constraint name&gt;Validation.<BR>
+ E.g. for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> startDate: public <A>ValidationViolations</A>
+ startDateAfterTodayValidation()<BR>
+ E.g. for business rule custommerUnique: public <A>ValidationViolations</A>
+ customerUniqueValidation()</LI>
  <LI>Method may not have a method parameter</LI>
- <LI>Method must return a ValidationResult</LI>
+ <LI>Method must return a ValidationViolation</LI>
  <LI>Method must be public</LI>
  <LI>Method may not be static</LI>
  <LI>May not change the state of the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></LI>
  </UL>
+ 
+ TODO code example
+ 
+ TODO EXPLAIN <A>ValidationViolations</A>
  </P>
  
  
- The following sections will explain the specific ValidationMethods that can
- be used.  <H3>Types of validations</H3>
- <P>
- There are different types of validation
- <LI>Is the property mandatory?</LI>
- <LI>Has the property the correct format?</LI>
- <LI>Is the property within the correct range?</LI>
- <LI>Does the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> comply to the defined business rules?</LI>
- </P>
- <H3>Validating mandatory properties</H3>
- <P>
- If a property is mandatory (must have a value) you can add one of the
- following annotations:
- </P>
- <UL>
- <LI>&#64;NotNull</LI>
- <LI>&#64;NotEmpty</LI>
- </UL>
- TODO EXAMPLE <H3>Validating correct format</H3>
- <P>
- Some properties require a certain format (such as property types: date, time
- and currency). This format can be defined by adding the following
- annotations:
- </P>
- <UL>
- <LI>&#64;Regexp</LI>
- <LI>&#64;Mask</LI>
- </UL>
- TODO EXAMPLE
- 
- <H3>Validating Range</H3>
- <P>
- Add one of the following annotations if a property needs to be within a
- predefined range:
- </P>
- &#64;GreatherThan TODO SEE JSR??? TO FIND ALL ANNOTATIONS TODO EXAMPLE
- 
- <H3>Validating business rules</H3>
- <P>
- Business rules are needed when:
- </P>
- <UL>
- <LI>Validation is more complex and can not be handled with
- ValidationAnnotations, but needs to be done with code.</LI>
- <LI>Validation requires multiple property values (e.g. start date must be
- before end date)</LI>
- <LI>Validation requires a different source in order to validate (e.g. check a
- repository if a name if unique, or ask the LanguageProvider for the localised
- format)</LI>
- </UL>
- BusinessRules are defined by ValidationMethods.
- 
- TODO EXAMPLE
- 
- TODO SEE JSR AND SEE IF WE ARE MISSING ANNOTATIONS
- 
- TODO EXPLAIN VALIDATION RESULT
  
  
  

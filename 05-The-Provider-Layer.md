@@ -160,8 +160,8 @@
  <H3>ValidationProvider implementation</H3>
  <P>
  There are many validation libraries and frameworks available. The
- IntrospectFramework complies with the JSR303 by using the TODO!!!! library,
- combined with its own BehaviouralMethods_TODO_LINK. You are free to implement or extend
+ IntrospectFramework complies with the JSR303 by using the <A href="http://bval.apache.org/">Apache Bean Validator (BVal)</A> library,
+ combined with <A href="08-Object-behavior#validation-methods">ValidationMethod</A>s. You are free to implement or extend
  your own implementation and register it to your <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> by
  overriding the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getValidationProviderClass()</A> method
  </P>
@@ -173,15 +173,16 @@
  <P>
  The <A href="05-The-Provider-Layer#language-provider">LanguageProvider</A> makes multilingual support possible. The
  <A href="01-The-Introspect-Framework">IntrospectFramework</A> supports the English language by default because
- these texts are embedded in the code as part of the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
+ it uses the ClassNames, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Names and
+ <A href="07-Action-Methods">ActionMethod</A>names that are used in the code as part of the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
  Language</A></P> (it does not make sense to mix an other language into your
  code).
  </P>
  <H3>Language property files</H3>
  <P>
- Texts for other languages are stored in property files. The name of the need
- to have the following file name: TODO VERIFY FORMAT &lt;application
- configuration folder&gt;/Resources_&lt;Language_code&gt;.properties
+ Texts for other languages are stored in property files. The name of these files need
+ to be: &lt;application
+ configuration folder&gt;/language_&lt;language_code&gt;.properties
  </P>
  Where:
  <UL>
