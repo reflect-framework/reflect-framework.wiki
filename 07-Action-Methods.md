@@ -1,187 +1,80 @@
-<A name="Action Methods"><H1>Action Methods</H1></A> 
-
- <P>
- An <A href="07-Action-Methods">ActionMethod</A> is a method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A> that is displayed by the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> as a menu item. An <A href="07-Action-Methods">ActionMethod</A> is
- invoked by the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> when the user clicks on the
- menu item.
- </P>
- <A name="Action Methods for Domain Objects"><H2>Action Methods for Domain Objects</H2></A>
- <P>
- 
-
- <P>
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have <A href="07-Action-Methods">ActionMethod</A>s that to do something
- with or for the given <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>. In example: an ShoppingCart
- object may have an ActionMethod such as checkout().
- </P>
- <H3>Domain Object Menu</H3>
- <P>
- 
-
- TODO PICTURE Domain object MENU and table row context menu
- <P>
- <A href="07-Action-Methods">ActionMethod</A>s of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are displayed as menu items in
- the <A href="07-Action-Methods#domain-object-menu">DomainObjectMenu</A></P>.
- </P>
- <P>
- The <A href="07-Action-Methods#domain-object-menu">DomainObjectMenu</A> is displayed on the <A href="https://en.wikipedia.org/wiki/Toolbar">toolbar</A> of a
- <A>FormView</A> (that displays a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>) or as a <A href="">context
- menu</A> when the user clicks on a row of a table view. The <A href="07-Action-Methods#domain-object-menu">DomainObjectMenu</A>
- allows a user to perform an action on or with a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. An
- <A href="07-Action-Methods#domain-object-menu">DomainObjectMenu</A> contains all the <A href="07-Action-Methods">ActionMethod</A>s of the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> and all
- <A href="07-Action-Methods">ActionMethod</A> s of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that take the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as a parameter. Each <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is displayed
- as a sub menu.
- </P>
- 
- 
- <A name="Action Methods for Domain Object Properties"><H2>Action Methods for Domain Object Properties</H2></A>
- <P>
- 
-
- <P>
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have <A href="07-Action-Methods">ActionMethod</A>s that do something with
- the value of a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></P> (e.g. manipulate it).
- </P>
- <P>
- The name of the ActionMethod for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> must begin
- with the action name, followed by its property name
- </P>
- Examples:
- <UL>
- <LI>A ShoppingCar object may have an property lineItems that has a
- <A href="07-Action-Methods#action-methods-for-domain-object-properties">DomainObjectPropertyActionMethod</A>s such as addLineItems(LineItem
- lineItem) or removeLineItem(LineItem lineItem) or removeAllLineItems().</LI>
- <LI>A Customer object may have an property address that has a
- PropertyActionMethod such as moveToNewAddress(Address new Address)</LI>
- </UL>
- <A href="07-Action-Methods">ActionMethod</A>s of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are displayed as menu items in
- the PropertyMenu.
- 
- <H3>Domain Object Property Menu</H3> 
- <P>
- 
-
- TODO PICTURE property context MENU and field table row
- context menu
- <P>
- The <A href="07-Action-Methods#domain-object-property-menu">DomainObjectPropertyMenu</A> is displayed as a <A href="https://en.wikipedia.org/wiki/Context_menu">context menu</A> in a
- formview when the menu button of a referenceProperty or a row of a
- collectionproperty is clicked. The propertyMenu allows a user to manipulate a
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>. It contains all
- <A href="07-Action-Methods#action-methods-for-domain-object-properties">DomainObjectPropertyActionMethod</A>s of and all <A href="07-Action-Methods">ActionMethod</A>s of
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that take the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as a parameter.
- Each <A href="03-The-Service-Layer#service-objects">ServiceObject</A></P> is displayed as a sub menu.
- </P>
-  
- 
- <A name="Action Methods for Service Objects"><H2>Action Methods for Service Objects</H2></A>
- <P>
- 
-
- <P>
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s exist because they always have one ore more
- <A href="07-Action-Methods">ActionMethod</A>s. ActionMethods of serviceObjects can appear as menu
- items in the <A href="07-Action-Methods#main-menu">MainMenu</A>, <A href="07-Action-Methods#domain-object-menu">DomainObjectMenu</A>, or
- <A href="07-Action-Methods#domain-object-property-menu">DomainObjectPropertyMenu</A></P>
- </P>
- <P>
- In Example: a CustomerService object may have an <A href="07-Action-Methods">ActionMethod</A> such as
- findCustomer(CustomerSearchArgument searchArgument) that is displayed in the
- <A href="07-Action-Methods#main-menu">MainMenu</A>.
- </P>
- <H3>Main menu</H3> 
-
- TODO PICTURE MAIN MENU
- <P>
- The <A href="07-Action-Methods#main-menu">MainMenu</A> is displayed on a panel on the left hand side of the user
- interface (sometimes this panel is hidden but it can always be made visible
- again using the main toolbar. The main menu provides the user access to the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s so that the user can work on them. The <A href="07-Action-Methods#main-menu">MainMenu</A> contains all
- <A href="07-Action-Methods">ActionMethod</A>s of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that either have no method parameter or have
- an <A>ParameterFactory</A>.
- </P>
- <P>
- <A href="07-Action-Methods">ActionMethod</A>s of <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that take a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as a parameter and
- have no <A>ParameterFactory</A> are displayed in <A href="07-Action-Methods#domain-object-menu">DomainObjectMenu</A>s and
- propertyMenus.
- </P>
- Each <A href="03-The-Service-Layer#service-objects">ServiceObject</A> is always displayed as a sub menu
- 
- 
- 
- <A name="Action Methods Convention"><H2>Action Methods Convention</H2></A>
- <P>
- Any method in a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> or <A href="03-The-Service-Layer#service-objects">ServiceObject</A> can be an
- Action method, provided that it complies with the following convention:
- </P>
- <UL>
- <LI>The method has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> parameter</LI>
- <LI>Its return type (if any) are types recognized by the Introspect framework
- (see below)</LI>
- <LI>The method is not a getter method or a setter method (see
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>)</LI>
- <LI>The method is not a <A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A></LI>
- <LI>The method is public (not private)</LI>
- <LI>The method is NOT static</LI>
- </UL>
- <A name="Action method names"><H2>Action method names</H2></A>
- <P>
- The name of an <A href="07-Action-Methods">ActionMethod</A> should describe the action and match the
- <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
- Language</A> (in terms understood by both users and developers). Keep in mind
- that the goal of a user is almost never to create, update or delete objects.
- Method names like: createPerson, updatePerson and removePerson should
- therefore be avoided where possible. Method names like registerNewBirth,
- registerMarriage, registerPersonDeceased would be better names.
- </P>
- <A name="Action method parameter"><H2>Action method parameter</H2></A>
- <P>
- An action method either has no parameter or a single <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as
- a parameter. If not, the Introspect Framework will not recognize a method as
- an <A href="07-Action-Methods">ActionMethod</A>.
- </P>
- <A name="Action method return value"><H2>Action method return value</H2></A>
- <P>
- The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> renders the output of a method, depending
- on the type of the action method return value:
- <UL>
- <LI>No return value (void method): The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
- display a short message when the method has been executed</LI>
- <LI><A href="null">A
- primitive data type</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display a
- message dialog that displays the return value after the method is been
- executed</LI>
- <LI>A <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> in a form on a new tab.</LI>
- <LI>A <A href="http://en.wikipedia.org/wiki/Java_collections_framework">collection</A>
- of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s in table on a new tab.</LI>
- <LI>A URI: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> displays the contents of the
- URI on a new tab.</LI>
- <LI>A <A>DownloadStream</A>: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will open a
- "Save as" dialog" so that the file can be down loaded.</LI>
- </UL>
- </P>
- <A name="Action execution modes"><H2>Action execution modes</H2></A>
- <P>
- <A href="07-Action-Methods">ActionMethod</A>s can be annotated, so that the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> knows how the <A href="07-Action-Methods">ActionMethod</A> needs to
- be invoked after the user has clicked on the corresponding menu item. For
- more information see <A href="08-Object-behavior#execution-mode">ExecutionMode</A>
- </P>
- 
- <A name="Action behavior"><H2>Action behavior</H2></A>
- <P>
- You can specify certain things about both the behavior and presentation of
- actions methods, such as their display name, icon, visibility, enabled state,
- etc with help of annotations or behavior methods. See the sections on
- <A href="08-Object-behavior">ObjectBehavior</A>.
- </P>
- 
- 
-
----
-<A href="06-The-UserInterface-Layer"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="08-Object-behavior">Next></A>
+<div id="content">
+ <h1 id="ActionMethods">Action Methods</h1> 
+ <p><a id="Reference_ActionMethod"></a> </p>
+ <p> An <a href="TODO">ActionMethod</a> is a method in a <a href="TODO">DomainObject</a> or <a href="TODO">ServiceObject</a> that is displayed by the <a href="TODO">UserInterfaceController</a> as a menu item. An <a href="TODO">ActionMethod</a> is invoked by the <a href="TODO">UserInterfaceController</a> when the user clicks on the menu item. </p> 
+ <h2 id="ActionMethods_ActionMethodsForDomainObjects">Action Methods for Domain Objects</h2> 
+ <p> </p>
+ <p><a id="Reference_DomainObjectActionMethod"></a> </p>
+ <p> <a href="TODO">DomainObject</a>s may have <a href="TODO">ActionMethod</a>s that to do something with or for the given <a href="TODO">DomainObject</a>. In example: an ShoppingCart object may have an ActionMethod such as checkout(). </p> 
+ <h3 id="ActionMethods_ActionMethodsForDomainObjects_DomainObjectMenu">Domain Object Menu</h3> 
+ <p> </p>
+ <p><a id="Reference_DomainObjectMenu"></a> TODO PICTURE Domain object MENU and table row context menu </p>
+ <p> <a href="TODO">ActionMethod</a>s of <a href="TODO">DomainObject</a>s are displayed as menu items in the <a href="TODO">DomainObjectMenu</a>. </p> 
+ <p> The <a href="TODO">DomainObjectMenu</a> is displayed on the <a href="https://en.wikipedia.org/wiki/Toolbar">toolbar</a> of a <a>FormView</a> (that displays a <a href="TODO">DomainObject</a>) or as a <a href="">context menu</a> when the user clicks on a row of a table view. The <a href="TODO">DomainObjectMenu</a> allows a user to perform an action on or with a <a href="TODO">DomainObject</a>. An <a href="TODO">DomainObjectMenu</a> contains all the <a href="TODO">ActionMethod</a>s of the <a href="TODO">DomainObject</a> and all <a href="TODO">ActionMethod</a> s of <a href="TODO">ServiceObject</a>s that take the <a href="TODO">DomainObject</a> as a parameter. Each <a href="TODO">ServiceObject</a> is displayed as a sub menu. </p> 
+ <p></p> 
+ <p></p>
+ <p></p> 
+ <p></p> 
+ <h2 id="ActionMethods_ActionMethodsForDomainObjectProperties">Action Methods for Domain Object Properties</h2> 
+ <p> </p>
+ <p><a id="Reference_DomainObjectPropertyActionMethod"></a> </p>
+ <p> <a href="TODO">DomainObject</a>s may have <a href="TODO">ActionMethod</a>s that do something with the value of a <a href="TODO">DomainObjectProperty</a> (e.g. manipulate it). </p> 
+ <p> The name of the ActionMethod for a <a href="TODO">DomainObjectProperty</a> must begin with the action name, followed by its property name </p> Examples: 
+ <ul> 
+  <li>A ShoppingCar object may have an property lineItems that has a <a href="TODO">DomainObjectPropertyActionMethod</a>s such as addLineItems(LineItem lineItem) or removeLineItem(LineItem lineItem) or removeAllLineItems().</li> 
+  <li>A Customer object may have an property address that has a PropertyActionMethod such as moveToNewAddress(Address new Address)</li> 
+ </ul> 
+ <a href="TODO">ActionMethod</a>s of 
+ <a href="TODO">DomainObject</a>s are displayed as menu items in the PropertyMenu. 
+ <h3 id="ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">Domain Object Property Menu</h3> 
+ <p> </p>
+ <p><a id="Reference_DomainObjectPropertyMenu"></a> TODO PICTURE property context MENU and field table row context menu </p>
+ <p> The <a href="TODO">DomainObjectPropertyMenu</a> is displayed as a <a href="https://en.wikipedia.org/wiki/Context_menu">context menu</a> in a formview when the menu button of a referenceProperty or a row of a collectionproperty is clicked. The propertyMenu allows a user to manipulate a <a href="TODO">DomainObjectProperty</a>. It contains all <a href="TODO">DomainObjectPropertyActionMethod</a>s of and all <a href="TODO">ActionMethod</a>s of <a href="TODO">ServiceObject</a>s that take the <a href="TODO">DomainObject</a> as a parameter. Each <a href="TODO">ServiceObject</a> is displayed as a sub menu. </p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ActionMethods_ActionMethodsForServiceObjects">Action Methods for Service Objects</h2> 
+ <p> </p>
+ <p><a id="Reference_ServiceObjectActionMethod"></a> </p>
+ <p> <a href="TODO">ServiceObject</a>s exist because they always have one ore more <a href="TODO">ActionMethod</a>s. ActionMethods of serviceObjects can appear as menu items in the <a href="TODO">MainMenu</a>, <a href="TODO">DomainObjectMenu</a>, or <a href="TODO">DomainObjectPropertyMenu</a> </p> 
+ <p> In Example: a CustomerService object may have an <a href="TODO">ActionMethod</a> such as findCustomer(CustomerSearchArgument searchArgument) that is displayed in the <a href="TODO">MainMenu</a>. </p> 
+ <h3 id="ActionMethods_ActionMethodsForServiceObjects_MainMenu">Main menu</h3> 
+ <p><a id="Reference_MainMenu"></a> TODO PICTURE MAIN MENU </p>
+ <p> The <a href="TODO">MainMenu</a> is displayed on a panel on the left hand side of the user interface (sometimes this panel is hidden but it can always be made visible again using the main toolbar. The main menu provides the user access to the <a href="TODO">DomainObject</a>s so that the user can work on them. The <a href="TODO">MainMenu</a> contains all <a href="TODO">ActionMethod</a>s of <a href="TODO">ServiceObject</a>s that either have no method parameter or have an <a href="TODO">ParameterFactory</a>. </p> 
+ <p> <a href="TODO">ActionMethod</a>s of <a href="TODO">ServiceObject</a>s that take a <a href="TODO">DomainObject</a> as a parameter and have no <a href="TODO">ParameterFactory</a> are displayed in <a href="TODO">DomainObjectMenu</a>s and propertyMenus. </p> Each 
+ <a href="TODO">ServiceObject</a> is always displayed as a sub menu 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ActionMethods_ActionMethodsConvention">Action Methods Convention</h2> 
+ <p> Any method in a <a href="TODO">DomainObject</a> or <a href="TODO">ServiceObject</a> can be an Action method, provided that it complies with the following convention: </p> 
+ <ul> 
+  <li>The method has no parameter or a single <a href="TODO">DomainObject</a> parameter</li> 
+  <li>Its return type (if any) are types recognized by the Introspect framework (see below)</li> 
+  <li>The method is not a getter method or a setter method (see <a href="TODO">DomainObjectProperty</a>)</li> 
+  <li>The method is not a <a href="TODO">BehavioralMethod</a></li> 
+  <li>The method is public (not private)</li> 
+  <li>The method is NOT static</li> 
+ </ul> 
+ <h2 id="ActionMethods_ActionMethodNames">Action method names</h2> 
+ <p> The name of an <a href="TODO">ActionMethod</a> should describe the action and match the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous Language</a> (in terms understood by both users and developers). Keep in mind that the goal of a user is almost never to create, update or delete objects. Method names like: createPerson, updatePerson and removePerson should therefore be avoided where possible. Method names like registerNewBirth, registerMarriage, registerPersonDeceased would be better names. </p> 
+ <h2 id="ActionMethods_ActionMethodParameter">Action method parameter</h2> 
+ <p> An action method either has no parameter or a single <a href="TODO">DomainObject</a> as a parameter. If not, the Introspect Framework will not recognize a method as an <a href="TODO">ActionMethod</a>. </p> 
+ <h2 id="ActionMethods_ActionMethodReturnValue">Action method return value</h2> 
+ <p> The <a href="TODO">UserInterfaceController</a> renders the output of a method, depending on the type of the action method return value: </p> 
+ <ul> 
+  <li>No return value (void method): The <a href="TODO">UserInterfaceController</a> will display a short message when the method has been executed</li> 
+  <li><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">A primitive data type</a>: The <a href="TODO">UserInterfaceController</a> will display a message dialog that displays the return value after the method is been executed</li> 
+  <li>A <a href="TODO">DomainObject</a>: The <a href="TODO">UserInterfaceController</a> displays the <a href="TODO">DomainObject</a> in a form on a new tab.</li> 
+  <li>A <a href="http://en.wikipedia.org/wiki/Java_collections_framework">collection</a> of <a href="TODO">DomainObject</a>s: The <a href="TODO">UserInterfaceController</a> displays the <a href="TODO">DomainObject</a>s in table on a new tab.</li> 
+  <li>A URI: The <a href="TODO">UserInterfaceController</a> displays the contents of the URI on a new tab.</li> 
+  <li>A <a>DownloadStream</a>: The <a href="TODO">UserInterfaceController</a> will open a &quot;Save as&quot; dialog&quot; so that the file can be down loaded.</li> 
+ </ul> 
+ <p></p> 
+ <h2 id="ActionMethods_ActionExecutionModes">Action execution modes</h2> 
+ <p> <a href="TODO">ActionMethod</a>s can be annotated, so that the <a href="TODO">UserInterfaceController</a> knows how the <a href="TODO">ActionMethod</a> needs to be invoked after the user has clicked on the corresponding menu item. For more information see <a href="TODO">ExecutionMode</a> </p> 
+ <h2 id="ActionMethods_ActionBehavior">Action behavior</h2> 
+ <p> You can specify certain things about both the behavior and presentation of actions methods, such as their display name, icon, visibility, enabled state, etc with help of annotations or behavior methods. See the sections on <a href="TODO">ObjectBehavior</a>. </p> 
+ <p></p> 
+</div>

@@ -1,148 +1,76 @@
-<A name="The Domain Layer"><H1>The Domain Layer</H1></A> 
-
- The Domain layer is the heart of any Introspect application. The domain layer
- represents:
- <UL>
- <LI>The concepts of the business</LI>
- <LI>The business rules</LI>
- <LI>The state that reflects the business situation</LI>
- </UL>
- Because there is many debate on the naming within a layered architecture, the
- domain layer is sometimes also called:
- <UL>
- <LI><A href="http://en.wikipedia.org/wiki/Business_logic">Business</A> layer</LI>
- <LI><A href="http://en.wikipedia.org/wiki/Business_logic">Business logic</A>
- layer</LI>
- <LI><A href="http://en.wikipedia.org/wiki/Domain_model">Domain model</A>
- layer</LI>
- </UL>
- <P>
- The domain layer is basically where all the domain objects are. The
- <A>DomainContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that can
- be used to create and hold <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s that need dependency
- injection.
- </P>
- Note that the <A href="02-The-Domain-Layer">DomainLayer</A> is a middle layer (see
- <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>):
- <UL>
- <LI>
- The <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s have NO references to objects in the upper
- <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A> nor <A href="03-The-Service-Layer">ServiceLayer</A></LI>
- <LI>The <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s may have references to the objects in the lower
- <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> or <A href="05-The-Provider-Layer">ProviderLayer</A>, but not visa versa!</LI>
- </UL>
- 
- <A name="Domain Objects"><H2>Domain Objects</H2></A> 
-
- <P>
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s represent entities; the nouns of the domain. If your
- application domain is a sales application it’s likely that your domain model
- contains <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s such as: customers, products and orders.
- </P>
- <P>
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are created by a developer or are reused from an
- existing application that needs to be re-written. They can be created from
- scratch or generated from a schema (in example from a <A href="http://en.wikipedia.org/wiki/Database_schema">database schema</A>, <A href="http://nl.wikipedia.org/wiki/XML_Schema">XML schema</A> or <A href="http://en.wikipedia.org/wiki/Web_Services_Description_Language">web
- service</A>)
- </P>
- 
- <H3>Naming</H3>
- <P>
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s names are nouns, such as customer, product and order.
- They basically describe the things that are important in your application.
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s names need to match the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous
- Language</A> (in terms understood by both users and developers).
- </P>
- 
- <H3>Construction</H3>
- <P>
- The principle of “naked objects” is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
- Object' (POJO)</A> can function as a domain object. In other words: a domain
- class does not have to inherit from any special class, nor implement any
- particular interface, nor have any specific attributes.
- </P>
-
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can be created by different objects e.g.:
- <UL>
- <LI>By a <A href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</A> such as
- customerService.createNewCustomer()
- <LI>By a <A href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</A></LI></LI>
- <LI>By a <A>DomainContainer</A> such as
- domainContainer.getObject(Customer.class)</LI>
- <LI>By a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> method such as
- orderRepository.allOpenOrders() or
- shoppingCartFactory.createForCustomer(Customer customer).</LI>
- </UL>
- <BR>
- There are 2 ways to create new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s:
- <UL>
- <LI>Creating a new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> with the new keyword:<BR>
- In example: Order order=new OrderLine()</LI>
- <LI>Creating a domain object using Dependency Injection:<BR>
- Sometimes you want a new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> to have references to other
- objects (being other <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s or
- <A href="05-The-Provider-Layer#provider-objects">Provider</A>Objects). In example: A Customer object needs a references to
- a ShoppingCartFactory object. The Customer object can therefore be created by
- the <A>DomainContainer</A> with Customer customer=(Customer)
- domainContainer.getObject(Customer.class). The ShopingCart object will
- automatically be injected as a constructor parameter of the Customer class.
- In order to create <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s using dependency injection you need
- to:</LI>
- <UL>
- <LI>Add the reference object as a parameter in the constructor and link it to
- a private field, so that it can be used throughout the class. TODO what
- happens see above</LI>
- <LI>Override the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</A> method and
- return a list of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s that need to be created using
- Dependency Injection</LI>
- <LI>The object that creates the Customer objects needs to have a reference to
- the <A>DomainContainer</A>. A CustomerService object can get a reference to
- the <A>DomainContainer</A> when it is created by the
- <A>ServiceContainer</A> (which is done by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>)</LI></UL></UL>
- 
- 
- <H3>Presentation</H3>
- <P>
- An <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> can display domain objects in 3 ways:<BR>
- <UL>
- <LI>Domain object as form:<BR>
- <IMG src="ObjectAsForm.png"></LI>
- <LI>Domain object as a field in a form:<BR>
- <IMG src="ObjectAsField.png"></LI>
- <LI>Domain object as a row in a table:<BR>
- <IMG src="ObjectAsTable.png"></LI>
- </UL>
- </P>
- 
- <H3>Domain object members</H3>
- <P>
- Domain objects contain:
- <UL>
- <LI>Getter and setter methods (and possible fields): that define <A href="http://en.wikipedia.org/wiki/Property_(programming)">properties</A></LI>
- <LI><A href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</A>s: that define user actions</LI>
- <LI>Methods: that define <A href="08-Object-behavior">ObjectBehavior</A></LI>
- <LI>Annotations: that define <A href="08-Object-behavior">ObjectBehavior</A></LI>
- </UL>
- These members are discussed in more detail in the following paragraphs.
- </P>
- 
- <A name="Properties"><H2>Properties</H2></A> 
-
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s have <A href="http://en.wikipedia.org/wiki/State_(computer_science)">state</A>. This
- means the domain objects contain information that may change over time. This
- information is represented by <A href="http://en.wikipedia.org/wiki/Property_(programming)">properties</A>.
-  Here is an example of a domain class customer that has the following
- properties:
- <UL>
- <LI>givenName</LI>
- <LI>familyName</LI>
- <LI>fullName</LI>
- <LI>bonusMember</LI>
- </UL>
- 
- 
- 
-```
+<div id="content">
+ <h1 id="TheDomainLayer">The Domain Layer</h1> 
+ <p><a id="Reference_DomainLayer"></a> The Domain layer is the heart of any Introspect application. The domain layer represents: </p>
+ <ul> 
+  <li>The concepts of the business</li> 
+  <li>The business rules</li> 
+  <li>The state that reflects the business situation</li> 
+ </ul> Because there is many debate on the naming within a layered architecture, the domain layer is sometimes also called: 
+ <ul> 
+  <li><a href="http://en.wikipedia.org/wiki/Business_logic">Business</a> layer</li> 
+  <li><a href="http://en.wikipedia.org/wiki/Business_logic">Business logic</a> layer</li> 
+  <li><a href="http://en.wikipedia.org/wiki/Domain_model">Domain model</a> layer</li> 
+ </ul> 
+ <p> The domain layer is basically where all the domain objects are. The <a>DomainContainer</a> is an <a href="TODO">DependencyInjectionContainer</a> that can be used to create and hold <a href="TODO">DomainObject</a>'s that need dependency injection. </p> Note that the 
+ <a href="TODO">DomainLayer</a> is a middle layer (see 
+ <a href="TODO">IntrospectArchitecture</a>): 
+ <ul> 
+  <li> The <a href="TODO">DomainObject</a>s have NO references to objects in the upper <a href="TODO">UserInterfaceLayer</a> nor <a href="TODO">ServiceLayer</a></li> 
+  <li>The <a href="TODO">DomainObject</a>s may have references to the objects in the lower <a href="TODO">InfrastructureLayer</a> or <a href="TODO">ProviderLayer</a>, but not visa versa!</li> 
+ </ul> 
+ <h2 id="TheDomainLayer_DomainObjects">Domain Objects</h2> 
+ <p><a id="Reference_DomainObject"></a> </p>
+ <p> <a href="TODO">DomainObject</a>s represent entities; the nouns of the domain. If your application domain is a sales application it’s likely that your domain model contains <a href="TODO">DomainObject</a>s such as: customers, products and orders. </p> 
+ <p> <a href="TODO">DomainObject</a>s are created by a developer or are reused from an existing application that needs to be re-written. They can be created from scratch or generated from a schema (in example from a <a href="http://en.wikipedia.org/wiki/Database_schema">database schema</a>, <a href="http://nl.wikipedia.org/wiki/XML_Schema">XML schema</a> or <a href="http://en.wikipedia.org/wiki/Web_Services_Description_Language">web service</a>) </p> 
+ <h3 id="TheDomainLayer_DomainObjects_Naming">Naming</h3> 
+ <p> <a href="TODO">DomainObject</a>s names are nouns, such as customer, product and order. They basically describe the things that are important in your application. <a href="TODO">DomainObject</a>s names need to match the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous Language</a> (in terms understood by both users and developers). </p> 
+ <h3 id="TheDomainLayer_DomainObjects_Construction">Construction</h3> 
+ <p> The principle of “naked objects” is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a domain object. In other words: a domain class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
+ <a href="TODO">DomainObject</a>s can be created by different objects e.g.: 
+ <ul> 
+  <li>By a <a href="TODO">ServiceObjectActionMethod</a> such as customerService.createNewCustomer() </li> 
+  <li>By a <a href="TODO">DomainObjectActionMethod</a> such as shoppingCart.lineItemCreate(LineItem lineItem)</li> 
+  <li>By a <a>DomainContainer</a> such as domainContainer.getObject(Customer.class)</li> 
+  <li>By a <a href="TODO">InfrastructureObject</a> method such as orderRepository.allOpenOrders() or shoppingCartFactory.createForCustomer(Customer customer).</li> 
+ </ul> 
+ <br /> There are 2 ways to create new 
+ <a href="TODO">DomainObject</a>s: 
+ <ul> 
+  <li>Creating a new <a href="TODO">DomainObject</a> with the new keyword:<br /> In example: Order order=new OrderLine()</li> 
+  <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="TODO">DomainObject</a> to have references to other objects (being other <a href="TODO">DomainObject</a>s, <a href="TODO">InfrastructureObject</a>s or <a href="TODO">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a>DomainContainer</a> with Customer customer=(Customer) domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="TODO">DomainObject</a>s using dependency injection you need to:</li> 
+  <ul> 
+   <li>Add the reference object as a parameter in the constructor and link it to a private field, so that it can be used throughout the class. TODO what happens see above</li> 
+   <li>Override the <a href="TODO">IntrospectApplication.getDomainClasses()</a> method and return a list of <a href="TODO">DomainObject</a>s that need to be created using Dependency Injection</li> 
+   <li>The object that creates the Customer objects needs to have a reference to the <a>DomainContainer</a>. A CustomerService object can get a reference to the <a>DomainContainer</a> when it is created by the <a>ServiceContainer</a> (which is done by the <a href="TODO">IntrospectFramework</a>)</li> 
+  </ul> 
+ </ul> 
+ <h3 id="TheDomainLayer_DomainObjects_Presentation">Presentation</h3> 
+ <p> An <a href="TODO">UserInterfaceController</a> can display domain objects in 3 ways:<br /> </p> 
+ <ul> 
+  <li>Domain object as form:<br /> <img src="ObjectAsForm.png" /></li> 
+  <li>Domain object as a field in a form:<br /> <img src="ObjectAsField.png" /></li> 
+  <li>Domain object as a row in a table:<br /> <img src="ObjectAsTable.png" /></li> 
+ </ul> 
+ <p></p> 
+ <h3 id="TheDomainLayer_DomainObjects_DomainObjectMembers">Domain object members</h3> 
+ <p> Domain objects contain: </p> 
+ <ul> 
+  <li>Getter and setter methods (and possible fields): that define <a href="http://en.wikipedia.org/wiki/Property_(programming)">properties</a></li> 
+  <li><a href="TODO">DomainObjectActionMethod</a>s: that define user actions</li> 
+  <li>Methods: that define <a href="TODO">ObjectBehavior</a></li> 
+  <li>Annotations: that define <a href="TODO">ObjectBehavior</a></li> 
+ </ul> These members are discussed in more detail in the following paragraphs. 
+ <p></p> 
+ <h2 id="TheDomainLayer_Properties">Properties</h2> 
+ <p><a id="Reference_DomainObjectProperty"></a> <a href="TODO">DomainObject</a>s have <a href="http://en.wikipedia.org/wiki/State_(computer_science)">state</a>. This means the domain objects contain information that may change over time. This information is represented by <a href="http://en.wikipedia.org/wiki/Property_(programming)">properties</a>. </p>
+ <p></p> Here is an example of a domain class customer that has the following properties: 
+ <ul> 
+  <li>givenName</li> 
+  <li>familyName</li> 
+  <li>fullName</li> 
+  <li>bonusMember</li> 
+ </ul> 
+ <pre>
  public class Customer {
  	private String givenName;
  	private String familyName;
@@ -177,101 +105,41 @@
  		this.bonusMember = bonusMember;
  	}
  }
- 
-```
- 
- <P>
- Properties are a special type of class members and are an intermediate
- between <A href="http://en.wikipedia.org/wiki/Mutator_method">getter and
- setter methods</A> and a <A href="http://en.wikipedia.org/wiki/Field_(computer_science)">field</A>. The
- following 3 sections will explain this in more detail.
- <P>
- 
- <H3>Getter methods</H3>
- <UL>
- <LI>A property always has a getter method, so that other objects can read its
- value</LI>
- <LI>The getter method name starts with get, followed by the property name in
- <A href="http://en.wikipedia.org/wiki/CamelCase">CamelCase</A> when the
- property type is NOT a boolean (See the getGivenName() method in the example
- above)</LI>
- <LI>The getter method name starts with is, followed by the property name in
- <A href="http://en.wikipedia.org/wiki/CamelCase">CamelCase</A> when the
- property type IS a boolean (See the isBonusMember() method in the example
- above)</LI>
- <LI>The getter methods are always public (accessible by other objects)</LI>
- </UL>
- <H3>Setter methods</H3>
- <UL>
- <LI>A property might have a setter method, so that other objects can change
- its value. The property is read-only when it does not have a setter method</LI>
- <LI>The setter method name starts with set, followed by the property name in
- <A href="http://en.wikipedia.org/wiki/CamelCase">CamelCase</A> (See the
- setFamilyName() method in the example above)</LI>
- <LI>The setter methods are always public (accessible by other objects)</LI>
- <LI>The setter methods are commonly placed after the corresponding getter
- method</LI>
- </UL>
- <H3>Fields</H3>
- <UL>
- <LI>Properties can use <A href="http://en.wikipedia.org/wiki/Field_%28computer_science%29">fields</A>
- to hold information in the domain object. These fields need to be private
- (not accessible by other objects) to ensure <A href="http://en.wikipedia.org/wiki/Encapsulation_(computer_science)">
- encapsulation</A> (See private fields givenName, familyName and male in the
- example above)</LI>
- <LI>A property does not need to have a field. The value can be a computation
- of fields of other properties (such as the fullName property in the example
- above), or maybe even a value from an <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> or a
- <A href="05-The-Provider-Layer#provider-objects">Provider</A>.</LI>
- <LI>Fields are commonly defined at the beginning of the class</LI>
- </UL>
- 
- <H3>Property types</H3>
- Property types can be divided into 3 groups:
- <UL>
- <LI>Value property: A char, string, boolean, number, date, or other <A href="null">primitive data types</A>. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display
- these types as a <A href="http://en.wikipedia.org/wiki/Text_box">textbox</A>.
- Assuming that the user is allowed to modify that property, they may enter the
- value by typing in text, which will be validated and formatted according to
- the value type. Certainly value types may provide alternative mechanisms for
- user input, such as a calendar-selector for a date field.</LI>
- <LI>Enumeration property: The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display
- these types as as a <A href="http://en.wikipedia.org/wiki/Combo_box">combo-box</A>, containing the
- different enumeration values as text.</LI>
- <LI>Reference Property: A 'reference property' or 'entity' is one where the
- type is another <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. Reference properties are thus sometimes
- referred to as 'associations'. The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will
- display a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> property as a <A href="http://en.wikipedia.org/wiki/Text_box">textbox</A>, containing the
- referenced object (as an icon and title) and a menu button. The menu button
- will open a <A href="http://en.wikipedia.org/wiki/Context_menu">context
- menu</A>, that contains <A href="07-Action-Methods">ActionMethod</A>s to manipulate the property
- value.</LI>
- <LI>Collection Property: A 'collection property' is a property that returns
- an collection of either value properties (<A href="null">primitive data type</A>) or reference properties (<A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s).
- The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will display these types as a table. If
- the user clicks on a row a <A href="http://en.wikipedia.org/wiki/Context_menu">context menu</A> opens,
- containing <A href="07-Action-Methods">ActionMethod</A>s to manipulate the property value.
- Collections must be initialized (collection properties should never return
- null). Collection properties should not contain large collections. If you
- have a big collection associated with a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> it is better to
- return the collection from an <A href="07-Action-Methods">ActionMethod</A> in the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>, so that the table is displayed on a new tab.</LI>
- </UL>
- 
- <H3>Property behavior</H3>
- You can specify certain things about both the behavior and presentation of
- properties by adding specific attributes or methods. See section
- <A href="08-Object-behavior">ObjectBehavior</A>.
-
- </P></P>
- 
- <A name="Action Methods"><H2>Action Methods</H2></A> 
- <P>
- Domain objects can contain action methods (see <A href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</A> section)
- </P> IntrospectArchitecture
- 
- 
- 
-
----
-<A href="01-The-Introspect-Framework"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="03-The-Service-Layer">Next></A>
+ </pre> 
+ <p> Properties are a special type of class members and are an intermediate between <a href="http://en.wikipedia.org/wiki/Mutator_method">getter and setter methods</a> and a <a href="http://en.wikipedia.org/wiki/Field_(computer_science)">field</a>. The following 3 sections will explain this in more detail. </p>
+ <p> </p>
+ <h3 id="TheDomainLayer_Properties_GetterMethods">Getter methods</h3> 
+ <ul> 
+  <li>A property always has a getter method, so that other objects can read its value</li> 
+  <li>The getter method name starts with get, followed by the property name in <a href="http://en.wikipedia.org/wiki/CamelCase">CamelCase</a> when the property type is NOT a boolean (See the getGivenName() method in the example above)</li> 
+  <li>The getter method name starts with is, followed by the property name in <a href="http://en.wikipedia.org/wiki/CamelCase">CamelCase</a> when the property type IS a boolean (See the isBonusMember() method in the example above)</li> 
+  <li>The getter methods are always public (accessible by other objects)</li> 
+ </ul> 
+ <h3 id="TheDomainLayer_Properties_SetterMethods">Setter methods</h3> 
+ <ul> 
+  <li>A property might have a setter method, so that other objects can change its value. The property is read-only when it does not have a setter method</li> 
+  <li>The setter method name starts with set, followed by the property name in <a href="http://en.wikipedia.org/wiki/CamelCase">CamelCase</a> (See the setFamilyName() method in the example above)</li> 
+  <li>The setter methods are always public (accessible by other objects)</li> 
+  <li>The setter methods are commonly placed after the corresponding getter method</li> 
+ </ul> 
+ <h3 id="TheDomainLayer_Properties_Fields">Fields</h3> 
+ <ul> 
+  <li>Properties can use <a href="http://en.wikipedia.org/wiki/Field_%28computer_science%29">fields</a> to hold information in the domain object. These fields need to be private (not accessible by other objects) to ensure <a href="http://en.wikipedia.org/wiki/Encapsulation_(computer_science)"> encapsulation</a> (See private fields givenName, familyName and male in the example above)</li> 
+  <li>A property does not need to have a field. The value can be a computation of fields of other properties (such as the fullName property in the example above), or maybe even a value from an <a href="TODO">InfrastructureObject</a> or a <a href="TODO">Provider</a>.</li> 
+  <li>Fields are commonly defined at the beginning of the class</li> 
+ </ul> 
+ <h3 id="TheDomainLayer_Properties_PropertyTypes">Property types</h3> Property types can be divided into 3 groups: 
+ <ul> 
+  <li>Value property: A char, string, boolean, number, date, or other <a href="http://en.wikipedia.org/wiki/Primitive_data_type#Specific_primitive_data_types">primitive data types</a>. The <a href="TODO">UserInterfaceController</a> will display these types as a <a href="http://en.wikipedia.org/wiki/Text_box">textbox</a>. Assuming that the user is allowed to modify that property, they may enter the value by typing in text, which will be validated and formatted according to the value type. Certainly value types may provide alternative mechanisms for user input, such as a calendar-selector for a date field.</li> 
+  <li>Enumeration property: The <a href="TODO">UserInterfaceController</a> will display these types as as a <a href="http://en.wikipedia.org/wiki/Combo_box">combo-box</a>, containing the different enumeration values as text.</li> 
+  <li>Reference Property: A 'reference property' or 'entity' is one where the type is another <a href="TODO">DomainObject</a>. Reference properties are thus sometimes referred to as 'associations'. The <a href="TODO">UserInterfaceController</a> will display a <a href="TODO">DomainObject</a> property as a <a href="http://en.wikipedia.org/wiki/Text_box">textbox</a>, containing the referenced object (as an icon and title) and a menu button. The menu button will open a <a href="http://en.wikipedia.org/wiki/Context_menu">context menu</a>, that contains <a href="TODO">ActionMethod</a>s to manipulate the property value.</li> 
+  <li>Collection Property: A 'collection property' is a property that returns an collection of either value properties (<a href="http://en.wikipedia.org/wiki/Primitive_data_type#Specific_primitive_data_types">primitive data type</a>) or reference properties (<a href="TODO">DomainObject</a>s). The <a href="TODO">UserInterfaceController</a> will display these types as a table. If the user clicks on a row a <a href="http://en.wikipedia.org/wiki/Context_menu">context menu</a> opens, containing <a href="TODO">ActionMethod</a>s to manipulate the property value. Collections must be initialized (collection properties should never return null). Collection properties should not contain large collections. If you have a big collection associated with a <a href="TODO">DomainObject</a> it is better to return the collection from an <a href="TODO">ActionMethod</a> in the <a href="TODO">DomainObject</a>, so that the table is displayed on a new tab.</li> 
+ </ul> 
+ <h3 id="TheDomainLayer_Properties_PropertyBehavior">Property behavior</h3> You can specify certain things about both the behavior and presentation of properties by adding specific attributes or methods. See section 
+ <a href="TODO">ObjectBehavior</a>. 
+ <p></p> 
+ <h2 id="TheDomainLayer_ActionMethods">Action Methods</h2> 
+ <p> Domain objects can contain action methods (see <a href="TODO">DomainObjectActionMethod</a> section) </p> 
+ <p></p> 
+ <p></p> 
+</div>

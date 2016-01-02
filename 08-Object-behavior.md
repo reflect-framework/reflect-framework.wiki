@@ -1,615 +1,283 @@
-<A name="Object behavior"><H1>Object behavior</H1></A> 
-
- The <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>, <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s and
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s can have behavior that defines how the objects act or
- how they are displayed. Behavior can be defined with:
- <UL>
- <LI><A href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</A>s</LI>
- <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s</LI>
- </UL>
- 
- <H3>Behavioral Annotations</H3>
- <P>
- 
-
- <P>
- <A href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</A>s are recognized by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>
- and define how <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s or
- <A href="07-Action-Methods">ActionMethod</A></P>s behave (how they act and how they displayed).
- </P>
- <A href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</A>s are normally located before the declaration of
- the member:
- <UL>
- <LI><A href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</A>s for a class: is located before the class key word
- </LI>
- <LI><A href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</A>s for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>: is located
- before the getter method of a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></LI>
- <LI><A href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</A>s for an <A href="07-Action-Methods">ActionMethod</A>: is located before the
- <A href="07-Action-Methods">ActionMethod</A></LI>
- </UL>
- 
- 
- 
- <H3>Behavioral Methods</H3>
- <P>
- 
-
- <P>
- <A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s are recognized by the <A href="01-The-Introspect-Framework">IntrospectFramework</A>
- and dynamically define how <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s,
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s or <A href="07-Action-Methods">ActionMethod</A></P>s behave (how they act
- and how they displayed). Dynamic means that the behavior can change over
- time, depending on the state of the object (property values).
- </P>
- 
- <H3>Behavioral Method Convention</H3>
- <UL>
- <LI>Syntax: &ltmemberName&gt;&ltbehaviourName&gt;<BR>
- &ltmemberName&gt;= can be a <A>Class</A>Name, a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
- Name or a <A href="07-Action-Methods">ActionMethod</A>Name<BR>
- &ltbehaviourName&gt;= A behavior like Icon, Hidden, Disabled, Validation, etc
- </LI>
- <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s do NOT have any parameters</LI>
- <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s ALWAYS return a value (see
- <A href="08-Object-behavior#behavioral-methods">BehavioralMethod.returnType()</A> of the different implementations</LI>
- <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s are public</LI>
- <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s are not static</LI>
- <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s are normally located after the declaration of
- the member:</LI>
- <UL>
- <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s for classes: are located after the constructors
- </LI>
- <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s for <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>: are located
- after the getter and setter methods of the properties</LI>
- <LI><A href="08-Object-behavior#behavioral-methods">BehavioralMethod</A>s for <A href="07-Action-Methods">ActionMethod</A>: are located after the
- <A href="07-Action-Methods">ActionMethod</A></LI></UL></UL>
- 
- 
- 
- <A name="Display Name"><H2>Display Name</H2></A>
- <P>
- 
-
- <P>
- The <A>Class</A>Names, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Names and
- <A href="07-Action-Methods">ActionMethod</A>Names are part of the <A href="http://martinfowler.com/bliki/UbiquitousLanguage.html">ubiquitous
- language</A></P> (in terms both understand by users and developers) and should
- therefore match both the code and user interface.
- </P>
- 
- <H3>DisplayName Default</H3>
- <P>
- <A>Class</A>Names, <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Names and
- <A href="07-Action-Methods">ActionMethod</A>Names in the <A href="https://en.wikipedia.org/wiki/Codebase">codebase</A> use names such as
- OrderService, orderLines, addOrderLine (using no spaces, <A href="https://nl.wikipedia.org/wiki/CamelCase">camelCase</A> and no special
- characters). If the user is a an human, more user friendly names are needed
- such as “Orders” “Order lines” and “Add order line”. This format is called the <A href="08-Object-behavior#displayname-annotation">DisplayName</A>. The
- <A href="01-The-Introspect-Framework">IntrospectFramework</A> will automatically convert the names used in the code  to a human
- readable format (<A href="08-Object-behavior#displayname-annotation">DisplayName</A>) when needed.
- </P>
- <P>
- The <A href="01-The-Introspect-Framework">IntrospectFramework</A> supports DisplayNames for multiple languages.
- The <A href="05-The-Provider-Layer#language-provider">LanguageProvider</A> is used to get the default displayNames from a
- language specific property files. For more information see
- <A href="05-The-Provider-Layer#language-provider">LanguageProvider</A>.
- </P>
- 
- <H3>DisplayName Annotation</H3>
- <P>
- 
-
- In some cases the default <A href="08-Object-behavior#displayname-annotation">DisplayName</A> does not suffice, in example when:
- <UL>
- <LI>A different use of capital case is needed</LI>
- <LI>Special characters are needed that can not be used in the code</LI>
- <LI>The plural form of the default displayName of a ServiceObject is
- incorrect</LI>
- </UL>
- <P>
- In these cases you can use the <A href="08-Object-behavior#displayname-annotation">DisplayName</A></P> annotation before the class
- keyword, before the getter method of a property or before the ActionMethod.
- </P>
- TODO EXAMPLE ACMEWebShop
- <P>
- Note that the <A href="08-Object-behavior#displayname-annotation">DisplayName</A> annotation is intended for the English language only.
- Use the Description default if you want to use multiple languages
- </P>
- 
- 
- 
- <A name="Description"><H2>Description</H2></A>
- <P>
- 
-
- <P>
- Each <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></P> can have a text to
- explain the class member in more detail. This description is often displayed
- in a graphical user interface when the user hovers over the property or
- action menu.
- </P>
- 
- <H3>Description Default</H3>
- <P>
- By default the description is the same as the default <A href="08-Object-behavior#displayname-annotation">DisplayName</A>, therefore it is
- recommended to override the default value where needed. You can override the
- default value by defining the description in the language property files (see
- <A href="05-The-Provider-Layer#language-provider">LanguageProvider</A>) or by adding a description annotation.
- </P>
- 
-  <H3>Description Annotation</H3>
- <P>
- 
-
- <P>
- You can override the default description value for the English language, by
- putting the <A href="08-Object-behavior#description-annotation">Description</A> annotation before the getter method of a
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or before an <A href="07-Action-Methods">ActionMethod</A></P>
- </P>
- TODO EXAMPLE
- <P>
- Note that the <A href="08-Object-behavior#description-annotation">Description</A> annotation is intended for the English
- language only. Use the Description default if you want to use multiple
- languages
- </P>
- 
- 
- 
- <A name="Title"><H2>Title</H2></A>
- <P>
- 
-
- <P>
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>s that have identity (entities) need to have a dynamic
- title that help users to distinguish objects of the same type (e.g. Type
- customer versus “John Doe”). This title should exist of all the properties
- that identify the object. The title is therefore dynamic: it changes when the
- value of these properties change.
- </P>
- 
- <P>
- In example: The title of a customer could be a customer number, followed by
- the given name, followed by the family name. If the customer changes it’s
- name, than so does the title (but not its identity)
- </P>
- 
- <H3>Title Default</H3>
- <P>
- The <A href="01-The-Introspect-Framework">IntrospectFramework</A> provides a default title based on the
- properties that are normally displayed in tables. This is a best guess. It is
- therefore recommended to always implement the toString method.
- </P>
- 
- <H3>Title (toString) method</H3>
- <P>
- You can define the title by overriding the the toString() method of your
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>
- </P>
- <P>
- (TODO example with Customer toString and TitleBuilder)
- </P>
- 
- <H3>Title builder</H3>
- <P>
- 
-
- <P>
- Often a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P> can be identified by a single property. The
- toString() method can than simply return this property value to return the
- title.
- </P>
- <P>
- In other cases a DomainObject is identified by multiple property values. In
- this case it is recommended to use the TitleBuilder. The TitleBuilder can be
- compared with a StringBuilder, but has some additional functionality such as:
- <UL>
- <LI>The “append” methods will append a separator and a given value. You can
- use the default separator (a comma and a space) or use an “append” method where you pass
- the separator as a first parameter followed by the value.</LI>
- <LI>The “contact” methods will append a given value without a separator</LI>
- <LI>Both “append” and “contact” methods will ignore null values or reference
- objects that do not have a toString implementation</LI>
- <LI>Both “append” and “contact” methods have methods where you can specify
- format values (e.g. date, time and numbers)</LI>
- <LI>Enumeration values will be translated to a readable format</LI>
- </UL>
- </P>
- 
- TODO example
- 
- 
- 
- <A name="Icon"><H2>Icon</H2></A>
- <P>
- 
- </P>
- 
- <A name="Hidden"><H2>Hidden</H2></A>
- <P>
- 
-
- A <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A> is visible on the user
- interface by default,but in some cases you may want to hide them, e.g.:
- <UL>
- <LI>Because not all information needs to be displayed in the user interface
- (e.g. a database id key or version number for optimistic locking)</LI>
- <LI>Because you want to limit the number of visible properties in a table
- (e.g. to limit the number of columns in a table to prevent the table to
- become cluttered with to much information)</LI>
- <LI>Depending on the state of a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> you do not want to
- display Irrelevant information</LI>
- <LI>Depending on the state of a domain object you do not want a user to
- activate an action method (e.g. hide an <A href="07-Action-Methods">ActionMethod</A> “submit” once
- the domainObject already is submitted)</LI>
- <LI>Because a user is not authorized to see a property value</LI>
- <LI>Because a user is not authorized to activate an <A href="07-Action-Methods">ActionMethod</A></LI>
- </UL>
- 
- <H3>Hidden Annotation</H3>
- <P>
- 
-
- <P>
- You can hide a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> by putting the <A>Hidden</A>
- annotation before the getter method or you can hide an <A href="07-Action-Methods">ActionMethod</A>
- by putting the <A>Hidden</A></P> annotation before the </P><A href="07-Action-Methods">ActionMethod</A>.
- </P>
- <P>
- Syntax: @Hidden(propertyHiddenFor, exceptForRoles)
- </P>
- <P>
- Parameters:
- <UL>
- <LI><A>.propertyHiddenFor()</A>: optional and for properties only: to indicate if
- the property should be hidden in <A>FormView</A>s, <A>TableView</A>s or
- both (hidden for both is default).</LI>
- <LI><A>.exceptForRoleNames()</A> : optional comma separated string of user
- roles that are allowed to see the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A href="07-Action-Methods">ActionMethod</A></LI>
- </UL>
- </P>
- TODO EXAMPLE
- 
- 
- <H3>Hidden Method</H3>
- <P>
- 
-
- <P>
- You can hide a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</A> depending on the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> state
- (the value of its properties), with an  ...Hidden method. If you have a <A>Hidden</A> annotation and a
- ...Hidden method, both need to be true in order to hide the
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A></P>. 
- </P>
- <P>
- Note that you can not change the visibility with a ...Hidden method for <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> in a <A>TableView</A>!
- </P>
- <P>
- Syntax: public boolean &lt;property name or actionMethodName&gtHidden;()
- </P>
- <P>
- ReturnValue: a boolean that is true if the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A href="07-Action-Methods">ActionMethod</A> needs to be hidden
- </P>
- 
- 
- 
- <A name="Disabled"><H2>Disabled</H2></A>
- <P>
- 
-
- <P>
- A <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A> is enabled on the user
- interface by default, but in some cases you may want to disable them. If
- something is disabled they are grayed out on the user interface. Disabled
- properties can not be edited (read only) and disabled <A href="07-Action-Methods">ActionMethod</A></P>s
- can not be invoked.
- </P>
- <P>
- You may want to disable items when:
- <UL>
- <LI>Not all properties need to be editable on the user interface but the code
- might need a setter method to set the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>value when
- the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> is created from the database</LI>
- <LI>Depending on the state of a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> you do not want the user
- to edit certain <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></LI>
- <LI>Depending on the state of a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> you do not want a user
- to invoke an <A href="07-Action-Methods">ActionMethod</A> (e.g. prevent invoking <A href="07-Action-Methods">ActionMethod</A>
- “submit” once the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> already is submitted)</LI>
- <LI>Because a user is not authorized to edit a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>
- Value</LI>
- <LI>Because a user is not authorized to invoke an <A href="07-Action-Methods">ActionMethod</A></LI>
- </UL>
- </P>
- <P>
- Note that if an user is not authorized to change a
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or call an <A href="07-Action-Methods">ActionMethod</A> it is best to
- hide the method or property instead of disabling it. In general you do not
- want to confuse users (clutter the user interface) with options that they are
- not allowed to use anyway.
- </P>
- 
- <H3>Disabled Annotation</H3>
- <P>
- 
-
- <P>
- You can disable a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> by putting the
- <A href="08-Object-behavior#disabled-annotation">Disabled</A> annotation before the getter method or you can disable an
- <A href="07-Action-Methods">ActionMethod</A> by putting the <A href="08-Object-behavior#disabled-annotation">Disabled</A> annotation before the
- <A href="07-Action-Methods">ActionMethod</A></P>.
- </P>
- <P>
- Syntax: @Disabled(exceptForRoles)
- </P>
- <P>
- Parameter: <A>.exceptForRoleNames()</A>: optional comma separated string of
- user roles that are allowed to edit the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- invoke a <A href="07-Action-Methods">ActionMethod</A>
- </P>
- TODO EXAMPLE
- 
- 
- <H3>Disabled Method</H3>
- <P>
- 
-
- <P>
- You can disable a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</A> depending on the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P> state
- (the value of its properties). 
- </P>
- <P>
- If you have a <A href="08-Object-behavior#disabled-annotation">Disabled</A> annotation and a
- disabled method, only one needs to be true in order to disable the
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or <A href="07-Action-Methods">ActionMethod</A>.
- </P>
- <P>
- Syntax: public boolean &lt;property name or actionMethodName&gt;Disabled()
- </P>
- <P>
- ReturnValue: a boolean that is true if the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or
- <A href="07-Action-Methods">ActionMethod</A> needs to be disabled
- </P>
- 
- 
- <H3>Disabled Annotation and Disabled Method</H3>
- <P>
- 
-
- If the code has both a "disabled annotation" and a "disabled method", the
- <A href="01-The-Introspect-Framework">IntrospectFramework</A> work will disable the item when on of them is true (if the user is not
- authorized by the definition of the <A href="08-Object-behavior#disabled-annotation">Disabled</A> annotation OR if the
- disabled method returns true).
- </P>
- 
- 
- <A name="Order"><H2>Order</H2></A>
- <P>
- 
-
- <P>
- The order in which the class members (<A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> and
- <A href="07-Action-Methods">ActionMethod</A>) are displayed is defined with the <A href="08-Object-behavior#order">Order</A></P>
- annotation. Note that the order of class members can not be changed during
- runtime.
- </P>
- <P>
- The <A href="08-Object-behavior#order">Order</A> annotation can be added before the getter method of a
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> or before an <A href="07-Action-Methods">ActionMethod</A>. Both
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> and <A href="07-Action-Methods">ActionMethod</A>s are ordered separately
- but use the same annotation.
- </P>
- <P>
- Syntax: @Order(double sequenceNumber)
- </P>
- <P>
- The sequenceNumber of the <A href="08-Object-behavior#order">Order</A> annotation determines the position of
- the class member. The class member with the lowest sequenceNumber will be
- shown first, a higher sequenceNumber later. Class members that are not
- annotated will be shown last.
- </P>
- It is recommended to use an interval (of let's say 10) between the
- sequenceNumbers so that you do not have to renumber all the existing <A href="08-Object-behavior#order">Order</A>
- annotations every time you add a new class member in between. Otherwise you
- can always fall back on using decimals (e.g. 1.5 or 10.25). 
- 
- 
- <A name="Format"><H2>Format</H2></A>
- <P>
- 
-
- <P>
- Some property types such as <A>Date</A>, time, <A>Number</A> can be
- formatted with help of the <A href="08-Object-behavior#format">Format</A></P> annotation. Note that the format
- can NOT be changed during runtime.
- </P>
- The <A href="08-Object-behavior#format">Format</A> annotation can be added before the getter method of a
- <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>. 
- <P>
- Syntax: @Format(string pattern)
- </P>
- <P>
- Please see the JavaDoc of the <A>SimpleDateFormat</A> and
- <A>DecimalFormat</A> formatters to learn more about the patterns that can be
- used. See the <A>FormatFactory</A> to learn how the formating
- works for the different <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> types.
- 
- </P>
- TODO example
- 
- 
- <A name="Field Mode"><H2>Field Mode</H2></A>
- <P>
- 
-
- <P><A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s are rendered by the user interface layer as fields when a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> is displayed in a form view. The <A>FormView</A> will determine in what type of field these <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s are displayed (textbox, combobox, etc). When the <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> is a String, you can select an alternative field type using the <A href="08-Object-behavior#field-mode">TextFieldMode</A> annotation. The <A href="08-Object-behavior#field-mode">TextFieldMode</A> annotation needs to be put before the getter method of a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A></P>. Note that the format can not be changed during runtime.
-</P><P>
-Syntax: @TextFieldMode(FieldModeType mode)
-</P><P>
-Examples of alternative <A>FieldModeType</A>s:
-<UL><LI><A>FieldModeType.TEXT_AREA</A>: renders a text field to edit a string with multiple lines</LI><LI><A>FieldModeType.PASSWORD</A>: renders a field to edit a password string (obscuring the input so that other viewers can not read the secret password)</LI><LI><A>FieldModeType.RICH_TEXT_AREA</A>: renders a field to edit a string, with formatting options such as bold, underline, italic,etc...)</LI></UL></P><P>
- 
- </P>
- 
- <A name="Execution Mode"><H2>Execution Mode</H2></A>
- <P>
- 
-
- <P>
- <A href="07-Action-Methods">ActionMethod</A>s can be annotated, so that the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> knows how the <A href="07-Action-Methods">ActionMethod</A> needs to
- be invoked after the user has clicked on the corresponding menu item. Note
- that the <A href="08-Object-behavior#execution-mode">ExecutionMode</A></P> can not be changed during runtime.
- </P>
- <P>
- Syntax: @ExecutionMode(<A href="08-Object-behavior#execution-mode">ExecutionModeType</A> mode)
- </P>
- <P>
- <A href="08-Object-behavior#execution-mode">ExecutionModeType</A>:
- </P>
- <P>
- 
-
- <UL>
- <LI><A href="08-Object-behavior#execution-mode">ExecutionModeType.EXECUTE_METHOD_DIRECTLY</A> : executes the method
- directly without user intervention</LI>
- <LI><A href="08-Object-behavior#execution-mode">ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</A>: the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a confirmation dialog. The method is
- executed after the user activates the confirmation button. The method is NOT
- executed when the user cancels the confirmation dialog.</LI>
- <LI>
- <A href="08-Object-behavior#execution-mode">ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</A>: the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> opens a form on a new tab, so that the user
- can modify (edit) the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>. The method is executed with the
- edited <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> as the method parameter, when the user clicks the
- confirmation button on the button bar. The method is NOT executed when the
- user clicks on cancel in the bottom bar.</LI>
- </UL>
- </P>
- 
- 
- <A name="Parameter Factory"><H2>Parameter Factory</H2></A>
- <P>
- 
-
- <P>
- The parameter factory allows you to create an object for an
- <A href="07-Action-Methods">ActionMethod</A>. This object can then be edited by the user (depending
- how the <A href="07-Action-Methods">ActionMethod</A> is annotated, see <A href="08-Object-behavior#execution-mode">ExecutionMode</A>
- annotation) after which it is passed as method parameter when the
- <A href="07-Action-Methods">ActionMethod</A></P> is invoked.
- </P>
- <P>
- The <A href="07-Action-Methods#main-menu">MainMenu</A> will display all <A href="07-Action-Methods">ActionMethod</A>s of all registered
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s that can directly be executed (without the need of an
- opened <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>). This means that only <A href="07-Action-Methods">ActionMethod</A>s that
- either have no method parameter or have an <A>ParameterFactory</A> are
- displayed as menu items in the <A href="07-Action-Methods#main-menu">MainMenu</A>.
- <P>
- 
- <H3>ParameterFactory Annotation</H3>
- <P>
- 
-
- <P>
- When adding the <A>ParameterFactory</A> Annotation before an
- <A href="07-Action-Methods">ActionMethod</A>, the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> know's it is
- allowed to try to instantiate a new DomainObject. This <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>
- can then be edited by the user (depending how the <A href="07-Action-Methods">ActionMethod</A> is
- annotated, see </P><A href="08-Object-behavior#execution-mode">ExecutionMode</A></P>) after which it is passed as method
- parameter when the <A href="07-Action-Methods">ActionMethod</A></P> is invoked.
- </P>
- <P>
- Note that the method parameter (a <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>) can only be
- instantiated by an <A>ParameterFactory</A> annotation if it has a public
- constructor without parameters. If not use the ...ParameterFactory method.
- </P>
- <P>
- Syntax:</P>
- <P>
- TODO EXAMPLE find customer with paramfactory annotation
- </P>
- 
- 
- 
- <H3>ParameterFactory Method</H3>
- <P>
- 
-
- <P>
- When adding the <A>ParameterFactory</A> method (normally located after an
- <A href="07-Action-Methods">ActionMethod</A>), the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> will first get a
- new <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> from the <A href="08-Object-behavior#parameterfactory-method">ParameterFactoryMethod</A>. This
- object can then be edited by the user (depending how the <A href="07-Action-Methods">ActionMethod</A>
- is annotated, see <A href="08-Object-behavior#execution-mode">ExecutionMode</A>) after which it is passed as method
- parameter when the <A href="07-Action-Methods">ActionMethod</A></P> is invoked.
- </P>
- <P>
- Syntax: public&lt;domainObject type&gt;
- prameterFactory&lt;actionMethodName&gt;()
- </P>
- <P>
- TODO EXAMPLE OF ordersWithinPeriod METHOD
- </P>
- 
- 
- <A name="Validation"><H2>Validation</H2></A>
- <P>
- 
-
- <P>
- The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> sometimes let’s the user edit an
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> before it is passed as an <A href="07-Action-Methods">ActionMethod</A> parameter
- (depending on how the <A href="07-Action-Methods">ActionMethod</A> is annotated, see
- <A href="08-Object-behavior#execution-mode">ExecutionMode</A>). The <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> then validates
- the edited <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> using the <A href="05-The-Provider-Layer#validation-provider">ValidationProvider</A> before
- the <A href="07-Action-Methods">ActionMethod</A> is called.The <A href="05-The-Provider-Layer#validation-provider">ValidationProvider</A> will use
- validation annotations and validation methods that are located in the
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s them selves to validate the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P>s.
- </P>
- 
- <H3>Validation annotations</H3>
- <P>
- A <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s can be validated by putting validation
- annotations before the getter method of a property. The
- <A href="01-The-Introspect-Framework">IntrospectFramework</A> uses the JSR303 complient Apache BVal library for
- validation. Please read the BVal documentation on how to annotate the getter
- methods of the properties.
- </P>
- <H3>Validation methods</H3>
- <P>
- 
-
- <P>
- <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>s and <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>s can also be validated with <A href="08-Object-behavior#validation-methods">ValidationMethod</A>s
- located in the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></P> so that you can do more complicated validation
- using code.
- </P>
- <P>
- ValidationMethods conventions:
- <UL>
- <LI>Syntax: public <A>ValidationViolations</A> &lt;<A href="02-The-Domain-Layer#properties">DomainObjectProperty</A>Name&gt;&lt;constraint name&gt;Validation.<BR>
- E.g. for a <A href="02-The-Domain-Layer#properties">DomainObjectProperty</A> startDate: public <A>ValidationViolations</A>
- startDateAfterTodayValidation()<BR>
- E.g. for business rule custommerUnique: public <A>ValidationViolations</A>
- customerUniqueValidation()</LI>
- <LI>Method may not have a method parameter</LI>
- <LI>Method must return a ValidationViolation</LI>
- <LI>Method must be public</LI>
- <LI>Method may not be static</LI>
- <LI>May not change the state of the <A href="02-The-Domain-Layer#domain-objects">DomainObject</A></LI>
- </UL>
- 
- TODO code example
- 
- TODO EXPLAIN <A>ValidationViolations</A>
- </P>
- 
- 
- 
- 
- 
-
----
-<A href="07-Action-Methods"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="09-Getting-Started">Next></A>
+<div id="content">
+ <h1 id="ObjectBehavior">Object behavior</h1> 
+ <p><a id="Reference_ObjectBehavior"></a> The <a href="TODO">IntrospectApplication</a>, <a href="TODO">ServiceObject</a>s and <a href="TODO">DomainObject</a>s can have behavior that defines how the objects act or how they are displayed. Behavior can be defined with: </p>
+ <ul> 
+  <li><a href="TODO">BehavioralAnnotation</a>s</li> 
+  <li><a href="TODO">BehavioralMethod</a>s</li> 
+ </ul> 
+ <h3 id="ObjectBehavior_BehavioralAnnotations">Behavioral Annotations</h3> 
+ <p> </p>
+ <p><a id="Reference_BehavioralAnnotation"></a> </p>
+ <p> <a href="TODO">BehavioralAnnotation</a>s are recognized by the <a href="TODO">IntrospectFramework</a> and define how <a href="TODO">DomainObject</a>s, <a href="TODO">DomainObjectProperty</a>s or <a href="TODO">ActionMethod</a>s behave (how they act and how they displayed). </p> 
+ <a href="TODO">BehavioralAnnotation</a>s are normally located before the declaration of the member: 
+ <ul> 
+  <li><a href="TODO">BehavioralAnnotation</a>s for a class: is located before the class key word </li> 
+  <li><a href="TODO">BehavioralAnnotation</a>s for a <a href="TODO">DomainObjectProperty</a>: is located before the getter method of a <a href="TODO">DomainObjectProperty</a></li> 
+  <li><a href="TODO">BehavioralAnnotation</a>s for an <a href="TODO">ActionMethod</a>: is located before the <a href="TODO">ActionMethod</a></li> 
+ </ul> 
+ <p></p> 
+ <p></p> 
+ <h3 id="ObjectBehavior_BehavioralMethods">Behavioral Methods</h3> 
+ <p> </p>
+ <p><a id="Reference_BehavioralMethod"></a> </p>
+ <p> <a href="TODO">BehavioralMethod</a>s are recognized by the <a href="TODO">IntrospectFramework</a> and dynamically define how <a href="TODO">DomainObject</a>s, <a href="TODO">DomainObjectProperty</a>s or <a href="TODO">ActionMethod</a>s behave (how they act and how they displayed). Dynamic means that the behavior can change over time, depending on the state of the object (property values). </p> 
+ <h3 id="ObjectBehavior_BehavioralMethodConvention">Behavioral Method Convention</h3> 
+ <ul> 
+  <li>Syntax: &lt;memberName&gt;&lt;behaviourName&gt;<br /> &lt;memberName&gt;= can be a <a>Class</a>Name, a <a href="TODO">DomainObjectProperty</a> Name or a <a href="TODO">ActionMethod</a>Name<br /> &lt;behaviourName&gt;= A behavior like Icon, Hidden, Disabled, Validation, etc </li> 
+  <li><a href="TODO">BehavioralMethod</a>s do NOT have any parameters</li> 
+  <li><a href="TODO">BehavioralMethod</a>s ALWAYS return a value (see <a href="TODO">BehavioralMethod.returnType()</a> of the different implementations</li> 
+  <li><a href="TODO">BehavioralMethod</a>s are public</li> 
+  <li><a href="TODO">BehavioralMethod</a>s are not static</li> 
+  <li><a href="TODO">BehavioralMethod</a>s are normally located after the declaration of the member:</li> 
+  <ul> 
+   <li><a href="TODO">BehavioralMethod</a>s for classes: are located after the constructors </li> 
+   <li><a href="TODO">BehavioralMethod</a>s for <a href="TODO">DomainObjectProperty</a>: are located after the getter and setter methods of the properties</li> 
+   <li><a href="TODO">BehavioralMethod</a>s for <a href="TODO">ActionMethod</a>: are located after the <a href="TODO">ActionMethod</a></li> 
+  </ul> 
+ </ul> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_DisplayName">Display Name</h2> 
+ <p> </p>
+ <p><a id="Reference_DisplayNameModel"></a> </p>
+ <p> The <a>Class</a>Names, <a href="TODO">DomainObjectProperty</a>Names and <a href="TODO">ActionMethod</a>Names are part of the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">ubiquitous language</a> (in terms both understand by users and developers) and should therefore match both the code and user interface. </p> 
+ <h3 id="ObjectBehavior_DisplayName_DisplayNameDefault">DisplayName Default</h3> 
+ <p> <a>Class</a>Names, <a href="TODO">DomainObjectProperty</a>Names and <a href="TODO">ActionMethod</a>Names in the <a href="https://en.wikipedia.org/wiki/Codebase">codebase</a> use names such as OrderService, orderLines, addOrderLine (using no spaces, <a href="https://nl.wikipedia.org/wiki/CamelCase">camelCase</a> and no special characters). If the user is a an human, more user friendly names are needed such as “Orders” “Order lines” and “Add order line”. This format is called the <a href="TODO">DisplayName</a>. The <a href="TODO">IntrospectFramework</a> will automatically convert the names used in the code to a human readable format (<a href="TODO">DisplayName</a>) when needed. </p> 
+ <p> The <a href="TODO">IntrospectFramework</a> supports DisplayNames for multiple languages. The <a href="TODO">LanguageProvider</a> is used to get the default displayNames from a language specific property files. For more information see <a href="TODO">LanguageProvider</a>. </p> 
+ <h3 id="ObjectBehavior_DisplayName_DisplayNameAnnotation">DisplayName Annotation</h3> 
+ <p> </p>
+ <p><a id="Reference_DisplayName"></a> In some cases the default <a href="TODO">DisplayName</a> does not suffice, in example when: </p>
+ <ul> 
+  <li>A different use of capital case is needed</li> 
+  <li>Special characters are needed that can not be used in the code</li> 
+  <li>The plural form of the default displayName of a ServiceObject is incorrect</li> 
+ </ul> 
+ <p> In these cases you can use the <a href="TODO">DisplayName</a> annotation before the class keyword, before the getter method of a property or before the ActionMethod. </p> TODO EXAMPLE ACMEWebShop 
+ <p> Note that the <a href="TODO">DisplayName</a> annotation is intended for the English language only. Use the Description default if you want to use multiple languages </p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_Description">Description</h2> 
+ <p> </p>
+ <p><a id="Reference_DescriptionModel"></a> </p>
+ <p> Each <a href="TODO">DomainObjectProperty</a> or <a href="TODO">ActionMethod</a> can have a text to explain the class member in more detail. This description is often displayed in a graphical user interface when the user hovers over the property or action menu. </p> 
+ <h3 id="ObjectBehavior_Description_DescriptionDefault">Description Default</h3> 
+ <p> By default the description is the same as the default <a href="TODO">DisplayName</a>, therefore it is recommended to override the default value where needed. You can override the default value by defining the description in the language property files (see <a href="TODO">LanguageProvider</a>) or by adding a description annotation. </p> 
+ <h3 id="ObjectBehavior_Description_DescriptionAnnotation">Description Annotation</h3> 
+ <p> </p>
+ <p><a id="Reference_Description"></a> </p>
+ <p> You can override the default description value for the English language, by putting the <a href="TODO">Description</a> annotation before the getter method of a <a href="TODO">DomainObjectProperty</a> or before an <a href="TODO">ActionMethod</a> </p> TODO EXAMPLE 
+ <p> Note that the <a href="TODO">Description</a> annotation is intended for the English language only. Use the Description default if you want to use multiple languages </p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_Title">Title</h2> 
+ <p> </p>
+ <p><a id="Reference_TitleModel"></a> </p>
+ <p> <a href="TODO">DomainObject</a>s that have identity (entities) need to have a dynamic title that help users to distinguish objects of the same type (e.g. Type customer versus “John Doe”). This title should exist of all the properties that identify the object. The title is therefore dynamic: it changes when the value of these properties change. </p> 
+ <p> In example: The title of a customer could be a customer number, followed by the given name, followed by the family name. If the customer changes it’s name, than so does the title (but not its identity) </p> 
+ <h3 id="ObjectBehavior_Title_TitleDefault">Title Default</h3> 
+ <p> The <a href="TODO">IntrospectFramework</a> provides a default title based on the properties that are normally displayed in tables. This is a best guess. It is therefore recommended to always implement the toString method. </p> 
+ <h3 id="ObjectBehavior_Title_TitletoStringMethod">Title (toString) method</h3> 
+ <p> You can define the title by overriding the the toString() method of your <a href="TODO">DomainObject</a> </p> 
+ <p> (TODO example with Customer toString and TitleBuilder) </p> 
+ <h3 id="ObjectBehavior_Title_TitleBuilder">Title builder</h3> 
+ <p> </p>
+ <p><a id="Reference_TitleBuilder"></a> </p>
+ <p> Often a <a href="TODO">DomainObject</a> can be identified by a single property. The toString() method can than simply return this property value to return the title. </p> 
+ <p> In other cases a DomainObject is identified by multiple property values. In this case it is recommended to use the TitleBuilder. The TitleBuilder can be compared with a StringBuilder, but has some additional functionality such as: </p> 
+ <ul> 
+  <li>The “append” methods will append a separator and a given value. You can use the default separator (a comma and a space) or use an “append” method where you pass the separator as a first parameter followed by the value.</li> 
+  <li>The “contact” methods will append a given value without a separator</li> 
+  <li>Both “append” and “contact” methods will ignore null values or reference objects that do not have a toString implementation</li> 
+  <li>Both “append” and “contact” methods have methods where you can specify format values (e.g. date, time and numbers)</li> 
+  <li>Enumeration values will be translated to a readable format</li> 
+ </ul> 
+ <p></p> TODO example 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_Icon">Icon</h2> 
+ <p> </p>
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_Hidden">Hidden</h2> 
+ <p> </p>
+ <p><a id="Reference_HiddenModelFactory"></a> A <a href="TODO">DomainObjectProperty</a> or <a href="TODO">ActionMethod</a> is visible on the user interface by default,but in some cases you may want to hide them, e.g.: </p>
+ <ul> 
+  <li>Because not all information needs to be displayed in the user interface (e.g. a database id key or version number for optimistic locking)</li> 
+  <li>Because you want to limit the number of visible properties in a table (e.g. to limit the number of columns in a table to prevent the table to become cluttered with to much information)</li> 
+  <li>Depending on the state of a <a href="TODO">DomainObject</a> you do not want to display Irrelevant information</li> 
+  <li>Depending on the state of a domain object you do not want a user to activate an action method (e.g. hide an <a href="TODO">ActionMethod</a> “submit” once the domainObject already is submitted)</li> 
+  <li>Because a user is not authorized to see a property value</li> 
+  <li>Because a user is not authorized to activate an <a href="TODO">ActionMethod</a></li> 
+ </ul> 
+ <h3 id="ObjectBehavior_Hidden_HiddenAnnotation">Hidden Annotation</h3> 
+ <p> </p>
+ <p><a id="Reference_Hidden"></a> </p>
+ <p> You can hide a <a href="TODO">DomainObjectProperty</a> by putting the <a href="TODO">Hidden</a> annotation before the getter method or you can hide an <a href="TODO">ActionMethod</a> by putting the <a href="TODO">Hidden</a> annotation before the <a href="TODO">ActionMethod</a>. </p> 
+ <p> Syntax: @Hidden(propertyHiddenFor, exceptForRoles) </p> 
+ <p> Parameters: </p> 
+ <ul> 
+  <li><a>propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a>FormView</a>s, <a>TableView</a>s or both (hidden for both is default).</li> 
+  <li><a>exceptForRoleNames()</a> : optional comma separated string of user roles that are allowed to see the <a href="TODO">DomainObjectProperty</a> or <a href="TODO">ActionMethod</a></li> 
+ </ul> 
+ <p></p> TODO EXAMPLE 
+ <p></p> 
+ <p></p> 
+ <h3 id="ObjectBehavior_Hidden_HiddenMethod">Hidden Method</h3> 
+ <p> </p>
+ <p><a id="Reference_HiddenMethod"></a> </p>
+ <p> You can hide a <a href="TODO">DomainObjectProperty</a> or <a href="TODO">DomainObjectActionMethod</a> depending on the <a href="TODO">DomainObject</a> state (the value of its properties), with an ...Hidden method. If you have a <a href="TODO">Hidden</a> annotation and a ...Hidden method, both need to be true in order to hide the <a href="TODO">DomainObjectProperty</a> or <a href="TODO">ActionMethod</a>. </p> 
+ <p> Note that you can not change the visibility with a ...Hidden method for <a href="TODO">DomainObjectProperty</a> in a <a>TableView</a>! </p> 
+ <p> Syntax: public boolean &lt;property name or actionMethodName&amp;gtHidden;() </p> 
+ <p> ReturnValue: a boolean that is true if the <a href="TODO">DomainObjectProperty</a> or <a href="TODO">ActionMethod</a> needs to be hidden </p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_Disabled">Disabled</h2> 
+ <p> </p>
+ <p><a id="Reference_DisabledModelFactory"></a> </p>
+ <p> A <a href="TODO">DomainObjectProperty</a> or <a href="TODO">ActionMethod</a> is enabled on the user interface by default, but in some cases you may want to disable them. If something is disabled they are grayed out on the user interface. Disabled properties can not be edited (read only) and disabled <a href="TODO">ActionMethod</a>s can not be invoked. </p> 
+ <p> You may want to disable items when: </p> 
+ <ul> 
+  <li>Not all properties need to be editable on the user interface but the code might need a setter method to set the <a href="TODO">DomainObjectProperty</a>value when the <a href="TODO">DomainObject</a> is created from the database</li> 
+  <li>Depending on the state of a <a href="TODO">DomainObject</a> you do not want the user to edit certain <a href="TODO">DomainObjectProperty</a></li> 
+  <li>Depending on the state of a <a href="TODO">DomainObject</a> you do not want a user to invoke an <a href="TODO">ActionMethod</a> (e.g. prevent invoking <a href="TODO">ActionMethod</a> “submit” once the <a href="TODO">DomainObject</a> already is submitted)</li> 
+  <li>Because a user is not authorized to edit a <a href="TODO">DomainObjectProperty</a> Value</li> 
+  <li>Because a user is not authorized to invoke an <a href="TODO">ActionMethod</a></li> 
+ </ul> 
+ <p></p> 
+ <p> Note that if an user is not authorized to change a <a href="TODO">DomainObjectProperty</a> or call an <a href="TODO">ActionMethod</a> it is best to hide the method or property instead of disabling it. In general you do not want to confuse users (clutter the user interface) with options that they are not allowed to use anyway. </p> 
+ <h3 id="ObjectBehavior_Disabled_DisabledAnnotation">Disabled Annotation</h3> 
+ <p> </p>
+ <p><a id="Reference_Disabled"></a> </p>
+ <p> You can disable a <a href="TODO">DomainObjectProperty</a> by putting the <a href="TODO">Disabled</a> annotation before the getter method or you can disable an <a href="TODO">ActionMethod</a> by putting the <a href="TODO">Disabled</a> annotation before the <a href="TODO">ActionMethod</a>. </p> 
+ <p> Syntax: @Disabled(exceptForRoles) </p> 
+ <p> Parameter: <a>exceptForRoleNames()</a>: optional comma separated string of user roles that are allowed to edit the <a href="TODO">DomainObjectProperty</a> or invoke a <a href="TODO">ActionMethod</a> </p> TODO EXAMPLE 
+ <p></p> 
+ <p></p> 
+ <h3 id="ObjectBehavior_Disabled_DisabledMethod">Disabled Method</h3> 
+ <p> </p>
+ <p><a id="Reference_DisabledMethod"></a> </p>
+ <p> You can disable a <a href="TODO">DomainObjectProperty</a> or <a href="TODO">DomainObjectActionMethod</a> depending on the <a href="TODO">DomainObject</a> state (the value of its properties). </p> 
+ <p> If you have a <a href="TODO">Disabled</a> annotation and a disabled method, only one needs to be true in order to disable the <a href="TODO">DomainObjectProperty</a> or <a href="TODO">ActionMethod</a>. </p> 
+ <p> Syntax: public boolean &lt;property name or actionMethodName&gt;Disabled() </p> 
+ <p> ReturnValue: a boolean that is true if the <a href="TODO">DomainObjectProperty</a> or <a href="TODO">ActionMethod</a> needs to be disabled </p> 
+ <p></p> 
+ <p></p> 
+ <h3 id="ObjectBehavior_Disabled_DisabledAnnotationAndDisabledMethod">Disabled Annotation and Disabled Method</h3> 
+ <p> </p>
+ <p><a id="Reference_DisabledOrModel"></a> If the code has both a &quot;disabled annotation&quot; and a &quot;disabled method&quot;, the <a href="TODO">IntrospectFramework</a> work will disable the item when on of them is true (if the user is not authorized by the definition of the <a href="TODO">Disabled</a> annotation OR if the disabled method returns true). </p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_Order">Order</h2> 
+ <p> </p>
+ <p><a id="Reference_Order"></a> </p>
+ <p> The order in which the class members (<a href="TODO">DomainObjectProperty</a> and <a href="TODO">ActionMethod</a>) are displayed is defined with the <a href="TODO">Order</a> annotation. Note that the order of class members can not be changed during runtime. </p> 
+ <p> The <a href="TODO">Order</a> annotation can be added before the getter method of a <a href="TODO">DomainObjectProperty</a> or before an <a href="TODO">ActionMethod</a>. Both <a href="TODO">DomainObjectProperty</a> and <a href="TODO">ActionMethod</a>s are ordered separately but use the same annotation. </p> 
+ <p> Syntax: @Order(double sequenceNumber) </p> 
+ <p> The sequenceNumber of the <a href="TODO">Order</a> annotation determines the position of the class member. The class member with the lowest sequenceNumber will be shown first, a higher sequenceNumber later. Class members that are not annotated will be shown last. </p> It is recommended to use an interval (of let's say 10) between the sequenceNumbers so that you do not have to renumber all the existing 
+ <a href="TODO">Order</a> annotations every time you add a new class member in between. Otherwise you can always fall back on using decimals (e.g. 1.5 or 10.25). 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_Format">Format</h2> 
+ <p> </p>
+ <p><a id="Reference_Format"></a> </p>
+ <p> Some property types such as <a>Date</a>, time, <a>Number</a> can be formatted with help of the <a href="TODO">Format</a> annotation. Note that the format can NOT be changed during runtime. </p> The 
+ <a href="TODO">Format</a> annotation can be added before the getter method of a 
+ <a href="TODO">DomainObjectProperty</a>. 
+ <p></p> 
+ <p> Syntax: @Format(string pattern) </p> 
+ <p> Please see the JavaDoc of the <a>SimpleDateFormat</a> and <a>DecimalFormat</a> formatters to learn more about the patterns that can be used. See the <a>FormatFactory</a> to learn how the formating works for the different <a href="TODO">DomainObjectProperty</a> types. </p> TODO example 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_FieldMode">Field Mode</h2> 
+ <p> </p>
+ <p><a id="Reference_TextFieldMode"></a> </p>
+ <p><a href="TODO">DomainObject</a>s are rendered by the user interface layer as fields when a <a href="TODO">DomainObject</a> is displayed in a form view. The <a>FormView</a> will determine in what type of field these <a href="TODO">DomainObjectProperty</a>s are displayed (textbox, combobox, etc). When the <a href="TODO">DomainObjectProperty</a> is a String, you can select an alternative field type using the <a href="TODO">TextFieldMode</a> annotation. The <a href="TODO">TextFieldMode</a> annotation needs to be put before the getter method of a <a href="TODO">DomainObjectProperty</a>. Note that the format can not be changed during runtime. </p> 
+ <p> Syntax: @TextFieldMode(FieldModeType mode) </p> 
+ <p> Examples of alternative <a>FieldModeType</a>s: </p> 
+ <ul> 
+  <li><a>FieldModeType.TEXT_AREA</a>: renders a text field to edit a string with multiple lines</li> 
+  <li><a>FieldModeType.PASSWORD</a>: renders a field to edit a password string (obscuring the input so that other viewers can not read the secret password)</li> 
+  <li><a>FieldModeType.RICH_TEXT_AREA</a>: renders a field to edit a string, with formatting options such as bold, underline, italic,etc...)</li> 
+ </ul> 
+ <p></p> 
+ <p> </p>
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_ExecutionMode">Execution Mode</h2> 
+ <p> </p>
+ <p><a id="Reference_ExecutionMode"></a> </p>
+ <p> <a href="TODO">ActionMethod</a>s can be annotated, so that the <a href="TODO">UserInterfaceController</a> knows how the <a href="TODO">ActionMethod</a> needs to be invoked after the user has clicked on the corresponding menu item. Note that the <a href="TODO">ExecutionMode</a> can not be changed during runtime. </p> 
+ <p> Syntax: @ExecutionMode(<a href="TODO">ExecutionModeType</a> mode) </p> 
+ <p> <a href="TODO">ExecutionModeType</a>: </p> 
+ <p> </p>
+ <p><a id="Reference_ExecutionModeType"></a> </p>
+ <ul> 
+  <li><a href="TODO">ExecutionModeType.EXECUTE_METHOD_DIRECTLY</a> : executes the method directly without user intervention</li> 
+  <li><a href="TODO">ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</a>: the <a href="TODO">UserInterfaceController</a> opens a confirmation dialog. The method is executed after the user activates the confirmation button. The method is NOT executed when the user cancels the confirmation dialog.</li> 
+  <li> <a href="TODO">ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</a>: the <a href="TODO">UserInterfaceController</a> opens a form on a new tab, so that the user can modify (edit) the <a href="TODO">DomainObject</a>. The method is executed with the edited <a href="TODO">DomainObject</a> as the method parameter, when the user clicks the confirmation button on the button bar. The method is NOT executed when the user clicks on cancel in the bottom bar.</li> 
+ </ul> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_ParameterFactory">Parameter Factory</h2> 
+ <p> </p>
+ <p><a id="Reference_ParameterFactoryModelFactory"></a> </p>
+ <p> The parameter factory allows you to create an object for an <a href="TODO">ActionMethod</a>. This object can then be edited by the user (depending how the <a href="TODO">ActionMethod</a> is annotated, see <a href="TODO">ExecutionMode</a> annotation) after which it is passed as method parameter when the <a href="TODO">ActionMethod</a> is invoked. </p> 
+ <p> The <a href="TODO">MainMenu</a> will display all <a href="TODO">ActionMethod</a>s of all registered <a href="TODO">ServiceObject</a>s that can directly be executed (without the need of an opened <a href="TODO">DomainObject</a>). This means that only <a href="TODO">ActionMethod</a>s that either have no method parameter or have an <a href="TODO">ParameterFactory</a> are displayed as menu items in the <a href="TODO">MainMenu</a>. </p>
+ <p> </p>
+ <h3 id="ObjectBehavior_ParameterFactory_ParameterFactoryAnnotation">ParameterFactory Annotation</h3> 
+ <p> </p>
+ <p><a id="Reference_ParameterFactory"></a> </p>
+ <p> When adding the <a href="TODO">ParameterFactory</a> Annotation before an <a href="TODO">ActionMethod</a>, the <a href="TODO">UserInterfaceController</a> know's it is allowed to try to instantiate a new DomainObject. This <a href="TODO">DomainObject</a> can then be edited by the user (depending how the <a href="TODO">ActionMethod</a> is annotated, see <a href="TODO">ExecutionMode</a>) after which it is passed as method parameter when the <a href="TODO">ActionMethod</a> is invoked. </p> 
+ <p> Note that the method parameter (a <a href="TODO">DomainObject</a>) can only be instantiated by an <a href="TODO">ParameterFactory</a> annotation if it has a public constructor without parameters. If not use the ...ParameterFactory method. </p> 
+ <p> Syntax: </p>
+ <p></p> 
+ <p></p> 
+ <h3 id="ObjectBehavior_ParameterFactory_ParameterFactoryMethod">ParameterFactory Method</h3> 
+ <p> </p>
+ <p><a id="Reference_ParameterFactoryMethod"></a> </p>
+ <p> When adding the <a href="TODO">ParameterFactory</a> method (normally located after an <a href="TODO">ActionMethod</a>), the <a href="TODO">UserInterfaceController</a> will first get a new <a href="TODO">DomainObject</a> from the <a href="TODO">ParameterFactoryMethod</a>. This object can then be edited by the user (depending how the <a href="TODO">ActionMethod</a> is annotated, see <a href="TODO">ExecutionMode</a>) after which it is passed as method parameter when the <a href="TODO">ActionMethod</a> is invoked. </p> 
+ <p> Syntax: public&lt;domainObject type&gt; prameterFactory&lt;actionMethodName&gt;() </p> 
+ <p> TODO EXAMPLE OF ordersWithinPeriod METHOD </p>
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_Validation">Validation</h2> 
+ <p> </p>
+ <p><a id="Reference_ValidationMethodFactory"></a> </p>
+ <p> The <a href="TODO">UserInterfaceController</a> sometimes let’s the user edit an <a href="TODO">DomainObject</a> before it is passed as an <a href="TODO">ActionMethod</a> parameter (depending on how the <a href="TODO">ActionMethod</a> is annotated, see <a href="TODO">ExecutionMode</a>). The <a href="TODO">UserInterfaceController</a> then validates the edited <a href="TODO">DomainObject</a> using the <a href="TODO">ValidationProvider</a> before the <a href="TODO">ActionMethod</a> is called.The <a href="TODO">ValidationProvider</a> will use validation annotations and validation methods that are located in the <a href="TODO">DomainObject</a>s them selves to validate the <a href="TODO">DomainObject</a>s. </p> 
+ <h3 id="ObjectBehavior_Validation_ValidationAnnotations">Validation annotations</h3> 
+ <p> A <a href="TODO">DomainObjectProperty</a>s can be validated by putting validation annotations before the getter method of a property. The <a href="TODO">IntrospectFramework</a> uses the JSR303 complient Apache BVal library for validation. Please read the BVal documentation on how to annotate the getter methods of the properties. </p> 
+ <h3 id="ObjectBehavior_Validation_ValidationMethods">Validation methods</h3> 
+ <p> </p>
+ <p><a id="Reference_ValidationMethod"></a> </p>
+ <p> <a href="TODO">DomainObject</a>s and <a href="TODO">DomainObjectProperty</a>s can also be validated with <a href="TODO">ValidationMethod</a>s located in the <a href="TODO">DomainObject</a> so that you can do more complicated validation using code. </p> 
+ <p> ValidationMethods conventions: </p> 
+ <ul> 
+  <li>Syntax: public <a>ValidationViolations</a> &lt;<a href="TODO">DomainObjectProperty</a>Name&gt;&lt;constraint name&gt;Validation.<br /> E.g. for a <a href="TODO">DomainObjectProperty</a> startDate: public <a>ValidationViolations</a> startDateAfterTodayValidation()<br /> E.g. for business rule custommerUnique: public <a>ValidationViolations</a> customerUniqueValidation()</li> 
+  <li>Method may not have a method parameter</li> 
+  <li>Method must return a ValidationViolation</li> 
+  <li>Method must be public</li> 
+  <li>Method may not be static</li> 
+  <li>May not change the state of the <a href="TODO">DomainObject</a></li> 
+ </ul> TODO code example TODO EXPLAIN 
+ <a>ValidationViolations</a> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+</div>

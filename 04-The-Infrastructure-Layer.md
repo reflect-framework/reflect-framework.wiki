@@ -1,93 +1,49 @@
-<A name="The Infrastructure Layer"><H1>The Infrastructure Layer</H1></A> 
-
- <P>
- The <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> contains <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s that
- provide generic technical capabilities to support the higher layers.
- </P>
- <P> The <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> is also know as:
- <UL>
- <LI><A href="http://en.wikipedia.org/wiki/Data_access_layer">Data access
- layer</A></LI>
- <LI><A href="http://en.wikipedia.org/wiki/Persistence_layer">Persistence
- layer</A></LI>
- <LI>Logging Layer</LI>
- <LI>Networking Layer</LI>
- <LI>And other services which are required to support the <A href="03-The-Service-Layer">ServiceLayer</A>
- or <A href="02-The-Domain-Layer">DomainLayer</A></LI>
- </UL>
- </P>
- <P>
- The <A>InfrastructureContainer</A> is an <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that
- represents the <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> and holds and manages
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s.<BR>
- </P>
-
- Note that the <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> is a middle layer (see
- <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>):
- <UL>
- <LI>
- The <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s have NO references to objects in the upper
- <A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>, <A href="03-The-Service-Layer">ServiceLayer</A> nor <A href="02-The-Domain-Layer">DomainLayer</A></LI>
- <LI>The <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s may have references to the objects in
- the lower <A href="05-The-Provider-Layer">ProviderLayer</A>, but not visa versa!</LI>
- </UL>
- <A name="Infrastructure Objects"><H2>Infrastructure Objects</H2></A> 
-
- <P>
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s provide generic technical capabilities to
- support the higher layers. <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s communicate with
- other systems such as external hardware (like disks), databases,
- web-services, etc...
- </P>
- <H3>Function and naming of InfrastructureObjects</H3>
- <P>
- The name of an <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s depends on what it does. It is
- common practice to use the following naming:
- <UL>
- <LI>Communicating with a <A href="https://en.wikipedia.org/wiki/Database">database</A>:<BR>
- class names end with 'Repository', e.g.: CustomerRepository, OrderRepository,
- etc...</LI>
- <LI>Communicating with a <A href="null">web-service</A>:<BR>
- class names end with 'Client', e.g.: EmailClient, GoogleMapsClient,
- SOAPClient, etc..</LI>
- <LI>Creating objects with a <A href="https://en.wikipedia.org/wiki/Factory_(object-oriented_programming)">factory</A> class:<BR>
- class names end with 'Factory', e.g.: ReportFactory, etc..</LI>
- <LI><A href="https://en.wikipedia.org/wiki/Logfile">Logging</A>:<BR>
- class names end with 'Logger'</LI>
- </UL>
- </P>
- <H3>Construction</H3>
- <P>
- The principle of “naked objects” is that any <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java
- Object' (POJO)</A> can function as a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>. In other
- words: a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> class does not have to inherit from any
- special class, nor implement any particular interface, nor have any specific
- attributes.
- </P>
- <P>
- You can:
- <UL>
- <LI>
- write new <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s.</LI>
- <LI>reuse <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s from existing projects</LI>
- <LI>use or extend one of the <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s of one of the
- <A>Introspect</A>Infrastructure projects. Open the type hierarchy of the
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>, to see all these convenience classes</LI>
- <LI>or use or extend <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s from other (open source)
- projects</LI>
- </UL>
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s can have references to other objects. These objects are
- injected into the InfrastructureObjects (see the <A href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</A>
- section.)
- </P>
- <H3>Infrastructure Object Presentation</H3>
- <P>
- The methods of infrastructure object are unknown to the
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and are not displayed on the <A href="https://en.wikipedia.org/wiki/User_interface">User Interface</A>.</P>
-
- 
- 
- 
-
----
-<A href="03-The-Service-Layer"><Previous</A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="05-The-Provider-Layer">Next></A>
+<div id="content">
+ <h1 id="TheInfrastructureLayer">The Infrastructure Layer</h1> 
+ <p><a id="Reference_InfrastructureLayer"></a> </p>
+ <p> The <a href="TODO">InfrastructureLayer</a> contains <a href="TODO">InfrastructureObject</a>'s that provide generic technical capabilities to support the higher layers. </p> 
+ <p> The <a href="TODO">InfrastructureLayer</a> is also know as: </p> 
+ <ul> 
+  <li><a href="http://en.wikipedia.org/wiki/Data_access_layer">Data access layer</a></li> 
+  <li><a href="http://en.wikipedia.org/wiki/Persistence_layer">Persistence layer</a></li> 
+  <li>Logging Layer</li> 
+  <li>Networking Layer</li> 
+  <li>And other services which are required to support the <a href="TODO">ServiceLayer</a> or <a href="TODO">DomainLayer</a></li> 
+ </ul> 
+ <p></p> 
+ <p> The <a>InfrastructureContainer</a> is an <a href="TODO">DependencyInjectionContainer</a> that represents the <a href="TODO">InfrastructureLayer</a> and holds and manages <a href="TODO">InfrastructureObject</a>s.<br /> </p> Note that the 
+ <a href="TODO">InfrastructureLayer</a> is a middle layer (see 
+ <a href="TODO">IntrospectArchitecture</a>): 
+ <ul> 
+  <li> The <a href="TODO">InfrastructureObject</a>s have NO references to objects in the upper <a href="TODO">UserInterfaceLayer</a>, <a href="TODO">ServiceLayer</a> nor <a href="TODO">DomainLayer</a></li> 
+  <li>The <a href="TODO">InfrastructureObject</a>s may have references to the objects in the lower <a href="TODO">ProviderLayer</a>, but not visa versa!</li> 
+ </ul> 
+ <h2 id="TheInfrastructureLayer_InfrastructureObjects">Infrastructure Objects</h2> 
+ <p><a id="Reference_InfrastructureObject"></a> </p>
+ <p> <a href="TODO">InfrastructureObject</a>s provide generic technical capabilities to support the higher layers. <a href="TODO">InfrastructureObject</a>s communicate with other systems such as external hardware (like disks), databases, web-services, etc... </p> 
+ <h3 id="TheInfrastructureLayer_InfrastructureObjects_FunctionAndNamingOfInfrastructureObjects">Function and naming of InfrastructureObjects</h3> 
+ <p> The name of an <a href="TODO">InfrastructureObject</a>s depends on what it does. It is common practice to use the following naming: </p> 
+ <ul> 
+  <li>Communicating with a <a href="https://en.wikipedia.org/wiki/Database">database</a>:<br /> class names end with 'Repository', e.g.: CustomerRepository, OrderRepository, etc...</li> 
+  <li>Communicating with a <a href="https://en.wikipedia.org/?title=Web_servicehttps://en.wikipedia.org/?title=Web_service">web-service</a>:<br /> class names end with 'Client', e.g.: EmailClient, GoogleMapsClient, SOAPClient, etc..</li> 
+  <li>Creating objects with a <a href="https://en.wikipedia.org/wiki/Factory_(object-oriented_programming)">factory</a> class:<br /> class names end with 'Factory', e.g.: ReportFactory, etc..</li> 
+  <li><a href="https://en.wikipedia.org/wiki/Logfile">Logging</a>:<br /> class names end with 'Logger'</li> 
+ </ul> 
+ <p></p> 
+ <h3 id="TheInfrastructureLayer_InfrastructureObjects_Construction">Construction</h3> 
+ <p> The principle of “naked objects” is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a <a href="TODO">InfrastructureObject</a>. In other words: a <a href="TODO">InfrastructureObject</a> class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
+ <p> You can: </p> 
+ <ul> 
+  <li> write new <a href="TODO">InfrastructureObject</a>s.</li> 
+  <li>reuse <a href="TODO">InfrastructureObject</a>s from existing projects</li> 
+  <li>use or extend one of the <a href="TODO">InfrastructureObject</a>s of one of the <a>Introspect</a>Infrastructure projects. Open the type hierarchy of the <a href="TODO">InfrastructureObject</a>, to see all these convenience classes</li> 
+  <li>or use or extend <a href="TODO">InfrastructureObject</a>s from other (open source) projects</li> 
+ </ul> 
+ <a href="TODO">InfrastructureObject</a>s can have references to other objects. These objects are injected into the InfrastructureObjects (see the 
+ <a href="TODO">ConstructionInjection</a> section.) 
+ <p></p> 
+ <h3 id="TheInfrastructureLayer_InfrastructureObjects_InfrastructureObjectPresentation">Infrastructure Object Presentation</h3> 
+ <p> The methods of infrastructure object are unknown to the <a href="TODO">UserInterfaceController</a> and are not displayed on the <a href="https://en.wikipedia.org/wiki/User_interface">User Interface</a>. </p>
+ <p></p> 
+ <p></p> 
+</div>

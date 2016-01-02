@@ -1,286 +1,130 @@
-<A name="The Introspect Framework"><H1>The Introspect Framework</H1></A> 
-
- <P>
- Introspect is a light weight <A href="http://en.wikipedia.org/wiki/Java_(programming_language)">Java</A> <A href="http://en.wikipedia.org/wiki/Application_framework">Application
- Framework</A>. It provides a framework for writing business like applications
- for viewing and editing information in forms and tables (not for graphical
- applications such as games)
- </P>
- <P>
- With the introspect framework you only need to create domain classes.
- Introspect provides you the user interface, without writing any user
- interface code. This means is that the Introspect Framework is ideal for
- rapid prototyping, rapid development or to learn programming (e.g. at schools
- to teach: <A href="https://en.wikipedia.org/wiki/Object-oriented_programming">Object
- Oriented Programming</A> or <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven
- Design</A>).
- </P>
- <P>
- The Introspect framework provides different user interface implementations
- that you can use for:
- <UL>
- <LI>The desktop (based on <A href="http://en.wikipedia.org/wiki/Swing_(Java)">Swing</A>)</LI>
- <LI>Mobile devices (based on <A href="http://en.wikipedia.org/wiki/Android_(operating_system)">Android</A>)</LI>
- <LI>The web (based on <A href="http://en.wikipedia.org/wiki/Vaadin">Vaadin</A>)</LI>
- <LI><A href="http://en.wikipedia.org/wiki/Command-line_interface">Command
- line</A></LI>
- <LI>And others</LI>
- </UL>
- </P>
- <P>
- If you want to start coding right now (even if you are a beginner) please go
- to the <A href="09-Getting-Started">IntrospectGettingStarted</A> section. If you want to know more about the
- Introspect Framework keep reading....
- </P>
- <A name="Why the Introspect framework was developed"><H2>Why the Introspect framework was developed</H2></A> 
-
- <P>
- Almost everyday new libraries, frameworks and tools are being released by the
- developer community, many of which reinvent the wheel.
- </P>
- <P>
- This is called the "Yet Another Framework Syndrome" (YAFS), or in more
- general terms "Not Invented Here" (NIH). While innovation is something we
- should all welcome, YAFS can lead to confusion and frustration for users
- because there's a big risk of it introducing more noise than value.<BR>
- </P>
- <P>
- So why did I develop a new framework while there are so many Java application
- frameworks out there?
- </P>
- <H3>Reason 1: Because its fun</H3> Probably the best reason ever!
- <H3>Reason 2: Because I wanted to learn</H3> The journey of developing yet
- another framework has thought me more than I could have learned implementing
- an existing framework. Specifically on how other frameworks solved issues
- that I run into.
- <H3>Reason 3: Because I wanted to do it different</H3> I love the thoughts
- behind the <A href="http://nakedobjects.codeplex.com/">Naked Objects
- Framework</A> (for <A href="http://en.wikipedia.org/wiki/.NET_Framework">.net</A>) and the <A href="http://isis.apache.org/">Apache Isis Framework</A> (for <A href="http://en.wikipedia.org/wiki/Java_(programming_language)">Java</A>).
- But looking at the Apache Isis Framework, there are several things I
- wanted to do it different in the <A href="01-The-Introspect-Framework">IntrospectFramework</A> (good or bad is all open for debate):
- <UL>
- <LI>The <A href="http://en.wikipedia.org/wiki/Business_logic">domain
- objects</A> and service objects (often repository objects) usually extend a
- convenience class that contains methods to interact with the Apache Isis
- framework/ object container. Extending such a class is not mandatory, because
- you can implement these methods in your objects, but to me this still ignores
- the principle of "Naked objects" or <A href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">POJO’s</A> .</LI>
- <LI><A href="http://isis.apache.org/">Apache Isis</A> uses (depends on) <A href="http://en.wikipedia.org/wiki/Apache_Maven">Maven</A>. Maven has its
- pros (managing dependencies, and standardizing the build process), but is
- also famous for its cons (difficult to configure, steep learning curve, etc,
- etc).</LI>
- <LI>I personally dislike the way Apache Isis manages the editing of objects.
- This is very tightly linked to its <A href="http://en.wikipedia.org/wiki/Persistence_framework">persistence
- framework</A>. I however believe that objects do not necessarily need to be
- persisted after its been edited. I prefer a different approach: domain
- objects can be passed to a method as a method parameter. This method
- parameter can be edited by a user before a method is executed (depending on
- how the method is annotated). The domain object/ method parameter may then be
- handled by a <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> like a persistence service (or not
- at all).</LI>
- </UL>
- <H3>Reason 4: I could not find what I needed.</H3> I have not found an
- framework that provides an out of the box User Interface for both desktop,
- mobile devices, web interface, command line interface, etc. They are probably
- out there (Naked Objects and Isis coming close) but I haven't found one (or
- one that I liked).
- 
- 
- <A name="Introspect Core Values"><H2>Introspect Core Values</H2></A> 
-
- Introspect is designed around the following core values: <H3>Based on the
- Naked Objects Design Pattern</H3> See the Wiki page on the <A href="http://en.wikipedia.org/wiki/Naked_objects">Naked Objects Design
- Pattern</A>:
- <UL>
- <LI>All <A href="http://en.wikipedia.org/wiki/Business_logic">business
- logic</A> should be encapsulated onto the <A href="http://en.wikipedia.org/wiki/Business_object_(computer_science)">domain
- objects</A>. This principle is not unique to naked objects: it is just a
- strong commitment to <A href="null">encapsulation</A>.</LI>
- <LI>The <A href="http://en.wikipedia.org/wiki/User_interface">user
- interface</A> should be a direct representation of the domain objects, with
- all user actions consisting, explicitly, of creating or retrieving domain
- objects and/or invoking <A href="http://en.wikipedia.org/wiki/Method_(computer_science)">methods</A> on
- those objects. This principle is also not unique to naked objects: it is just
- a specific interpretation of an <A href="http://en.wikipedia.org/wiki/Object-oriented_user_interface">object-oriented user interface (OOUI)</A>.</LI>
- <LI>The user interface should be created 100% automatically from the
- definition of the domain objects. Introspect uses <A href="http://en.wikipedia.org/wiki/Reflection_(computer_science)">reflection</A> instead of code generation (hence the name of the
- <A href="01-The-Introspect-Framework">IntrospectFramework</A>).</LI>
- </UL>
- <H3>Provide a good structure for applications</H3>
- <UL>
- <LI>Enforce <A href="http://en.wikipedia.org/wiki/Separation_of_concerns">separation of
- concerns</A> (see <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>).</LI>
- <LI>Facilitate <A href="http://en.wikipedia.org/wiki/Domain-driven_design">domain driven
- design</A>.</LI>
- <LI>The Introspect Framework should not create a <A href="http://en.wikipedia.org/wiki/Vendor_lock-in">vendor lock-in</A> (not
- that there is such a thing as an Introspect Framework Vendor, since it is
- open source). <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s, <A href="03-The-Service-Layer#service-objects">ServiceObject</A>'s and
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s should have no (or almost no) dependencies
- with the Introspect Framework so that the Introspect Framework could easily
- (within a few hours) be replaced with another dependency injection framework
- (such as <A href="http://en.wikipedia.org/wiki/Spring_Framework">Spring</A>,
- <A href="http://en.wikipedia.org/wiki/Google_Guice">Guice</A> or <A href="http://picocontainer.codehaus.org/">Pico container</A>, etc...) or visa
- versa.</LI>
- <LI>The introspect framework exists of a few basic interfaces like
- <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and <A href="05-The-Provider-Layer#provider-objects">Provider</A>s that can have multiple
- different implementations.</LI>
- </UL>
- <H3>Lightweight</H3>
- <UL>
- <LI>The Introspect framework should only be a few kilobytes in size.</LI>
- </UL>
- <H3>Simple to configure</H3> The Introspect framework has no configuration
- files (see <A href="null">“Code or configuration files”</A> section in Martin Fowlers article for the
- arguments why).<BR>
- <BR>
- There are 3 things that need to be configured:
- <UL>
- <LI>Which implementations of the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> and
- <A href="05-The-Provider-Layer#provider-objects">Provider</A>'s are going to be used by the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>.
- </LI>
- <LI>Which <A href="03-The-Service-Layer#service-objects">ServiceObject</A> classes and <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>
- classes are going to be used by the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>.</LI>
- <LI>The <A href="08-Object-behavior">ObjectBehavior</A> of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s and <A href="03-The-Service-Layer#service-objects">ServiceObject</A>
- 's (how the domain needs to handled by the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>)</LI>
- </UL>
- <P>
- Furthermore the Introspect framework prefers “Configure by Exception”. This
- means that the Introspect framework uses reasonable defaults wherever
- possible. These default values can be overridden by the developer.
- </P>
- <H3>No dependencies with tools</H3>
- <UL>
- <LI>No dependencies with an Integrated Development Environment or build tool.
- </LI>
- </UL>
- 
- 
- <A name="Introspect License"><H2>Introspect License</H2></A> 
-
- Introspect is an <A href="http://en.wikipedia.org/wiki/Open_source">open
- source</A> project under the <A href="http://en.wikipedia.org/wiki/GNU_Lesser_General_Public_License">GNU
- Lesser General Public License</A>. The license can be found <A href="null">here</A>.
- 
- 
- <A name="Architecture of an introspect application"><H2>Architecture of an introspect application</H2></A> 
-
- The Introspect Framework helps you to create a <A href="http://en.wikipedia.org/wiki/Multilayered_architecture">multi layer
- architecture</A> for your application. A multi layer architecture has several
- <A href="http://martinfowler.com/bliki/LayeringPrinciples.html"> design
- principles</A>:
- <UL>
- <LI>Separation of concerns (separate responsibilities within the application
- into different layers).</LI>
- <LI>Low coupling between layers, high cohesion within them.</LI>
- <LI>User interface modules should contain no business logic.</LI>
- <LI>Layers should be testable individual.</LI>
- <LI>Business logic layers contain no user interface and don't refer to user
- interface modules.</LI>
- <LI>No circular references between layers.</LI>
- <LI>Business layer only uses abstractions of technological services.</LI>
- <LI>Lower layers should not depend on upper layers.</LI>
- <LI>Layers should be shy about their internals.</LI>
- <LI>Layers may share infrastructural aspects (eg security)</LI>
- <LI>Inbound external interface modules (eg web service handlers) should not
- contain business logic.</LI>
- </UL>
- <P>
- These multi layer architecture design principles try to prevent <A href="http://en.wikipedia.org/wiki/Spaghetti_code"> spaghetti code</A>, which
- is hard to extend, hard to trouble shoot, hard to test and hard to keep <A href="http://en.wikipedia.org/wiki/Software_bug#Etymology">bug</A> free.<BR>
- </P>
- 
- <P>
- There are many different opinions on the number of layers,
- the names of the layers and what each layer should do (see these <A href="https://www.google.nl/search?q=layered+software+architecture&tbm=isch">examples</A>). The <A href="null">definition of layers</A> from Eric Evans <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven
- Design approach</A> is likely the most commonly used. The most important thing is
- that your multi layered architecture complies with the design principles
- above.
- </P>
- 
- <P>
- The <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A> uses the following layer definition, which
- is pretty close to <A href="https://en.wikipedia.org/wiki/Domain-driven_design">Eric Evans Domain
- Driven Design</A> approach.:
- <UL>
- <LI><A href="06-The-UserInterface-Layer">UserInterfaceLayer</A></LI>
- <LI><A href="03-The-Service-Layer">ServiceLayer</A> (called "application layer" by Eric Evans)</LI>
- <LI><A href="02-The-Domain-Layer">DomainLayer</A></LI>
- <LI><A href="04-The-Infrastructure-Layer">InfrastructureLayer</A></LI>
- <LI><A href="05-The-Provider-Layer">ProviderLayer</A> (extra layer for <A href="https://en.wikipedia.org/wiki/Cross-cutting_concern">cross cutting concerns</A>)</LI>
- </UL>
- </P>
- Each layer is implemented by an <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A><BR>
- <BR>
- 
- <IMG src="IntrospectArchitecture.png"><BR>
- <BR>
- 
- Red objects are provided by the Introspect framework<BR>
- Yellow objects need to be written or included by the developer.
- 
- <A name="Dependency Injection Container"><H2>Dependency Injection Container</H2></A> 
-
- <P>
- The <A href="01-The-Introspect-Framework">IntrospectFramework</A> is a dependency injection framework and
- consists of several <A href="http://en.wikipedia.org/wiki/Dependency_injection">dependency injection
- containers</A>.
- </P>
- <P>
- If you new to Dependency Injection I recommend reading <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</A>'s <A href="http://martinfowler.com/articles/injection.html">article</A> in which
- he explains the basics dependency injection.
- </P>
- <P>
- Each <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> is responsible for:
- <UL>
- <LI>Creating new instances of types that are registered to a
- <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> with the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A>
- .get...Class() or .get...Classes() methods</LI>
- <LI>Linking dependencies (references to other objects) to these new instances
- (using constructor injection)</LI>
- <LI>Caching these new instances, if we only need one instance (like a
- singleton)</LI>
- </UL>
- </P>
- <P>
- The <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A> consists of several layers. Each layer has
- its own <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> that is for managing the objects
- in the same layer:
- <UL>
- <LI><A href="06-The-UserInterface-Layer">UserInterfaceLayer</A>: <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> object is
- managed by a <A>UserInterfaceContainer</A>. The
- <A>UserInterfaceContainer</A> knows the <A>ServiceContainer</A></LI>
- <LI><A href="03-The-Service-Layer">ServiceLayer</A>: <A href="03-The-Service-Layer#service-objects">ServiceObject</A>'s are managed by a
- <A>ServiceContainer</A>. The <A>ServiceContainer</A> knows the
- <A>DomainContainer</A></LI>
- <LI><A href="02-The-Domain-Layer">DomainLayer</A>: <A href="02-The-Domain-Layer#domain-objects">DomainObject</A>'s are managed by a
- <A>DomainContainer</A>. The <A>DomainContainer</A> knows the
- <A>InfrastructureContainer</A></LI>
- <LI><A href="04-The-Infrastructure-Layer">InfrastructureLayer</A>: <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>'s are managed
- by a <A>InfrastructureContainer</A>. The <A>DomainContainer</A> knows the
- <A>ProviderContainer</A></LI>
- <LI><A href="05-The-Provider-Layer">ProviderLayer</A>: <A href="05-The-Provider-Layer#provider-objects">Provider</A> object's are managed by a
- <A>ProviderContainer</A>.</LI>
- </UL>
- </P>
- 
- <H3>Constructor Injection</H3> 
-
- <P>
- The <A href="01-The-Introspect-Framework">IntrospectFramework</A> favors constructor injection (see <A href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</A>'s easy to
- read <A href="null">article</A> for the arguments why).
- </P>
- <P>
- All objects within an <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> can have references to
- (may know) other objects. These reference objects are injected into an object
- as constructor parameter during the creation of the object by the
- <A href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</A> of that specific layer. This constructor
- parameter can than be linked to a private final field, so that it can be used
- throughout the object.
- </P>
- In example:
- 
- 
-```
+<div id="content">
+ <h1 id="TheIntrospectFramework">The Introspect Framework</h1> 
+ <p><a id="Reference_IntrospectFramework"></a> </p>
+ <p> Introspect is a light weight <a href="http://en.wikipedia.org/wiki/Java_(programming_language)">Java</a> <a href="http://en.wikipedia.org/wiki/Application_framework">Application Framework</a>. It provides a framework for writing business like applications for viewing and editing information in forms and tables (not for graphical applications such as games) </p> 
+ <p> With the introspect framework you only need to create domain classes. Introspect provides you the user interface, without writing any user interface code. This means is that the Introspect Framework is ideal for rapid prototyping, rapid development or to learn programming (e.g. at schools to teach: <a href="https://en.wikipedia.org/wiki/Object-oriented_programming">Object Oriented Programming</a> or <a href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven Design</a>). </p> 
+ <p> The Introspect framework provides different user interface implementations that you can use for: </p> 
+ <ul> 
+  <li>The desktop (based on <a href="http://en.wikipedia.org/wiki/Swing_(Java)">Swing</a>)</li> 
+  <li>Mobile devices (based on <a href="http://en.wikipedia.org/wiki/Android_(operating_system)">Android</a>)</li> 
+  <li>The web (based on <a href="http://en.wikipedia.org/wiki/Vaadin">Vaadin</a>)</li> 
+  <li><a href="http://en.wikipedia.org/wiki/Command-line_interface">Command line</a></li> 
+  <li>And others</li> 
+ </ul> 
+ <p></p> 
+ <p> If you want to start coding right now (even if you are a beginner) please go to the <a>IntrospectGettingStarted</a> section. If you want to know more about the Introspect Framework keep reading.... </p> 
+ <h2 id="TheIntrospectFramework_WhyTheIntrospectFrameworkWasDeveloped">Why the Introspect framework was developed</h2> 
+ <p><a id="Reference_IntrospectWhyItWasDeveloped"></a> </p>
+ <p> Almost everyday new libraries, frameworks and tools are being released by the developer community, many of which reinvent the wheel. </p> 
+ <p> This is called the &quot;Yet Another Framework Syndrome&quot; (YAFS), or in more general terms &quot;Not Invented Here&quot; (NIH). While innovation is something we should all welcome, YAFS can lead to confusion and frustration for users because there's a big risk of it introducing more noise than value.<br /> </p> 
+ <p> So why did I develop a new framework while there are so many Java application frameworks out there? </p> 
+ <h3 id="TheIntrospectFramework_WhyTheIntrospectFrameworkWasDeveloped_Reason1BecauseItsFun">Reason 1: Because its fun</h3> Probably the best reason ever! 
+ <h3 id="TheIntrospectFramework_WhyTheIntrospectFrameworkWasDeveloped_Reason2BecauseIWantedToLearn">Reason 2: Because I wanted to learn</h3> The journey of developing yet another framework has thought me more than I could have learned implementing an existing framework. Specifically on how other frameworks solved issues that I run into. 
+ <h3 id="TheIntrospectFramework_WhyTheIntrospectFrameworkWasDeveloped_Reason3BecauseIWantedToDoItDifferent">Reason 3: Because I wanted to do it different</h3> I love the thoughts behind the 
+ <a href="http://nakedobjects.codeplex.com/">Naked Objects Framework</a> (for 
+ <a href="http://en.wikipedia.org/wiki/.NET_Framework">.net</a>) and the 
+ <a href="http://isis.apache.org/">Apache Isis Framework</a> (for 
+ <a href="http://en.wikipedia.org/wiki/Java_(programming_language)">Java</a>). But looking at the Apache Isis Framework, there are several things I wanted to do it different in the 
+ <a href="TODO">IntrospectFramework</a> (good or bad is all open for debate): 
+ <ul> 
+  <li>The <a href="http://en.wikipedia.org/wiki/Business_logic">domain objects</a> and service objects (often repository objects) usually extend a convenience class that contains methods to interact with the Apache Isis framework/ object container. Extending such a class is not mandatory, because you can implement these methods in your objects, but to me this still ignores the principle of &quot;Naked objects&quot; or <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">POJO’s</a> .</li> 
+  <li><a href="http://isis.apache.org/">Apache Isis</a> uses (depends on) <a href="http://en.wikipedia.org/wiki/Apache_Maven">Maven</a>. Maven has its pros (managing dependencies, and standardizing the build process), but is also famous for its cons (difficult to configure, steep learning curve, etc, etc).</li> 
+  <li>I personally dislike the way Apache Isis manages the editing of objects. This is very tightly linked to its <a href="http://en.wikipedia.org/wiki/Persistence_framework">persistence framework</a>. I however believe that objects do not necessarily need to be persisted after its been edited. I prefer a different approach: domain objects can be passed to a method as a method parameter. This method parameter can be edited by a user before a method is executed (depending on how the method is annotated). The domain object/ method parameter may then be handled by a <a href="TODO">InfrastructureObject</a> like a persistence service (or not at all).</li> 
+ </ul> 
+ <h3 id="TheIntrospectFramework_WhyTheIntrospectFrameworkWasDeveloped_Reason4ICouldNotFindWhatINeeded">Reason 4: I could not find what I needed.</h3> I have not found an framework that provides an out of the box User Interface for both desktop, mobile devices, web interface, command line interface, etc. They are probably out there (Naked Objects and Isis coming close) but I haven't found one (or one that I liked). 
+ <p></p> 
+ <h2 id="TheIntrospectFramework_IntrospectCoreValues">Introspect Core Values</h2> 
+ <p><a id="Reference_IntrospectCoreValues"></a> Introspect is designed around the following core values: </p>
+ <h3 id="TheIntrospectFramework_IntrospectCoreValues_BasedOnTheNakedObjectsDesignPattern">Based on the Naked Objects Design Pattern</h3> See the Wiki page on the 
+ <a href="http://en.wikipedia.org/wiki/Naked_objects">Naked Objects Design Pattern</a>: 
+ <ul> 
+  <li>All <a href="http://en.wikipedia.org/wiki/Business_logic">business logic</a> should be encapsulated onto the <a href="http://en.wikipedia.org/wiki/Business_object_(computer_science)">domain objects</a>. This principle is not unique to naked objects: it is just a strong commitment to <a href="http://en.wikipedia.org/wiki/Encapsulation_%28object-oriented_programming%29">encapsulation</a>.</li> 
+  <li>The <a href="http://en.wikipedia.org/wiki/User_interface">user interface</a> should be a direct representation of the domain objects, with all user actions consisting, explicitly, of creating or retrieving domain objects and/or invoking <a href="http://en.wikipedia.org/wiki/Method_(computer_science)">methods</a> on those objects. This principle is also not unique to naked objects: it is just a specific interpretation of an <a href="http://en.wikipedia.org/wiki/Object-oriented_user_interface">object-oriented user interface (OOUI)</a>.</li> 
+  <li>The user interface should be created 100% automatically from the definition of the domain objects. Introspect uses <a href="http://en.wikipedia.org/wiki/Reflection_(computer_science)">reflection</a> instead of code generation (hence the name of the <a href="TODO">IntrospectFramework</a>).</li> 
+ </ul> 
+ <h3 id="TheIntrospectFramework_IntrospectCoreValues_ProvideAGoodStructureForApplications">Provide a good structure for applications</h3> 
+ <ul> 
+  <li>Enforce <a href="http://en.wikipedia.org/wiki/Separation_of_concerns">separation of concerns</a> (see <a href="TODO">IntrospectArchitecture</a>).</li> 
+  <li>Facilitate <a href="http://en.wikipedia.org/wiki/Domain-driven_design">domain driven design</a>.</li> 
+  <li>The Introspect Framework should not create a <a href="http://en.wikipedia.org/wiki/Vendor_lock-in">vendor lock-in</a> (not that there is such a thing as an Introspect Framework Vendor, since it is open source). <a href="TODO">DomainObject</a>'s, <a href="TODO">ServiceObject</a>'s and <a href="TODO">InfrastructureObject</a>'s should have no (or almost no) dependencies with the Introspect Framework so that the Introspect Framework could easily (within a few hours) be replaced with another dependency injection framework (such as <a href="http://en.wikipedia.org/wiki/Spring_Framework">Spring</a>, <a href="http://en.wikipedia.org/wiki/Google_Guice">Guice</a> or <a href="http://picocontainer.codehaus.org/">Pico container</a>, etc...) or visa versa.</li> 
+  <li>The introspect framework exists of a few basic interfaces like <a href="TODO">UserInterfaceController</a> and <a href="TODO">Provider</a>s that can have multiple different implementations.</li> 
+ </ul> 
+ <h3 id="TheIntrospectFramework_IntrospectCoreValues_Lightweight">Lightweight</h3> 
+ <ul> 
+  <li>The Introspect framework should only be a few kilobytes in size.</li> 
+ </ul> 
+ <h3 id="TheIntrospectFramework_IntrospectCoreValues_SimpleToConfigure">Simple to configure</h3> The Introspect framework has no configuration files (see 
+ <a href="http://www.martinfowler.com/articles/injection.html#CodeOrConfigurationFiles">“Code or configuration files”</a> section in Martin Fowlers article for the arguments why).
+ <br /> 
+ <br /> There are 3 things that need to be configured: 
+ <ul> 
+  <li>Which implementations of the <a href="TODO">UserInterfaceController</a> and <a href="TODO">Provider</a>'s are going to be used by the <a href="TODO">IntrospectApplication</a>. </li> 
+  <li>Which <a href="TODO">ServiceObject</a> classes and <a href="TODO">InfrastructureObject</a> classes are going to be used by the <a href="TODO">IntrospectApplication</a>.</li> 
+  <li>The <a href="TODO">ObjectBehavior</a> of <a href="TODO">DomainObject</a>'s and <a href="TODO">ServiceObject</a> 's (how the domain needs to handled by the <a href="TODO">IntrospectApplication</a>)</li> 
+ </ul> 
+ <p> Furthermore the Introspect framework prefers “Configure by Exception”. This means that the Introspect framework uses reasonable defaults wherever possible. These default values can be overridden by the developer. </p> 
+ <p></p> 
+ <h2 id="TheIntrospectFramework_IntrospectLicense">Introspect License</h2> 
+ <p><a id="Reference_IntrospectLicense"></a> Introspect is an <a href="http://en.wikipedia.org/wiki/Open_source">open source</a> project under the <a href="http://en.wikipedia.org/wiki/GNU_Lesser_General_Public_License">GNU Lesser General Public License</a>. The license can be found <a href="https://github.com/ntenhoeve/Introspect-Framework/blob/master/LICENSE">here</a>. </p> 
+ <h2 id="TheIntrospectFramework_ArchitectureOfAnIntrospectApplication">Architecture of an introspect application</h2> 
+ <p><a id="Reference_IntrospectArchitecture"></a> The Introspect Framework helps you to create a <a href="http://en.wikipedia.org/wiki/Multilayered_architecture">multi layer architecture</a> for your application. A multi layer architecture has several <a href="http://martinfowler.com/bliki/LayeringPrinciples.html"> design principles</a>: </p>
+ <ul> 
+  <li>Separation of concerns (separate responsibilities within the application into different layers).</li> 
+  <li>Low coupling between layers, high cohesion within them.</li> 
+  <li>User interface modules should contain no business logic.</li> 
+  <li>Layers should be testable individual.</li> 
+  <li>Business logic layers contain no user interface and don't refer to user interface modules.</li> 
+  <li>No circular references between layers.</li> 
+  <li>Business layer only uses abstractions of technological services.</li> 
+  <li>Lower layers should not depend on upper layers.</li> 
+  <li>Layers should be shy about their internals.</li> 
+  <li>Layers may share infrastructural aspects (eg security)</li> 
+  <li>Inbound external interface modules (eg web service handlers) should not contain business logic.</li> 
+ </ul> 
+ <p> These multi layer architecture design principles try to prevent <a href="http://en.wikipedia.org/wiki/Spaghetti_code"> spaghetti code</a>, which is hard to extend, hard to trouble shoot, hard to test and hard to keep <a href="http://en.wikipedia.org/wiki/Software_bug#Etymology">bug</a> free.<br /> </p> 
+ <p> There are many different opinions on the number of layers, the names of the layers and what each layer should do (see these <a href="https://www.google.nl/search?q=layered+software+architecture&amp;tbm=isch">examples</a>). The <a href="http://www.herrodius.com/blog/wp-content/uploads/2010/03/LayeredArchitecture.png">definition of layers</a> from Eric Evans <a href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven Design approach</a> is likely the most commonly used. The most important thing is that your multi layered architecture complies with the design principles above. </p> 
+ <p> The <a href="TODO">IntrospectArchitecture</a> uses the following layer definition, which is pretty close to <a href="https://en.wikipedia.org/wiki/Domain-driven_design">Eric Evans Domain Driven Design</a> approach.: </p> 
+ <ul> 
+  <li><a href="TODO">UserInterfaceLayer</a></li> 
+  <li><a href="TODO">ServiceLayer</a> (called &quot;application layer&quot; by Eric Evans)</li> 
+  <li><a href="TODO">DomainLayer</a></li> 
+  <li><a href="TODO">InfrastructureLayer</a></li> 
+  <li><a href="TODO">ProviderLayer</a> (extra layer for <a href="https://en.wikipedia.org/wiki/Cross-cutting_concern">cross cutting concerns</a>)</li> 
+ </ul> 
+ <p></p> Each layer is implemented by an 
+ <a href="TODO">DependencyInjectionContainer</a>
+ <br /> 
+ <br /> 
+ <img src="IntrospectArchitecture.png" />
+ <br /> 
+ <br /> Red objects are provided by the Introspect framework
+ <br /> Yellow objects need to be written or included by the developer. 
+ <p></p> 
+ <h2 id="TheIntrospectFramework_DependencyInjectionContainer">Dependency Injection Container</h2> 
+ <p><a id="Reference_DependencyInjectionContainer"></a> </p>
+ <p> The <a href="TODO">IntrospectFramework</a> is a dependency injection framework and consists of several <a href="http://en.wikipedia.org/wiki/Dependency_injection">dependency injection containers</a>. </p> 
+ <p> If you new to Dependency Injection I recommend reading <a href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</a>'s <a href="http://martinfowler.com/articles/injection.html">article</a> in which he explains the basics dependency injection. </p> 
+ <p> Each <a href="TODO">DependencyInjectionContainer</a> is responsible for: </p> 
+ <ul> 
+  <li>Creating new instances of types that are registered to a <a href="TODO">DependencyInjectionContainer</a> with the <a href="TODO">IntrospectApplication</a> .get...Class() or .get...Classes() methods</li> 
+  <li>Linking dependencies (references to other objects) to these new instances (using constructor injection)</li> 
+  <li>Caching these new instances, if we only need one instance (like a singleton)</li> 
+ </ul> 
+ <p></p> 
+ <p> The <a href="TODO">IntrospectArchitecture</a> consists of several layers. Each layer has its own <a href="TODO">DependencyInjectionContainer</a> that is for managing the objects in the same layer: </p> 
+ <ul> 
+  <li><a href="TODO">UserInterfaceLayer</a>: <a href="TODO">UserInterfaceController</a> object is managed by a <a>UserInterfaceContainer</a>. The <a>UserInterfaceContainer</a> knows the <a>ServiceContainer</a></li> 
+  <li><a href="TODO">ServiceLayer</a>: <a href="TODO">ServiceObject</a>'s are managed by a <a>ServiceContainer</a>. The <a>ServiceContainer</a> knows the <a>DomainContainer</a></li> 
+  <li><a href="TODO">DomainLayer</a>: <a href="TODO">DomainObject</a>'s are managed by a <a>DomainContainer</a>. The <a>DomainContainer</a> knows the <a>InfrastructureContainer</a></li> 
+  <li><a href="TODO">InfrastructureLayer</a>: <a href="TODO">InfrastructureObject</a>'s are managed by a <a>InfrastructureContainer</a>. The <a>DomainContainer</a> knows the <a>ProviderContainer</a></li> 
+  <li><a href="TODO">ProviderLayer</a>: <a href="TODO">Provider</a> object's are managed by a <a>ProviderContainer</a>.</li> 
+ </ul> 
+ <p></p> 
+ <h3 id="TheIntrospectFramework_DependencyInjectionContainer_ConstructorInjection">Constructor Injection</h3> 
+ <p><a id="Reference_ConstructionInjection"></a> </p>
+ <p> The <a href="TODO">IntrospectFramework</a> favors constructor injection (see <a href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</a>'s easy to read <a href="http://martinfowler.com/articles/injection.html#ConstructorVersusSetterInjection">article</a> for the arguments why). </p> 
+ <p> All objects within an <a href="TODO">IntrospectApplication</a> can have references to (may know) other objects. These reference objects are injected into an object as constructor parameter during the creation of the object by the <a href="TODO">DependencyInjectionContainer</a> of that specific layer. This constructor parameter can than be linked to a private final field, so that it can be used throughout the object. </p> In example: 
+ <pre>
  public class ProductService {
  
  	private final ProductRepository productRepository;
@@ -289,88 +133,36 @@
  		this.productRepository = productRepository;
  	}
  
- 	public List<Product> findProduct(ProductSearchCritiria searchCritiria) {
+ 	public List&lt;Product&gt; findProduct(ProductSearchCritiria searchCritiria) {
  		return productRepository.findProduct(searchCritiria);
  	}
  
  	// other action methods...
  }
- 
-```
- 
- <P>
- It is good practice to link the constructor parameter (reference object) to a
- <A href="https://en.wikibooks.org/wiki/Java_Programming/Keywords/private">private</A> <A href="https://en.wikipedia.org/wiki/Final_(Java)#Final_variables">final</A>
- field, so that it is <A href="https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)">encapsulated</A> and <A href="https://en.wikipedia.org/wiki/Immutable_object">immutable</A>.
- </P>
- 
- <P>
- If your object needs a lot of references to other objects (too many
- constructor parameters), your object has most likely to many
- responsibilities, which could be solved by splitting up this object.
- </P>
- 
- Note that you can only inject reference object types (use constructor
- parameters types) that are known to the that specific layer:
- <UL>
- <LI>The IntrospectApplication class can be injected in all layers</LI>
- <LI>You can only inject objects of the same layer or lower layers (see
- <A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</A>). The <A href="01-The-Introspect-Framework">IntrospectFramework</A> tries to
- prevent that objects in the lower layer know (have references to) objects in
- the higher layers because this is against several design principles of an
- layered architecture</LI>
- <LI>You can only inject objects that are registered to the
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> by overriding the get...Classes() or
- get...Class() methods.</LI>
- </UL>
- 
- <A name="The Introspect Application"><H2>The Introspect Application</H2></A> 
-
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> is used as initialization parameter for the
- <A>Introspect</A> framework.<BR>
- An Introspect application has several purposes:
- <UL>
- <LI>It provides the name, icon and description of the application (see
- <A href="08-Object-behavior">ObjectBehavior</A>)</LI>
- <LI>It provides the location of the distribution package (jar, war)</LI>
- <LI>It provides the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A> type, needed for the
- application with the
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getUserInterfaceControllerClass()</A> method. Each
- application type (commandline, swing, vaadin) requires different
- implementations of the <A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A></LI>
- <LI>It provides a list of <A href="03-The-Service-Layer#service-objects">ServiceObject</A> types with the
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</A> method.
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A>s basically provide the actionable/menu items</LI>
- <LI>It provides a list of <A href="02-The-Domain-Layer#domain-objects">DomainObject</A> types that need to be created
- using dependency injection, with the
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</A> method.</LI>
- <LI>It provides a list of <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A> types with the
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getInfrastructureClasses()</A> method.
- <A href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</A>s basically communicate to the outside world
- (i.e. data base access objects, email clients, soap clients, etc)</LI>
- <LI>It provides the <A href="05-The-Provider-Layer#provider-objects">Provider</A> types with the
- <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.get...ProviderClass()</A> methods. <A href="05-The-Provider-Layer#provider-objects">Provider</A>
- Objects help with <A href="https://en.wikipedia.org/wiki/Cross-cutting_concern">cross cutting
- concerns</A>. Each application type (commandline, swing, vaadin) requires
- different implementations of the providers</LI>
- </UL>
- <P>
- Each application type (command line, Android, Vaadin, etc..) has its own
- implementation of <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> to help initializing the
- framework. See the type hierarchy of <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> to learn
- which classes can be used and view their java doc to learn how to use them.
- </P>
- 
- <P>
- If you create a new application you will be extending one of these classes.
- You will only need to implement some of the methods mentioned above (at least
- the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</A> method).
- </P>
- 
- An example of a desktop application:
- 
- 
-```
+ </pre> 
+ <p> It is good practice to link the constructor parameter (reference object) to a <a href="https://en.wikibooks.org/wiki/Java_Programming/Keywords/private">private</a> <a href="https://en.wikipedia.org/wiki/Final_(Java)#Final_variables">final</a> field, so that it is <a href="https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)">encapsulated</a> and <a href="https://en.wikipedia.org/wiki/Immutable_object">immutable</a>. </p> 
+ <p> If your object needs a lot of references to other objects (too many constructor parameters), your object has most likely to many responsibilities, which could be solved by splitting up this object. </p> Note that you can only inject reference object types (use constructor parameters types) that are known to the that specific layer: 
+ <ul> 
+  <li>The IntrospectApplication class can be injected in all layers</li> 
+  <li>You can only inject objects of the same layer or lower layers (see <a href="TODO">IntrospectArchitecture</a>). The <a href="TODO">IntrospectFramework</a> tries to prevent that objects in the lower layer know (have references to) objects in the higher layers because this is against several design principles of an layered architecture</li> 
+  <li>You can only inject objects that are registered to the <a href="TODO">IntrospectApplication</a> by overriding the get...Classes() or get...Class() methods.</li> 
+ </ul> 
+ <p></p> 
+ <p></p> 
+ <h2 id="TheIntrospectFramework_TheIntrospectApplication">The Introspect Application</h2> 
+ <p><a id="Reference_IntrospectApplication"></a> <a href="TODO">IntrospectApplication</a> is used as initialization parameter for the <a>Introspect</a> framework.<br /> An Introspect application has several purposes: </p>
+ <ul> 
+  <li>It provides the name, icon and description of the application (see <a href="TODO">ObjectBehavior</a>)</li> 
+  <li>It provides the location of the distribution package (jar, war)</li> 
+  <li>It provides the <a href="TODO">UserInterfaceController</a> type, needed for the application with the <a href="TODO">IntrospectApplication.getUserInterfaceControllerClass()</a> method. Each application type (commandline, swing, vaadin) requires different implementations of the <a href="TODO">UserInterfaceController</a></li> 
+  <li>It provides a list of <a href="TODO">ServiceObject</a> types with the <a href="TODO">IntrospectApplication.getServiceClasses()</a> method. <a href="TODO">ServiceObject</a>s basically provide the actionable/menu items</li> 
+  <li>It provides a list of <a href="TODO">DomainObject</a> types that need to be created using dependency injection, with the <a href="TODO">IntrospectApplication.getDomainClasses()</a> method.</li> 
+  <li>It provides a list of <a href="TODO">InfrastructureObject</a> types with the <a href="TODO">IntrospectApplication.getInfrastructureClasses()</a> method. <a href="TODO">InfrastructureObject</a>s basically communicate to the outside world (i.e. data base access objects, email clients, soap clients, etc)</li> 
+  <li>It provides the <a href="TODO">Provider</a> types with the <a href="TODO">IntrospectApplication.get...ProviderClass()</a> methods. <a href="TODO">Provider</a> Objects help with <a href="https://en.wikipedia.org/wiki/Cross-cutting_concern">cross cutting concerns</a>. Each application type (commandline, swing, vaadin) requires different implementations of the providers</li> 
+ </ul> 
+ <p> Each application type (command line, Android, Vaadin, etc..) has its own implementation of <a href="TODO">IntrospectApplication</a> to help initializing the framework. See the type hierarchy of <a href="TODO">IntrospectApplication</a> to learn which classes can be used and view their java doc to learn how to use them. </p> 
+ <p> If you create a new application you will be extending one of these classes. You will only need to implement some of the methods mentioned above (at least the <a href="TODO">IntrospectApplication.getServiceClasses()</a> method). </p> An example of a desktop application: 
+ <pre>
  public class AcmeWebShop extends IntrospectApplicationForSwing {
  
  	// constructor not displayed
@@ -378,16 +170,16 @@
  	// main method
  
  	@Override
- 	public List<Class<?>> getServiceClasses() {
- 		List<Class<?>> serviceClasses = new ArrayList<Class<?>>();
+ 	public List&lt;Class&lt;?&gt;&gt; getServiceClasses() {
+ 		List&lt;Class&lt;?&gt;&gt; serviceClasses = new ArrayList&lt;Class&lt;?&gt;&gt;();
  		serviceClasses.add(ShoppingCartService.class);
  		serviceClasses.add(ProductService.class);
  		return serviceClasses;
  	}
  
  	@Override
- 	public List<Class<?>> getInfrastructureClasses() {
- 		List<Class<?>> infrastructureClasses = new ArrayList<Class<?>>();
+ 	public List&lt;Class&lt;?&gt;&gt; getInfrastructureClasses() {
+ 		List&lt;Class&lt;?&gt;&gt; infrastructureClasses = new ArrayList&lt;Class&lt;?&gt;&gt;();
  		infrastructureClasses.add(ProductRepository.class);
  		infrastructureClasses.add(EmailClient.class);
  		infrastructureClasses.add(PaymentClient.class);
@@ -395,31 +187,13 @@
  	}
  
  }
- 
-```
- <P>
- For more (detailed) examples see the <A href="09-Getting-Started">IntrospectGettingStarted</A> section.
- </P>
- 
- <A name="Starting a new Introspect Project"><H2>Starting a new Introspect Project</H2></A> 
-
- <P>
- How you create a new Introspect application depends on the type of
- application type that you want to create.
- </P>
- <P>
- First decide on the type of application you want to create. Then look up the
- corresponding paragraph in the <A href="09-Getting-Started">IntrospectGettingStarted</A> section.
- There you will learn how to create a java project that contains an
- application class that extends the <A href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</A> class. This
- class will initialize and start the <A href="01-The-Introspect-Framework">IntrospectFramework</A>. This class
- also contains methods that you need to implement to provide the
- <A href="03-The-Service-Layer#service-objects">ServiceObject</A> classes and <A href="04-The-Infrastructure-Layer">InfrastructureLayer</A> classes that
- are required in the application.
- </P>
- 
- 
- 
-
----
-<A href="Home"><Home></A>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<A href="02-The-Domain-Layer">Next></A>
+ </pre> 
+ <p> For more (detailed) examples see the <a>IntrospectGettingStarted</a> section. </p> 
+ <p></p> 
+ <h2 id="TheIntrospectFramework_StartingANewIntrospectProject">Starting a new Introspect Project</h2> 
+ <p><a id="Reference_IntrospectStartingANewProject"></a> </p>
+ <p> How you create a new Introspect application depends on the type of application type that you want to create. </p> 
+ <p> First decide on the type of application you want to create. Then look up the corresponding paragraph in the <a>IntrospectGettingStarted</a> section. There you will learn how to create a java project that contains an application class that extends the <a href="TODO">IntrospectApplication</a> class. This class will initialize and start the <a href="TODO">IntrospectFramework</a>. This class also contains methods that you need to implement to provide the <a href="TODO">ServiceObject</a> classes and <a href="TODO">InfrastructureLayer</a> classes that are required in the application. </p> 
+ <p></p> 
+ <p></p> 
+</div>
