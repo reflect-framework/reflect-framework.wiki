@@ -1,15 +1,87 @@
-<H1>Contents</H1><H3><A href="01-The-Introspect-Framework">The Introspect Framework</A></H3><UL><LI><A href="01-The-Introspect-Framework#why-the-introspect-framework-was-developed">Why the Introspect framework was developed</A></LI><LI><A href="01-The-Introspect-Framework#introspect-core-values">Introspect Core Values</A></LI><LI><A href="01-The-Introspect-Framework#introspect-license">Introspect License</A></LI><LI><A href="01-The-Introspect-Framework#architecture-of-an-introspect-application">Architecture of an introspect application</A></LI><LI><A href="01-The-Introspect-Framework#dependency-injection-container">Dependency Injection Container</A></LI><LI><A href="01-The-Introspect-Framework#the-introspect-application">The Introspect Application</A></LI><LI><A href="01-The-Introspect-Framework#starting-a-new-introspect-project">Starting a new Introspect Project</A></LI></UL><H3><A href="02-The-Domain-Layer">The Domain Layer</A></H3><UL><LI><A href="02-The-Domain-Layer#domain-objects">Domain Objects</A></LI><LI><A href="02-The-Domain-Layer#properties">Properties</A></LI><LI><A href="02-The-Domain-Layer#action-methods">Action Methods</A></LI></UL><H3><A href="03-The-Service-Layer">The Service Layer</A></H3><UL><LI><A href="03-The-Service-Layer#service-objects">Service Objects</A></LI><LI><A href="03-The-Service-Layer#action-methods">Action Methods</A></LI></UL><H3><A href="04-The-Infrastructure-Layer">The Infrastructure Layer</A></H3><UL><LI><A href="04-The-Infrastructure-Layer#infrastructure-objects">Infrastructure Objects</A></LI></UL><H3><A href="05-The-Provider-Layer">The Provider Layer</A></H3><UL><LI><A href="05-The-Provider-Layer#provider-objects">Provider Objects</A></LI><LI><A href="05-The-Provider-Layer#authorization-provider">Authorization Provider</A></LI><LI><A href="05-The-Provider-Layer#validation-provider">Validation Provider</A></LI><LI><A href="05-The-Provider-Layer#language-provider">Language Provider</A></LI><LI><A href="05-The-Provider-Layer#notification-provider">Notification Provider</A></LI><LI><A href="05-The-Provider-Layer#path-provider">Path Provider</A></LI><LI><A href="05-The-Provider-Layer#reflection-provider">Reflection Provider</A></LI><LI><A href="05-The-Provider-Layer#about-provider">About Provider</A></LI></UL><H3><A href="06-The-UserInterface-Layer">The UserInterface Layer</A></H3><UL><LI><A href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</A></LI></UL><H3><A href="07-Action-Methods">Action Methods</A></H3><UL><LI><A href="07-Action-Methods#action-methods-for-domain-objects">Action Methods for Domain Objects</A></LI><LI><A href="07-Action-Methods#action-methods-for-domain-object-properties">Action Methods for Domain Object Properties</A></LI><LI><A href="07-Action-Methods#action-methods-for-service-objects">Action Methods for Service Objects</A></LI><LI><A href="07-Action-Methods#action-methods-convention">Action Methods Convention</A></LI><LI><A href="07-Action-Methods#action-method-names">Action method names</A></LI><LI><A href="07-Action-Methods#action-method-parameter">Action method parameter</A></LI><LI><A href="07-Action-Methods#action-method-return-value">Action method return value</A></LI><LI><A href="07-Action-Methods#action-execution-modes">Action execution modes</A></LI><LI><A href="07-Action-Methods#action-behavior">Action behavior</A></LI></UL><H3><A href="08-Object-behavior">Object behavior</A></H3><UL><LI><A href="08-Object-behavior#behavioral-annotations">Behavioral Annotations</A></LI><LI><A href="08-Object-behavior#behavioral-methods">Behavioral Methods</A></LI><LI><A href="08-Object-behavior#behavioral-method-convention">Behavioral Method Convention</A></LI><LI><A href="08-Object-behavior#display-name">Display Name</A></LI><LI><A href="08-Object-behavior#description">Description</A></LI><LI><A href="08-Object-behavior#title">Title</A></LI><LI><A href="08-Object-behavior#icon">Icon</A></LI><LI><A href="08-Object-behavior#hidden">Hidden</A></LI><LI><A href="08-Object-behavior#disabled">Disabled</A></LI><LI><A href="08-Object-behavior#order">Order</A></LI><LI><A href="08-Object-behavior#format">Format</A></LI><LI><A href="08-Object-behavior#field-mode">Field Mode</A></LI><LI><A href="08-Object-behavior#execution-mode">Execution Mode</A></LI><LI><A href="08-Object-behavior#parameter-factory">Parameter Factory</A></LI><LI><A href="08-Object-behavior#validation">Validation</A></LI></UL><H3><A href="09-Getting-Started">Getting Started</A></H3><UL><LI><A href="09-Getting-Started#integrated-development-environment(ide)">Integrated Development Environment(IDE)</A></LI><LI><A href="09-Getting-Started#create-your-domain-object's">Create your domain object's</A></LI><LI><A href="09-Getting-Started#creating-your-introspect
--application">Creating your Introspect
- application</A></LI><LI><A href="09-Getting-Started#create-a
--command-line-application">Create a
- command line application</A></LI><LI><A href="09-Getting-Started#create-a-desktop
--application">Create a desktop
- application</A></LI><LI><A href="09-Getting-Started#create-a-mobile-application">Create a mobile application</A></LI><LI><A href="09-Getting-Started#create-a-web-application">Create a web application</A></LI><LI><A href="09-Getting-Started#create-a-soap-application">Create a soap application</A></LI><LI><A href="09-Getting-Started#create-a-restfull
--xml-application">Create a restfull
- XML application</A></LI><LI><A href="09-Getting-Started#create-multiple-application
--types-with-the-same-domain-model">Create multiple application
- types with the same domain model</A></LI><LI><A href="09-Getting-Started#create-a-junit
--application">Create a JUnit
- application</A></LI><LI><A href="09-Getting-Started#icons">Icons</A></LI><LI><A href="09-Getting-Started#language">Language</A></LI><LI><A href="09-Getting-Started#validation">Validation</A></LI><LI><A href="09-Getting-Started#authorization">Authorization</A></LI></UL><H3><A href="10-Demo's">Demo's</A></H3><UL></UL><H3><A href="11-Downloads">Downloads</A></H3><UL></UL><H3><A href="12-Documentation">Documentation</A></H3><UL></UL><H3><A href="13-Development">Development</A></H3><UL></UL>
-
- 
+<h3 href="TODO">The Introspect Framework
+ <ul>
+  <li href="TODO">Why the Introspect framework was developed</li>
+  <li href="TODO">Introspect Core Values</li>
+  <li href="TODO">Introspect License</li>
+  <li href="TODO">Architecture of an introspect application</li>
+  <li href="TODO">Dependency Injection Container</li>
+  <li href="TODO">The Introspect Application</li>
+  <li href="TODO">Starting a new Introspect Project</li>
+ </ul></h3>
+<h3 href="TODO">The Domain Layer
+ <ul>
+  <li href="TODO">Domain Objects</li>
+  <li href="TODO">Properties</li>
+  <li href="TODO">Action Methods</li>
+ </ul></h3>
+<h3 href="TODO">The Service Layer
+ <ul>
+  <li href="TODO">Service Objects</li>
+  <li href="TODO">Action Methods</li>
+ </ul></h3>
+<h3 href="TODO">The Infrastructure Layer
+ <ul>
+  <li href="TODO">Infrastructure Objects</li>
+ </ul></h3>
+<h3 href="TODO">The Provider Layer
+ <ul>
+  <li href="TODO">Provider Objects</li>
+  <li href="TODO">Authorization Provider</li>
+  <li href="TODO">Validation Provider</li>
+  <li href="TODO">Language Provider</li>
+  <li href="TODO">Notification Provider</li>
+  <li href="TODO">Path Provider</li>
+  <li href="TODO">Reflection Provider</li>
+  <li href="TODO">About Provider</li>
+ </ul></h3>
+<h3 href="TODO">The UserInterface Layer
+ <ul>
+  <li href="TODO">UserInterfaceController</li>
+ </ul></h3>
+<h3 href="TODO">Action Methods
+ <ul>
+  <li href="TODO">Action Methods for Domain Objects</li>
+  <li href="TODO">Action Methods for Domain Object Properties</li>
+  <li href="TODO">Action Methods for Service Objects</li>
+  <li href="TODO">Action Methods Convention</li>
+  <li href="TODO">Action method names</li>
+  <li href="TODO">Action method parameter</li>
+  <li href="TODO">Action method return value</li>
+  <li href="TODO">Action execution modes</li>
+  <li href="TODO">Action behavior</li>
+ </ul></h3>
+<h3 href="TODO">Object behavior
+ <ul>
+  <li href="TODO">Display Name</li>
+  <li href="TODO">Description</li>
+  <li href="TODO">Title</li>
+  <li href="TODO">Icon</li>
+  <li href="TODO">Hidden</li>
+  <li href="TODO">Disabled</li>
+  <li href="TODO">Order</li>
+  <li href="TODO">Format</li>
+  <li href="TODO">Field Mode</li>
+  <li href="TODO">Execution Mode</li>
+  <li href="TODO">Parameter Factory</li>
+  <li href="TODO">Validation</li>
+ </ul></h3>
+<h3 href="TODO">Introspect Application Projects
+ <ul>
+  <li href="TODO">Introspect for CommandLine</li>
+  <li href="TODO">Introspect for Swing</li>
+  <li href="TODO">Introspect for JUnit</li>
+ </ul></h3>
+<h3 href="TODO">Introspect Provider Projects
+ <ul>
+  <li href="TODO">IntrospectProviderTomcatAuthorization</li>
+ </ul></h3>
+<h3 href="TODO">Introspect Infrastructure Projects
+ <ul>
+  <li href="TODO">TODO</li>
+ </ul></h3>
+<h3 href="TODO">Downloads
+ <ul></ul></h3>
+<h3 href="TODO">Documentation
+ <ul></ul></h3>
+<h3 href="TODO">Development
+ <ul></ul></h3>
