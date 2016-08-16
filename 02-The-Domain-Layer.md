@@ -32,6 +32,26 @@
   <li>Domain object as a row in a table:<br /> <img src="ObjectAsTable.png" /></li> 
  </ul> 
  <p></p> 
+ <h3 id="TheDomainLayer_DomainObjects_Construction">Construction</h3> 
+ <p> The principle of “naked objects” is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a domain object. In other words: a domain class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
+ <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s can be created by different objects e.g.: 
+ <ul> 
+  <li>By a <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a> such as customerService.createNewCustomer() </li> 
+  <li>By a <a href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</a> such as shoppingCart.lineItemCreate(LineItem lineItem)</li> 
+  <li>By a <a>DomainContainer</a> such as domainContainer.getObject(Customer.class)</li> 
+  <li>By a <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> method such as orderRepository.allOpenOrders() or shoppingCartFactory.createForCustomer(Customer customer).</li> 
+ </ul> 
+ <br /> There are 2 ways to create new 
+ <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s: 
+ <ul> 
+  <li>Creating a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> with the new keyword:<br /> In example: Order order=new OrderLine()</li> 
+  <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> to have references to other objects (being other <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s or <a href="05-The-Provider-Layer#provider-objects">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a>DomainContainer</a> with Customer customer=(Customer) domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s using dependency injection you need to:</li> 
+  <ul> 
+   <li>Add the reference object as a parameter in the constructor and link it to a private field, so that it can be used throughout the class.</li> 
+   <li>Make sure that the referenced object type is known by the <a href="01-The-Introspect-Framework">IntrospectFramework</a>: Its class must be returned by the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</a> method.</li> 
+   <li>The object that creates the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> needs to have a reference to the <a>DomainContainer</a> as a constructor parameter, so that that the <a>DomainContainer.get(Class)</a> method can be called to get or create the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> with the required dependencies injected by the <a href="01-The-Introspect-Framework">IntrospectFramework</a></li> 
+  </ul> 
+ </ul> 
  <h3 id="TheDomainLayer_DomainObjects_DomainObjectMembers">Domain object members</h3> 
  <p> Domain objects contain: </p> 
  <ul> 
@@ -119,27 +139,7 @@
  <a href="08-Object-behavior">ObjectBehavior</a>. 
  <p></p> 
  <h2 id="TheDomainLayer_ActionMethods">Action Methods</h2> 
- <p> Domain objects can contain action methods (see <a href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</a> section) </p> 
- <h3 id="TheDomainLayer_ActionMethods_Construction">Construction</h3> 
- <p> The principle of “naked objects” is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a domain object. In other words: a domain class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
- <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s can be created by different objects e.g.: 
- <ul> 
-  <li>By a <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a> such as customerService.createNewCustomer() </li> 
-  <li>By a <a href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</a> such as shoppingCart.lineItemCreate(LineItem lineItem)</li> 
-  <li>By a <a>DomainContainer</a> such as domainContainer.getObject(Customer.class)</li> 
-  <li>By a <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> method such as orderRepository.allOpenOrders() or shoppingCartFactory.createForCustomer(Customer customer).</li> 
- </ul> 
- <br /> There are 2 ways to create new 
- <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s: 
- <ul> 
-  <li>Creating a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> with the new keyword:<br /> In example: Order order=new OrderLine()</li> 
-  <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> to have references to other objects (being other <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s or <a href="05-The-Provider-Layer#provider-objects">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a>DomainContainer</a> with Customer customer=(Customer) domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s using dependency injection you need to:</li> 
-  <ul> 
-   <li>Add the reference object as a parameter in the constructor and link it to a private field, so that it can be used throughout the class.</li> 
-   <li>Make sure that the referenced object type is known by the <a href="01-The-Introspect-Framework">IntrospectFramework</a>: Its class must be returned by the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</a> method.</li> 
-   <li>The object that creates the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> needs to have a reference to the <a>DomainContainer</a> as a constructor parameter, so that that the <a>DomainContainer.get(Class)</a> method can be called to get or create the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> with the required dependencies injected by the <a href="01-The-Introspect-Framework">IntrospectFramework</a></li> 
-  </ul> 
- </ul> 
+ <p> Domain objects can contain action methods (see <a href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</a> section) </p> * 
  <p></p> 
  <p></p> 
 </div>
