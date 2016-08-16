@@ -2,11 +2,11 @@
  <h1 id="TheIntrospectFramework">The Introspect Framework</h1> 
  <p><a id="Reference_IntrospectFramework"></a> </p>
  <p> Introspect is a light weight <a href="http://en.wikipedia.org/wiki/Java_(programming_language)">Java</a> <a href="http://en.wikipedia.org/wiki/Application_framework">Application Framework</a>. It provides a framework for writing business like applications for viewing and editing information in forms and tables (not for graphical applications such as games) </p> 
- <p> With the introspect framework you only need to create domain classes. Introspect provides you the user interface, without writing any user interface code. This means is that the Introspect Framework is ideal for rapid prototyping, rapid development or to learn programming (e.g. at schools to teach: <a href="https://en.wikipedia.org/wiki/Object-oriented_programming">Object Oriented Programming</a> or <a href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven Design</a>). </p> 
+ <p> With the introspect framework you only need to create domain classes. Introspect provides you the user interface, without writing any user interface code. This means that the Introspect Framework is ideal for rapid prototyping, rapid development or to learn programming (e.g. to teach: <a href="https://en.wikipedia.org/wiki/Object-oriented_programming">Object Oriented Programming</a> or <a href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven Design</a>). </p> 
  <p> The Introspect framework provides different user interface implementations that you can use for: </p> 
  <ul> 
   <li>The desktop (based on <a href="http://en.wikipedia.org/wiki/Swing_(Java)">Swing</a>)</li> 
-  <li>Mobile devices (based on <a href="http://en.wikipedia.org/wiki/Android_(operating_system)">Android</a>)</li> 
+  <li>Mobile devices (based on <a href="http://en.wikipedia.org/wiki/Android_(operating_system)">Android</a> )</li> 
   <li>The web (based on <a href="http://en.wikipedia.org/wiki/Vaadin">Vaadin</a>)</li> 
   <li><a href="http://en.wikipedia.org/wiki/Command-line_interface">Command line</a></li> 
   <li>And others</li> 

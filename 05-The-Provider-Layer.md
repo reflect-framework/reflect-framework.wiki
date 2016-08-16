@@ -12,7 +12,7 @@
   <li>Validation (see <a href="05-The-Provider-Layer#validation-provider">ValidationProvider</a>)</li> 
   <li>Multi language (see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>)</li> 
   <li>Notifications (see <a href="05-The-Provider-Layer#notification-provider">NotificationProvider</a>)</li> 
-  <li>File path information (see <a href="05-The-Provider-Layer#path-provider">PathProvider</a>)</li> 
+  <li>File path information (see <a href="05-The-Provider-Layer#url-providers">UrlProvider</a>)</li> 
   <li>Object meta information (see <a href="05-The-Provider-Layer#reflection-provider">ReflectionProvider</a>)</li> 
   <li>Version information (see <a href="05-The-Provider-Layer#about-provider">AboutProvider</a>)</li> 
  </ul> 
@@ -138,19 +138,6 @@
  </ul> 
  <p></p> 
  <p></p> 
- <h2 id="TheProviderLayer_PathProvider">Path Provider</h2> 
- <p> </p>
- <p><a id="Reference_PathProvider"></a> </p>
- <p> The PathProvider provides the locations of files that are needed within an IntrospectApplication. </p> 
- <p> The actual file location depends on the type of introspectApplication used. </p> 
- <ul> 
-  <li>TODO explain interface</li> 
-  <li>TODO explain the different file locations for swing, android, vaadin</li> 
- </ul> The 
- <a href="05-The-Provider-Layer#path-provider">PathProvider</a> is used by the user interfaceController and can also be used in other objects: TODO Code example file path to database in 
- <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> 
- <p> You can provide your own implementation of the <a href="05-The-Provider-Layer#path-provider">PathProvider</a>. You can register your customizer <a href="05-The-Provider-Layer#path-provider">PathProvider</a> implementation by overriding the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getPathProviderClass()</a> method. </p> 
- <p></p> 
  <p></p> 
  <h2 id="TheProviderLayer_ReflectionProvider">Reflection Provider</h2> 
  <p> </p>
@@ -167,6 +154,10 @@
  </ul> This about information can be displayed on a graphical user interface. 
  <p></p> 
  <p></p> 
+ <h2 id="TheProviderLayer_URLProviders">URL Providers</h2> 
+ <p> </p>
+ <p><a id="Reference_UrlProvider"></a> <a>ReflectUrl</a>'s needs to have a <a href="05-The-Provider-Layer#url-providers">UrlProvider</a> that need to be registered with the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getUrlProviderClasses()</a> so that they can be registered with <a>URL.setURLStreamHandlerFactory()</a> (See <a>ReflectUrlStreamHandlerFactory</a>). TODO look at a maybe nicer solution: http://stackoverflow.com/questions/15195890/nio2-how-to-generically-map-a-uri-to-a-path </p> 
+ <p></p>
  <p></p> 
  <p></p> 
 </div>

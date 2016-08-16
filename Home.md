@@ -30,9 +30,9 @@
  <li><a href="05-The-Provider-Layer#validation-provider">Validation Provider</a></li>
  <li><a href="05-The-Provider-Layer#language-provider">Language Provider</a></li>
  <li><a href="05-The-Provider-Layer#notification-provider">Notification Provider</a></li>
- <li><a href="05-The-Provider-Layer#path-provider">Path Provider</a></li>
  <li><a href="05-The-Provider-Layer#reflection-provider">Reflection Provider</a></li>
  <li><a href="05-The-Provider-Layer#about-provider">About Provider</a></li>
+ <li><a href="05-The-Provider-Layer#url-providers">URL Providers</a></li>
 </ul>
 <h3><a href="06-The-UserInterface-Layer">The UserInterface Layer</a></h3>
 <ul>

@@ -30,11 +30,13 @@
   <li><a href="https://en.wikipedia.org/wiki/Logfile">Logging</a>:<br /> class names end with 'Logger'</li> 
  </ul> 
  <p></p> 
+ <h3 id="TheInfrastructureLayer_InfrastructureObjects_InfrastructureObjectPresentation">Infrastructure Object Presentation</h3> 
+ <p> The methods of infrastructure object are unknown to the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> and are not displayed on the <a href="https://en.wikipedia.org/wiki/User_interface">User Interface</a>. </p>
  <h3 id="TheInfrastructureLayer_InfrastructureObjects_Construction">Construction</h3> 
  <p> The principle of “naked objects” is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>. In other words: a <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
  <p> You can: </p> 
  <ul> 
-  <li> write new <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s.</li> 
+  <li>write new <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s.</li> 
   <li>reuse <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s from existing projects</li> 
   <li>use or extend one of the <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s of one of the <a>Introspect</a>Infrastructure projects. Open the type hierarchy of the <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>, to see all these convenience classes</li> 
   <li>or use or extend <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s from other (open source) projects</li> 
@@ -42,8 +44,6 @@
  <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s can have references to other objects. These objects are injected into the InfrastructureObjects (see the 
  <a href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</a> section.) 
  <p></p> 
- <h3 id="TheInfrastructureLayer_InfrastructureObjects_InfrastructureObjectPresentation">Infrastructure Object Presentation</h3> 
- <p> The methods of infrastructure object are unknown to the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> and are not displayed on the <a href="https://en.wikipedia.org/wiki/User_interface">User Interface</a>. </p>
  <p></p> 
  <p></p> 
 </div>

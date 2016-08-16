@@ -53,7 +53,7 @@
   <li>The plural form of the default displayName of a ServiceObject is incorrect</li> 
  </ul> 
  <p> In these cases you can use the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> annotation before the class keyword, before the getter method of a property or before the ActionMethod. </p> TODO EXAMPLE ACMEWebShop 
- <p> Note that the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> annotation is intended for the English language only. Use the Description default if you want to use multiple languages </p> 
+ <p> Note that the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> annotation is intended for the English language only. Use the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> default if you want to use multiple languages. </p> 
  <p></p> 
  <p></p> 
  <p></p> 
@@ -224,7 +224,7 @@
  <ul> 
   <li><a href="08-Object-behavior#execution-mode">ExecutionModeType.EXECUTE_METHOD_DIRECTLY</a> : executes the method directly without user intervention</li> 
   <li><a href="08-Object-behavior#execution-mode">ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</a>: the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> opens a confirmation dialog. The method is executed after the user activates the confirmation button. The method is NOT executed when the user cancels the confirmation dialog.</li> 
-  <li> <a href="08-Object-behavior#execution-mode">ExecutionModeType.EDIT_PARAMETER_THAN_EXECUTE_METHOD_OR_CANCEL</a>: the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> opens a form on a new tab, so that the user can modify (edit) the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>. The method is executed with the edited <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> as the method parameter, when the user clicks the confirmation button on the button bar. The method is NOT executed when the user clicks on cancel in the bottom bar.</li> 
+  <li> <a href="08-Object-behavior#execution-mode">ExecutionModeType.EDIT_PARAMETER_THEN_EXECUTE_METHOD_OR_CANCEL</a>: the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> opens a form on a new tab, so that the user can modify (edit) the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>. The method is executed with the edited <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> as the method parameter, when the user clicks the confirmation button on the button bar. The method is NOT executed when the user clicks on cancel in the bottom bar.</li> 
  </ul> 
  <p></p> 
  <p></p> 

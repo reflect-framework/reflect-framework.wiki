@@ -13,7 +13,7 @@
  <p><a id="Reference_ServiceObject"></a> </p>
  <p> The word 'service' implies: </p> 
  <ul> 
-  <li> There is a client that needs to be served. For the IntrospectFramework this is the user, trough the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a></li> 
+  <li>There is a client that needs to be served. For the IntrospectFramework this is the user, trough the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a></li> 
   <li>There are activities\ operations. For the IntrospectFramework these are defined as <a href="07-Action-Methods">ActionMethod</a>'s</li> 
   <li>An activity\ operation is done with other things. For the IntrospectFramework these operations are done with or on <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> s trough <a href="07-Action-Methods">ActionMethod</a> parameters and return values</li> 
  </ul> 
@@ -21,8 +21,8 @@
  <a href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven Design</a>, that a good 
  <a href="03-The-Service-Layer#service-objects">ServiceObject</a> has three characteristics: 
  <ul> 
-  <li> The operation relates to a domain concept that is not a natural part of a <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> (Entities or Value Objects).</li> 
-  <li>The interface is defined in terms of other elements of the domain model.</li> 
+  <li>The operation relates to a domain concept that is not a natural part of a <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> (Entities or Value Objects).</li> 
+  <li>The interface is defined in terms of other elements of the domain model. </li> 
   <li>The operation is state-less</li> 
  </ul> These characteristics are discussed in more detail in the following paragraphs. 
  <h3 id="TheServiceLayer_ServiceObjects_ServiceObjectsOperationsRelatesToADomainConceptThatIsNotANaturalPartOfADomainObject">Service objects operations relates to a domain concept that is not a natural part of a DomainObject</h3> 
@@ -45,9 +45,19 @@
  <p></p> 
  <h3 id="TheServiceLayer_ServiceObjects_Naming">Naming</h3> 
  <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s are normally named after the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s that they service and have the suffix 'Service' (e.g. CustomerService, OrderService, etc). </p> 
- <h3 id="TheServiceLayer_ServiceObjects_Construction">Construction</h3> 
+ <h3 id="TheServiceLayer_ServiceObjects_ServiceObjectMembers">Service object members</h3> 
+ <p> Service objects contain: </p> 
+ <ul> 
+  <li><a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>s: that define user actions</li> 
+  <li>Methods: that define <a href="08-Object-behavior">ObjectBehavior</a></li> 
+  <li>Annotations: that define <a href="08-Object-behavior">ObjectBehavior</a></li> 
+ </ul> These members are discussed in more detail in the following paragraphs. 
+ <p></p> 
+ <h2 id="TheServiceLayer_ActionMethods">Action Methods</h2> 
+ <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s are all about <a href="07-Action-Methods">ActionMethod</a>s that represent the main menu items (see section <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>) </p> 
+ <h3 id="TheServiceLayer_ActionMethods_Construction">Construction</h3> 
  <p> The principle of “naked objects” is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a <a href="03-The-Service-Layer#service-objects">ServiceObject</a>. In other words: a service class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
- <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s are instiantated by the <a href="01-The-Introspect-Framework">IntrospectFramework</a>, and therefore need to be registered to the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</a> method. </p> In example: 
+ <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s are instantiated by the <a href="01-The-Introspect-Framework">IntrospectFramework</a>, and therefore need to be registered to the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</a> method. </p> In example: 
  <pre>
  public class WebShop extends IntrospectApplicationFor... {
  	@Override
@@ -64,16 +74,6 @@
   
   </class<?></pre> 
  <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s can have references to other objects. These objects are injected into the ServiceObject (see the <a href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</a> section) </p> 
- <h3 id="TheServiceLayer_ServiceObjects_ServiceObjectMembers">Service object members</h3> 
- <p> Service objects contain: </p> 
- <ul> 
-  <li><a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>s: that define user actions</li> 
-  <li>Methods: that define <a href="08-Object-behavior">ObjectBehavior</a></li> 
-  <li>Annotations: that define <a href="08-Object-behavior">ObjectBehavior</a></li> 
- </ul> These members are discussed in more detail in the following paragraphs. 
- <p></p> 
- <h2 id="TheServiceLayer_ActionMethods">Action Methods</h2> 
- <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s are all about <a href="07-Action-Methods">ActionMethod</a>s that represent the main menu items (see section <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>) </p> 
  <p></p> 
  <p></p> 
 </div>
