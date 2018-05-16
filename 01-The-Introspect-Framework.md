@@ -13,7 +13,7 @@
   <li>And possible others in the future</li> 
  </ul> 
  <p></p> 
- <p> If you want to start coding right now (even if you are a beginner) please go to the <a>IntrospectGettingStarted</a> section. If you want to know more about the Introspect Framework keep reading.... </p> 
+ <p> If you want to start coding right now (even if you are a beginner) please go to the <a href="09-Introspect-Application-Projects">IntrospectApplicationProjects</a> section. If you want to know more about the Introspect Framework keep reading.... </p> 
  <h2 id="TheIntrospectFramework_WhyTheIntrospectFrameworkWasDeveloped">Why the Introspect framework was developed</h2> 
  <p><a id="Reference_IntrospectWhyItWasDeveloped"></a> </p>
  <p> Almost everyday new libraries, frameworks and tools are being released by the developer community, many of which reinvent the wheel. </p> 
@@ -80,7 +80,7 @@
  
  }
  </pre> 
- <p> For more (detailed) examples see the <a>IntrospectGettingStarted</a> section. </p> 
+ <p> For more (detailed) examples see the <a href="09-Introspect-Application-Projects">IntrospectApplicationProjects</a> section. </p> 
  <p></p> 
  <h2 id="TheIntrospectFramework_StartingANewIntrospectProject">Starting a new Introspect Project</h2> 
  <p></p> 
