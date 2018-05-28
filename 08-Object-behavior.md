@@ -319,9 +319,11 @@
  <p></p> 
  <p></p> 
  <p></p> 
- <h2 id="ObjectBehavior_ServiceObjectChildren">Service Object Children</h2>
- <h2 id="ObjectBehavior_ServiceObjectsCanBeNestedSoThatTheyCanBeDisplayedAsATreeViewInTheMainMenu"> <p> </p><p><a id="Reference_ServiceObjectChildrenModel"></a> </p><p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s can be nested so that they can be displayed as a <a href="https://en.wikipedia.org/wiki/Tree_view">tree view</a> in the <a href="07-Action-Methods#main-menu">MainMenu</a>. </p> </h2>
- <h3 id="ObjectBehavior_ServiceObjectsCanBeNestedSoThatTheyCanBeDisplayedAsATreeViewInTheMainMenu_ServiceObjectChildrenAnnotation">ServiceObjectChildren annotation</h3> 
+ <h2 id="ObjectBehavior_ServiceObjectChildren">Service Object Children</h2> 
+ <p> </p>
+ <p><a id="Reference_ServiceObjectChildrenModel"></a> </p>
+ <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s can be nested so that they can be displayed as a <a href="https://en.wikipedia.org/wiki/Tree_view">tree view</a> in the <a href="07-Action-Methods#main-menu">MainMenu</a>. </p> 
+ <h3 id="ObjectBehavior_ServiceObjectChildren_ServiceObjectChildrenAnnotation">ServiceObjectChildren annotation</h3> 
  <p> {@insert: ServiceObjectChildren} </p> 
  <p></p> 
  <p></p> 

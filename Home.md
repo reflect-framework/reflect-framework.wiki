@@ -65,7 +65,6 @@
  <li><a href="08-Object-behavior#parameter-factory">Parameter Factory</a></li>
  <li><a href="08-Object-behavior#validation">Validation</a></li>
  <li><a href="08-Object-behavior#service-object-children">Service Object Children</a></li>
- <li><a href="08-Object-behavior#&lt;p&gt;-&lt;/p&gt;&lt;p&gt;&lt;a-id=&quot;reference_serviceobjectchildrenmodel&quot;&gt;&lt;/a&gt;-&lt;/p&gt;&lt;p&gt;-&lt;a-href=&quot;reference_serviceobject&quot;&gt;serviceobject&lt;/a&gt;s-can-be-nested-so-that-they-can-be-displayed-as-a-&lt;a-href=&quot;https://en.wikipedia.org/wiki/tree_view&quot;&gt;tree-view&lt;/a&gt;-in-the-&lt;a-href=&quot;reference_mainmenu&quot;&gt;mainmenu&lt;/a&gt;.-&lt;/p&gt;"><p> </p><p><a id="Reference_ServiceObjectChildrenModel"></a> </p><p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s can be nested so that they can be displayed as a <a href="https://en.wikipedia.org/wiki/Tree_view">tree view</a> in the <a href="07-Action-Methods#main-menu">MainMenu</a>. </p></a></li>
 </ul>
 <h3><a href="09-Introspect-Application-Projects">Introspect Application Projects</a></h3>
 <ul>
