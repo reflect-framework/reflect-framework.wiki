@@ -6,6 +6,6 @@
  <p> U can use an <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> in a <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> or <a href="03-The-Service-Layer#service-objects">ServiceObject</a> by adding the <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> as a parameter of the constructor and linking it to a private final field. </p> 
  <p> The following sections will describe the optional <a href="11-Introspect-Infrastructure-Projects">IntrospectInfrastructureProjects</a> that come with the <a href="01-The-Introspect-Framework">IntrospectFramework</a>. </p>
  <h2 id="IntrospectInfrastructureProjects_TODO">TODO</h2> 
- <p> {@include ...} </p> 
+ <p> TODO </p> 
  <p></p> 
 </div>

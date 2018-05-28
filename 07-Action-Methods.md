@@ -58,7 +58,7 @@
   <li>The method is NOT static</li> 
  </ul> 
  <h2 id="ActionMethods_ActionMethodNames">Action method names</h2> 
- <p> The name of an <a href="07-Action-Methods">ActionMethod</a> should describe the action and match the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous Language</a> (in terms understood by both users and developers). Keep in mind that the goal of a user is almost never to create, update or delete objects. Method names like: createPerson, updatePerson and removePerson should therefore be avoided where possible. Method names like registerNewBirth, registerMarriage, registerPersonDeceased would be better names. </p> 
+ <p> The name of an <a href="07-Action-Methods">ActionMethod</a> should describe the action and match the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous Language</a> (in terms understood by both users and developers). Keep in mind that the goal of a user is almost never to create, update or delete objects. Method names like: createPerson(Person person), updatePerson(Person person) and removePerson(Person person) should therefore be avoided where possible. Method names like addNewBorn(BirthCirtificate birthCirtificate), addMarriage(Marriage marriage), deceased(DeathCertificate deathCertificate) would be better method names. </p> 
  <h2 id="ActionMethods_ActionMethodParameter">Action method parameter</h2> 
  <p> An action method either has no parameter or a single <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> as a parameter. If not, the Introspect Framework will not recognize a method as an <a href="07-Action-Methods">ActionMethod</a>. </p> 
  <h2 id="ActionMethods_ActionMethodReturnValue">Action method return value</h2> 

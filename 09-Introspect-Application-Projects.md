@@ -3,10 +3,72 @@
  <p><a id="Reference_IntrospectApplicationProjects"></a> </p>
  <p> There are different implementations of the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a> class, to support different type of applications (e.g. for the command line, desktop, mobile, web environments). This chapter will explain the different <a href="10-Introspect-Provider-Projects">IntrospectProviderProjects</a> that come with the <a href="01-The-Introspect-Framework">IntrospectFramework</a>. If needed you can of course free to write your implementation of the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a>. </p> 
  <h2 id="IntrospectApplicationProjects_IntrospectForJUnit">Introspect for JUnit</h2> 
- <p> {@include IntrospectApplicationForJUnit} </p> 
+ <p> </p>
+ <p><a id="Reference_IntrospectApplicationForJUnit"></a> The <a href="09-Introspect-Application-Projects#introspect-for-junit">IntrospectApplicationForJUnit</a> is created to be used for <a href="http://en.wikipedia.org/wiki/JUnit">JUnit tests</a>. Its big advantage over using one of the other <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a> implementations in a JUnit test is that the <a href="09-Introspect-Application-Projects#introspect-for-junit">IntrospectApplicationForJUnit</a>: </p>
+ <ul> 
+  <li>Does not have a <a href="06-The-UserInterface-Layer">UserInterfaceLayer</a>, because it is not needed for testing. None of the <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>'s <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>, <a href="05-The-Provider-Layer#provider-objects">Provider</a> Objects that you create or maintain do know the User Interface (see <a href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</a>). We do not need to test the <a>Introspect</a> <a href="06-The-UserInterface-Layer">UserInterfaceLayer</a> if we assume it works as it should.</li> 
+  <li>You only need to register the classes that need testing. You register classes by overriding the get...Class or get...Classes methods in the <a href="09-Introspect-Application-Projects#introspect-for-junit">IntrospectApplicationForJUnit</a> class</li> 
+ </ul> 
+ <p> If you are new to JUnit test I recommend to watch one of the many instruction video's on the Internet. Your IDE most likely supports you with implementing and running JUnit tests (and if not you can probably download a plug-in for it) </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJUnit_HowToDownloadAIntrospectForJUnitDemoProject">How to download a IntrospectForJUnit demo project</h3> 
+ <p> TODO </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJUnit_HowToCreateANewIntrospectForJUnitProject">How to create a new IntrospectForJUnit project</h3> 
+ <p> TODO </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJUnit_ExampleOfATestingAServiceObjectAndInfrastructureMockUpObjectInAJUnitTestCase">Example of a testing a ServiceObject and InfrastructureMockUpObject in a JUnit test case</h3> 
+ <pre>
+ public class ProductServiceTest {
+ 
+ 	private ProductService productService;
+ 
+ 	@Before
+ 	public void setUp() throws Exception {
+ 		DependencyInjectionContainer container = new IntrospectApplicationForJUnit()
+ 				.addServiceClass(ProductService.class)
+ 				.addInfrastructureClass(ProductRepositoryMockup.class)
+              .createContainer();
+ 		productService = container.get(ProductService.class);
+ 	}
+ 
+ 	@Test
+ 	public void bestSellingProductsTest() {
+ 		List&lt;Product&gt; products = productService.bestSellingProducts();
+ 		// assert method calls ...
+ 	}
+ 
+ 	// other test methods ...
+ }
+ 
+ </pre> 
+ <p></p> 
+ <p></p> 
  <h2 id="IntrospectApplicationProjects_IntrospectForCommandLine">Introspect for CommandLine</h2> 
- <p> {@include IntrospectApplicationForCommandLine} </p> 
+ <p> </p>
+ <p><a id="Reference_IntrospectApplicationForCommandLine"></a> TODO </p>
+ <h3 id="IntrospectApplicationProjects_IntrospectForCommandLine_HowToDownloadAIntrospectForCommandLineDemoProject">How to download a IntrospectForCommandLine demo project</h3> 
+ <p> TODO </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForCommandLine_HowToCreateANewIntrospectCommandLineProject">How to create a new IntrospectCommandLine project</h3> 
+ <p> TODO </p> 
+ <p></p> 
+ <p></p> 
  <h2 id="IntrospectApplicationProjects_IntrospectForJavaFx">Introspect for JavaFx</h2> 
- <p> {@include ReflectApplicationForJavaFX} </p> * 
+ <p> </p>
+ <p><a id="Reference_ReflectApplicationForJavaFX"></a> </p>
+ <p> <a href="09-Introspect-Application-Projects#introspect-for-javafx">ReflectApplicationForJavaFX</a> is an implementation of the <a href="01-The-Introspect-Framework">IntrospectFramework</a> that has a <a href="http://en.wikipedia.org/wiki/Graphical_user_interface"> graphical user interface</a> for a computer with an <a href="https://en.wikipedia.org/wiki/Desktop_environment">desktop environment</a>. It might also be used for mobile devices in the future as well, but porting JavaFX for Android is still somewhat of a problem at the time of this writing. <a href="09-Introspect-Application-Projects#introspect-for-javafx">ReflectApplicationForJavaFX</a> tries to comply with the <a href="https://material.io/guidelines/">Google Material Design</a> as much as possible. It optimizes the user interface depending on the size of the main window. </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJavaFx_HowToDownloadAIntrospectForJavaFXDemoProject">How to download a IntrospectForJavaFX demo project</h3> 
+ <p> TODO </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJavaFx_HowToCreateANewIntrospectForJavaFXProject">How to create a new IntrospectForJavaFX project</h3> 
+ <p> TODO </p> 
+ <p></p> 
+ <p></p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJavaFx_PossibleFutureProjectIntrospectForAndroid">Possible future project: Introspect for Android</h3> 
+ <p> An application with a <a href="http://en.wikipedia.org/wiki/Graphical_user_interface"> graphical user interface</a> for <a href="https://en.wikipedia.org/wiki/Mobile_device">mobile devices</a> such as <a href="https://en.wikipedia.org/wiki/Smartphone">smart phones</a> and <a href="https://en.wikipedia.org/wiki/Tablet_computer">tablets</a>. </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJavaFx_PossibleFutureProjectIntrospectForVaadin">Possible future project: Introspect for Vaadin</h3> 
+ <p> A <a href="https://en.wikipedia.org/wiki/Web_application">web application</a> with a <a href="http://en.wikipedia.org/wiki/Graphical_user_interface">graphical user interface</a> for <a href="https://en.wikipedia.org/wiki/Web_browser">web browsers</a> </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJavaFx_PossibleFutureProjectSOAPInterface">Possible future project: SOAP interface</h3> 
+ <p> A <a href="https://en.wikipedia.org/wiki/Web_service">web service</a> that allows other computer applications to interact via the <a href="http://en.wikipedia.org/wiki/SOAP">Simple Object Access Protocol (SOAP)</a> </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJavaFx_PossibleFutureProjectRESTfullXMLInterface">Possible future project: RESTfull XML interface</h3> 
+ <p> A <a href="https://en.wikipedia.org/wiki/Web_service">web service</a> that allows other computer applications to interact using <a href="http://en.wikipedia.org/wiki/Representational_state_transfer"> Representational State Transfer (RESTfull)</a> with <a href="https://en.wikipedia.org/wiki/XML">XML</a> </p> 
+ <h3 id="IntrospectApplicationProjects_IntrospectForJavaFx_PossibleFutureProjectRESTfullJSONInterface">Possible future project: RESTfull JSON interface</h3> 
+ <p>A <a href="https://en.wikipedia.org/wiki/Web_service">web service</a> that allows other computer applications to interact using <a href="http://en.wikipedia.org/wiki/Representational_state_transfer"> Representational State Transfer (RESTfull)</a> with <a href="https://en.wikipedia.org/wiki/JSON">JSON</a> </p> 
  <p></p> 
 </div>

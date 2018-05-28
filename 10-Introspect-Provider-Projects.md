@@ -14,6 +14,6 @@
  <p> If you wish to use a non default <a href="05-The-Provider-Layer#provider-objects">Provider</a>, you need to register a <a href="05-The-Provider-Layer#provider-objects">Provider</a> by overwriting the matching <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.get ...ProviderClass()</a> method. </p> 
  <p> The following sections will describe the optional <a href="10-Introspect-Provider-Projects">IntrospectProviderProjects</a> that come with the <a href="01-The-Introspect-Framework">IntrospectFramework</a>. </p>
  <h2 id="IntrospectProviderProjects_IntrospectProviderTomcatAuthorization">IntrospectProviderTomcatAuthorization</h2> 
- <p> {@include ...} </p> 
+ <p> TODO </p> 
  <p></p> 
 </div>

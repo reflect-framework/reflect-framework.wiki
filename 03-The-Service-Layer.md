@@ -38,7 +38,7 @@
  <h3 id="TheServiceLayer_ServiceObjects_AWebShopExample">A web shop example</h3> 
  <ul> 
   <li>The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> class calls the <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a> findProduct(searchCriteria) method on <a href="03-The-Service-Layer#service-objects">ServiceObject</a>: ProductService</li> 
-  <li>This method will call the findProduct on the <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> : ProductRepository</li> 
+  <li>This method will call the findProduct method on the <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> : ProductRepository</li> 
   <li>This method will return a list of <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s that meet the search criteria</li> 
   <li>The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> displays the found list of <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s as a table in a new tab.</li> 
  </ul> 
