@@ -46,14 +46,14 @@
  <p> The <a href="01-The-Introspect-Framework">IntrospectFramework</a> supports DisplayNames for multiple languages. The <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a> is used to get the default displayNames from a language specific property files. For more information see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>. </p> 
  <h3 id="ObjectBehavior_DisplayName_DisplayNameAnnotation">DisplayName Annotation</h3> 
  <p> </p>
- <p><a id="Reference_DisplayName"></a> In some cases the default <a>ServiceObjectChildren</a> does not suffice, in example when: </p>
+ <p><a id="Reference_DisplayName"></a> In some cases the default <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> does not suffice, in example when: </p>
  <ul> 
   <li>A different use of capital case is needed</li> 
   <li>Special characters are needed that can not be used in the code</li> 
   <li>The plural form of the default displayName of a ServiceObject is incorrect</li> 
  </ul> 
- <p> In these cases you can use the <a>ServiceObjectChildren</a> annotation before the class keyword, before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or before the <a href="07-Action-Methods">ActionMethod</a>. </p> TODO EXAMPLE ACMEWebShop 
- <p> Note that the <a>ServiceObjectChildren</a> annotation is intended for the English language only. Use the <a>ServiceObjectChildren</a> default if you want to use multiple languages. </p> 
+ <p> In these cases you can use the <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation before the class keyword, before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or before the <a href="07-Action-Methods">ActionMethod</a>. </p> TODO EXAMPLE ACMEWebShop 
+ <p> Note that the <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation is intended for the English language only. Use the <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> default if you want to use multiple languages. </p> 
  <p></p> 
  <p></p> 
  <p></p> 
@@ -63,7 +63,7 @@
  <p><a id="Reference_DescriptionModel"></a> </p>
  <p> Each <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or <a href="07-Action-Methods">ActionMethod</a> can have a text to explain the class member in more detail. This description is often displayed in a graphical user interface when the user hovers over the property or action menu. </p> 
  <h3 id="ObjectBehavior_Description_DescriptionDefault">Description Default</h3> 
- <p> By default the description is the same as the default <a>ServiceObjectChildren</a>, therefore it is recommended to override the default value where needed. You can override the default value by defining the description in the language property files (see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>) or by adding a description annotation. </p> 
+ <p> By default the description is the same as the default <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a>, therefore it is recommended to override the default value where needed. You can override the default value by defining the description in the language property files (see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>) or by adding a description annotation. </p> 
  <h3 id="ObjectBehavior_Description_DescriptionAnnotation">Description Annotation</h3> 
  <p> </p>
  <p><a id="Reference_Description"></a> </p>
@@ -324,7 +324,27 @@
  <p><a id="Reference_ServiceObjectChildrenModel"></a> </p>
  <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s can be nested so that they can be displayed as a <a href="https://en.wikipedia.org/wiki/Tree_view">tree view</a> in the <a href="07-Action-Methods#main-menu">MainMenu</a>. </p> 
  <h3 id="ObjectBehavior_ServiceObjectChildren_ServiceObjectChildrenAnnotation">ServiceObjectChildren annotation</h3> 
- <p> {@insert: ServiceObjectChildren} </p> 
+ <p> </p>
+ <p><a id="Reference_ServiceObjectChildren"></a> </p>
+ <p> You can nest <a href="03-The-Service-Layer#service-objects">ServiceObject</a>'s by adding a <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation before the class keyword. It has the following parameters: </p> 
+ <ul> 
+  <li><a>serviceClasses()</a>: an array of <a href="03-The-Service-Layer#service-objects">ServiceObject</a> classes that need to be displayed as children of that <a href="03-The-Service-Layer#service-objects">ServiceObject</a></li> 
+  <li><a>beforeActionMethods()</a>: a boolean to indicate if these children should be displayed before or after the <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>s (default=before)</li> 
+ </ul> 
+ <p></p> 
+ <p> Example: </p>
+ <p> <code> @ServiceObjectChildren(serviceClasses = { CheckingAccountService.class, SavingsAccountService.class}, beforeActionMethods=false)<br /> public class BankAccountService {<br /><br /> &nbsp;&nbsp;public void logout() {<br /> &nbsp;&nbsp;&nbsp;&nbsp;//logout<br /> &nbsp;&nbsp;}<br /><br /> &nbsp;&nbsp;//etc...<br /> }<br /> </code> </p> 
+ <p></p> 
+ <p> Things to consider: </p> 
+ <ul> 
+  <li>Do not nest to deep. The <a href="07-Action-Methods#main-menu">MainMenu</a> is not very wide and a deep tree structure is time consuming to navigate trough</li> 
+  <li>You can nest the same <a href="03-The-Service-Layer#service-objects">ServiceObject</a> as child of multiple other <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, but this is not recommended because it is more time consuming to navigate trough.</li> 
+  <li>Do not add a <a href="03-The-Service-Layer#service-objects">ServiceObject</a> child if its type is already a <a href="03-The-Service-Layer#service-objects">ServiceObject</a> parent, to prevent infinite loops</li> 
+  <li>The <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation only impacts the way the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> are displayed in the <a href="07-Action-Methods#main-menu">MainMenu</a>. <a href="03-The-Service-Layer#service-objects">ServiceObject</a>'s that are nested still need to be registered with the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</a> method.</li> 
+ </ul> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
  <p></p> 
  <p></p> 
  <p></p> 

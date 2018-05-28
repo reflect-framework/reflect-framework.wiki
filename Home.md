@@ -71,6 +71,7 @@
  <li><a href="09-Introspect-Application-Projects#introspect-for-junit">Introspect for JUnit</a></li>
  <li><a href="09-Introspect-Application-Projects#introspect-for-commandline">Introspect for CommandLine</a></li>
  <li><a href="09-Introspect-Application-Projects#introspect-for-javafx">Introspect for JavaFx</a></li>
+ <li><a href="09-Introspect-Application-Projects#possible-future-projects">Possible future projects</a></li>
 </ul>
 <h3><a href="10-Introspect-Provider-Projects">Introspect Provider Projects</a></h3>
 <ul>
