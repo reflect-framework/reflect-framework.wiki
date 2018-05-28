@@ -78,9 +78,7 @@
  <li><a href="10-Introspect-Provider-Projects#introspectprovidertomcatauthorization">IntrospectProviderTomcatAuthorization</a></li>
 </ul>
 <h3><a href="11-Introspect-Infrastructure-Projects">Introspect Infrastructure Projects</a></h3>
-<ul>
- <li><a href="11-Introspect-Infrastructure-Projects#todo">TODO</a></li>
-</ul>
+<ul></ul>
 <h3><a href="12-Downloads">Downloads</a></h3>
 <ul></ul>
 <h3><a href="13-Documentation">Documentation</a></h3>
