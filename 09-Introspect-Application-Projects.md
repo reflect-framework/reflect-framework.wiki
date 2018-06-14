@@ -1,7 +1,7 @@
 <div id="content">
  <h1 id="IntrospectApplicationProjects">Introspect Application Projects</h1> 
  <p><a id="Reference_IntrospectApplicationProjects"></a> </p>
- <p> There are different implementations of the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a> class, to support different type of applications (e.g. for the command line, desktop, mobile, web environments). This chapter will explain the different <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a>, and how to get started with them. If needed you can of course free to write your implementation of the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a>. </p> 
+ <p> There are different implementations of the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a> class, to support different type of applications (e.g. for the command line, desktop, mobile, web environments). This chapter will explain the different <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a>, and how to get started with them. If needed you can of course write your own implementation of the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a> class. </p> 
  <h2 id="IntrospectApplicationProjects_IntrospectForJUnit">Introspect for JUnit</h2> 
  <p> </p>
  <p><a id="Reference_IntrospectApplicationForJUnit"></a> The <a href="09-Introspect-Application-Projects#introspect-for-junit">IntrospectApplicationForJUnit</a> is created to be used for <a href="http://en.wikipedia.org/wiki/JUnit">JUnit tests</a>. Its big advantage over using one of the other <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a> implementations in a JUnit test is that the <a href="09-Introspect-Application-Projects#introspect-for-junit">IntrospectApplicationForJUnit</a>: </p>
@@ -43,7 +43,7 @@
  <p></p> 
  <h2 id="IntrospectApplicationProjects_IntrospectForCommandLine">Introspect for CommandLine</h2> 
  <p> </p>
- <p><a id="Reference_IntrospectApplicationForCommandLine"></a> TODO </p>
+ <p><a id="Reference_IntrospectApplicationForCommandLine"></a> The <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a> is an implementation of the <a href="01-The-Introspect-Framework">IntrospectFramework</a> for <a href="https://en.wikipedia.org/wiki/Command-line_interface">command line interface</a>. It will parse the command and arguments from the given commandline and call one of the <a href="07-Action-Methods">ActionMethod</a>'s of a <a href="03-The-Service-Layer#service-objects">ServiceObject</a> class with the given arguments. </p>
  <h3 id="IntrospectApplicationProjects_IntrospectForCommandLine_HowToDownloadAIntrospectForCommandLineDemoProject">How to download a IntrospectForCommandLine demo project</h3> 
  <p> TODO </p> 
  <h3 id="IntrospectApplicationProjects_IntrospectForCommandLine_HowToCreateANewIntrospectCommandLineProject">How to create a new IntrospectCommandLine project</h3> 
