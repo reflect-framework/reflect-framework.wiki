@@ -47,7 +47,7 @@
  <p> The <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a> is an implementation of the <a href="01-The-Introspect-Framework">IntrospectFramework</a> for <a href="https://en.wikipedia.org/wiki/Command-line_interface">command line interfaces</a>.<br /> <br /> If you execute the application with parameters it will: </p> 
  <ul> 
   <li>parse the given command line</li> 
-  <li>call one of the <a href="07-Action-Methods">ActionMethod</a>'s of a <a href="03-The-Service-Layer#service-objects">ServiceObject</a> class (given as command) with an optional <a href="07-Action-Methods">ActionMethod</a> parameter</li> 
+  <li>call one of the <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>'s with an optional parameter</li> 
   <li>Return the result of the method or return a message if a method was successfully executed or not</li> 
   <li>The <a href="09-Introspect-Application-Projects#introspect-for-commandline">IntrospectApplicationForCommandLine</a> is than terminated (state is lost unless the application stores state somehow)</li> 
  </ul> If you execute the application without parameters it will: 

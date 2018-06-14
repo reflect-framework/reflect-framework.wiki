@@ -26,7 +26,7 @@
   <li>The operation is state-less</li> 
  </ul> These characteristics are discussed in more detail in the following paragraphs. 
  <h3 id="TheServiceLayer_ServiceObjects_ServiceObjectsOperationsRelatesToADomainConceptThatIsNotANaturalPartOfADomainObject">Service objects operations relates to a domain concept that is not a natural part of a DomainObject</h3> 
- <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s contain <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>s. The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> displays these methods as menu items and invokes these methods once a user clicks on the menu item. <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>s create or retrieve <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s where the user does not have an existing <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> to navigate from. </p> 
+ <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s contain <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>s. The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> displays these methods as menu items and invokes these methods once a user clicks on the menu item. Most <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>s create or retrieve <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s where the user does not have an existing <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> to navigate from. </p> 
  <h3 id="TheServiceLayer_ServiceObjects_ServiceObjectsDefineAnInterfaceInTermsOfTheDomainModel">Service objects define an interface in terms of the domain model</h3> 
  <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s basically provides the user (via the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a>) access to <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, so that the user can work on them (via the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a>). </p> 
  <h3 id="TheServiceLayer_ServiceObjects_ServiceObjectsAreStateless">Service objects are state-less</h3> 
@@ -42,9 +42,9 @@
   <li>This method will return a list of <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s that meet the search criteria</li> 
   <li>The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> displays the found list of <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s as a table in a new tab.</li> 
  </ul> 
- <p></p> * 
+ <p></p> 
  <h3 id="TheServiceLayer_ServiceObjects_Construction">Construction</h3> 
- <p> The principle of “naked objects” is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a <a href="03-The-Service-Layer#service-objects">ServiceObject</a>. In other words: a service class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
+ <p> The principle of <a href="https://en.wikipedia.org/wiki/Naked_objects">“naked objects”</a> is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a <a href="03-The-Service-Layer#service-objects">ServiceObject</a>. In other words: a service class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
  <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s are instantiated by the <a href="01-The-Introspect-Framework">IntrospectFramework</a>, and therefore need to be registered to the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</a> method. </p> In example: 
  <pre>
  public class WebShop extends IntrospectApplicationFor... {
