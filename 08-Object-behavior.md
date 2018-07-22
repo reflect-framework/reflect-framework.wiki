@@ -1,6 +1,6 @@
 <div id="content">
  <h1 id="ObjectBehavior">Object behavior</h1> 
- <p><a id="Reference_ObjectBehavior"></a> The <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a>, <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s and <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s can have behavior that defines how the objects act or how they are displayed. Behavior can be defined with: </p>
+ <p><a id="Reference_ObjectBehavior"></a> The <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a>, <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s and <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s can have behavior that defines how the objects act or how they are displayed. Behavior can be defined with: </p>
  <ul> 
   <li><a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s</li> 
   <li><a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a>s</li> 
@@ -8,7 +8,7 @@
  <h3 id="ObjectBehavior_BehavioralAnnotations">Behavioral Annotations</h3> 
  <p> </p>
  <p><a id="Reference_BehavioralAnnotation"></a> </p>
- <p> <a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s are recognized by the <a href="01-The-Introspect-Framework">IntrospectFramework</a> and define how <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s or <a href="07-Action-Methods">ActionMethod</a>s behave (how they act and how they displayed). </p> 
+ <p> <a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s are recognized by the <a href="01-The-Reflect-Framework">ReflectFramework</a> and define how <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s or <a href="07-Action-Methods">ActionMethod</a>s behave (how they act and how they displayed). </p> 
  <a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s are normally located before the declaration of the member: 
  <ul> 
   <li><a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s for a class: is located before the class key word </li> 
@@ -20,7 +20,7 @@
  <h3 id="ObjectBehavior_BehavioralMethods">Behavioral Methods</h3> 
  <p> </p>
  <p><a id="Reference_BehavioralMethod"></a> </p>
- <p> <a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a>s are recognized by the <a href="01-The-Introspect-Framework">IntrospectFramework</a> and dynamically define how <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s or <a href="07-Action-Methods">ActionMethod</a>s behave (how they act and how they displayed). Dynamic means that the behavior can change over time, depending on the state of the object (property values). </p> 
+ <p> <a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a>s are recognized by the <a href="01-The-Reflect-Framework">ReflectFramework</a> and dynamically define how <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s or <a href="07-Action-Methods">ActionMethod</a>s behave (how they act and how they displayed). Dynamic means that the behavior can change over time, depending on the state of the object (property values). </p> 
  <h3 id="ObjectBehavior_BehavioralMethodConvention">Behavioral Method Convention</h3> 
  <ul> 
   <li>Syntax: &lt;memberName&gt;&lt;behaviourName&gt;<br /> &lt;memberName&gt;= can be a <a>Class</a>Name, a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> Name or a <a href="07-Action-Methods">ActionMethod</a>Name<br /> &lt;behaviourName&gt;= A behavior like Icon, Hidden, Disabled, Validation, etc </li> 
@@ -42,8 +42,8 @@
  <p><a id="Reference_DisplayNameModel"></a> </p>
  <p> The <a>Class</a>Names, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> names and <a href="07-Action-Methods">ActionMethod</a>Names are part of the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">ubiquitous language</a> (in terms both understand by users and developers) and should therefore match both the code and user interface. </p> 
  <h3 id="ObjectBehavior_DisplayName_DisplayNameDefault">DisplayName Default</h3> 
- <p> <a>Class</a> names, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> names and <a href="07-Action-Methods">ActionMethod</a> names in the <a href="https://en.wikipedia.org/wiki/Codebase">codebase</a> use names such as OrderService, orderLines, addOrderLine (using no spaces, <a href="https://nl.wikipedia.org/wiki/CamelCase">camelCase</a> and no special characters). If the user is a an human, more user friendly names are needed such as “Orders” “Order lines” and “Add order line”. This format is called the <a href="08-Object-behavior#displayname-annotation">DisplayName</a>. The <a href="01-The-Introspect-Framework">IntrospectFramework</a> will automatically convert the names used in the code to a human readable format (<a href="08-Object-behavior#displayname-annotation">DisplayName</a>) when needed. </p> 
- <p> The <a href="01-The-Introspect-Framework">IntrospectFramework</a> supports DisplayNames for multiple languages. The <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a> is used to get the default displayNames from a language specific property files. For more information see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>. </p> 
+ <p> <a>Class</a> names, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> names and <a href="07-Action-Methods">ActionMethod</a> names in the <a href="https://en.wikipedia.org/wiki/Codebase">codebase</a> use names such as OrderService, orderLines, addOrderLine (using no spaces, <a href="https://nl.wikipedia.org/wiki/CamelCase">camelCase</a> and no special characters). If the user is a an human, more user friendly names are needed such as “Orders” “Order lines” and “Add order line”. This format is called the <a href="08-Object-behavior#displayname-annotation">DisplayName</a>. The <a href="01-The-Reflect-Framework">ReflectFramework</a> will automatically convert the names used in the code to a human readable format (<a href="08-Object-behavior#displayname-annotation">DisplayName</a>) when needed. </p> 
+ <p> The <a href="01-The-Reflect-Framework">ReflectFramework</a> supports DisplayNames for multiple languages. The <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a> is used to get the default displayNames from a language specific property files. For more information see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>. </p> 
  <h3 id="ObjectBehavior_DisplayName_DisplayNameAnnotation">DisplayName Annotation</h3> 
  <p> </p>
  <p><a id="Reference_DisplayName"></a> In some cases the default <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> does not suffice, in example when: </p>
@@ -79,7 +79,7 @@
  <p> <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s that have identity (entities) need to have a dynamic title that help users to distinguish objects of the same type (e.g. Type customer versus “John Doe”). This title should exist of all the properties that identify the object. The title is therefore dynamic: it changes when the value of these properties change. </p> 
  <p> In example: The title of a customer could be a customer number, followed by the given name, followed by the family name. If the customer changes it’s name, than so does the title (but not its identity) </p> 
  <h3 id="ObjectBehavior_Title_TitleDefault">Title Default</h3> 
- <p> The <a href="01-The-Introspect-Framework">IntrospectFramework</a> provides a default title based on the properties that are normally displayed in tables. This is a best guess. It is therefore recommended to always implement the toString method. </p> 
+ <p> The <a href="01-The-Reflect-Framework">ReflectFramework</a> provides a default title based on the properties that are normally displayed in tables. This is a best guess. It is therefore recommended to always implement the toString method. </p> 
  <h3 id="ObjectBehavior_Title_TitletoStringMethod">Title (toString) method</h3> 
  <p> You can define the title by overriding the the toString() method of your <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> </p> 
  <p> (TODO example with Customer toString and TitleBuilder) </p> 
@@ -103,10 +103,10 @@
  <h2 id="ObjectBehavior_Icon">Icon</h2> 
  <p> </p>
  <p><a id="Reference_IconModelFactory"></a> </p>
- <p><a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication</a> objects, <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s and <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s can have icons that are displayed in graphical user interfaces. These icons help the user to quickly identify what they are looking at.</p> 
+ <p><a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> objects, <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s and <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s can have icons that are displayed in graphical user interfaces. These icons help the user to quickly identify what they are looking at.</p> 
  <h3 id="ObjectBehavior_Icon_IconDefault">Icon Default</h3> 
  <p> </p>
- <p><a id="Reference_IconDefaultModel"></a> The <a href="01-The-Introspect-Framework">IntrospectFramework</a> will try to find an image with the same <a>Class</a>Name or <a href="07-Action-Methods">ActionMethod</a>Name but with the “.png” extension in the same package. </p>
+ <p><a id="Reference_IconDefaultModel"></a> The <a href="01-The-Reflect-Framework">ReflectFramework</a> will try to find an image with the same <a>Class</a>Name or <a href="07-Action-Methods">ActionMethod</a>Name but with the “.png” extension in the same package. </p>
  <ul> 
   <li>Filename signature for object icon: &lt;package&gt;/&lt;className&gt;.png (e.g. c:/MyProject/bin/com/acme/web/shop/customer/CustomerService.png)</li> 
   <li>Filename signature for ActionMethod icon: &lt;package&gt;/&lt;className&gt;_&lt;actionMethodName&gt;.png (e.g. c:/MyProject/bin/com/acme/web/shop/customer/CustomerService_findCustomer.png) </li> 
@@ -126,7 +126,7 @@
   <li><a>ApplicationUrl</a></li> 
   <li>&lt;fileName&gt; e.g. Cut.jpg that will be located in the &lt;imageFolder&gt;/Cut.jpg</li> 
   <li>&lt;relativePath&gt;/&lt;fileName&gt; e.g. /edit/Cut.jpg that will be located in the &lt;imageFolder&gt;/edit/Cut.jpg</li> 
-  <li>&lt;absolutePath&gt;/&lt;fileName&gt; e.g. file://c:/MyProject/images/Cut.jpg, or you can use the IntrospectIconUri class to give you an absolute URI to one of the standard icons.</li> 
+  <li>&lt;absolutePath&gt;/&lt;fileName&gt; e.g. file://c:/MyProject/images/Cut.jpg, or you can use the ReflectIconUri class to give you an absolute URI to one of the standard icons.</li> 
  </ul> 
  <p></p> 
  <p></p> 
@@ -138,7 +138,7 @@
  <ul> 
   <li> &lt;fileName&gt; e.g. Cut.jpg that will be located in the &lt;imageFolder&gt;/Cut.jpg</li> 
   <li>&lt;relativePath&gt;/&lt;fileName&gt; e.g. /edit/Cut.jpg that will be located in the &lt;imageFolder&gt;/edit/Cut.jpg</li> 
-  <li>&lt;absolutePath&gt;/&lt;fileName&gt; e.g. file://c:/MyProject/images/Cut.jpg, or you can use the IntrospectIconUri class to give you an absolute URI to one of the standard icons.</li> 
+  <li>&lt;absolutePath&gt;/&lt;fileName&gt; e.g. file://c:/MyProject/images/Cut.jpg, or you can use the ReflectIconUri class to give you an absolute URI to one of the standard icons.</li> 
  </ul> TODO EXAMPLE customer male or female icon 
  <p></p> 
  <p></p> 
@@ -212,7 +212,7 @@
  <p></p> 
  <h3 id="ObjectBehavior_Disabled_DisabledAnnotationAndDisabledMethod">Disabled Annotation and Disabled Method</h3> 
  <p> </p>
- <p><a id="Reference_DisabledOrModel"></a> If the code has both a &quot;disabled annotation&quot; and a &quot;disabled method&quot;, the <a href="01-The-Introspect-Framework">IntrospectFramework</a> work will disable the item when on of them is true (if the user is not authorized by the definition of the <a href="08-Object-behavior#disabled-annotation">Disabled</a> annotation OR if the disabled method returns true). </p> 
+ <p><a id="Reference_DisabledOrModel"></a> If the code has both a &quot;disabled annotation&quot; and a &quot;disabled method&quot;, the <a href="01-The-Reflect-Framework">ReflectFramework</a> work will disable the item when on of them is true (if the user is not authorized by the definition of the <a href="08-Object-behavior#disabled-annotation">Disabled</a> annotation OR if the disabled method returns true). </p> 
  <p></p> 
  <p></p> 
  <p></p> 
@@ -299,7 +299,7 @@
  <p><a id="Reference_ValidationMethodFactory"></a> </p>
  <p> The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> sometimes let’s the user edit an <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> before it is passed as an <a href="07-Action-Methods">ActionMethod</a> parameter (depending on how the <a href="07-Action-Methods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#execution-mode">ExecutionMode</a>). The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> then validates the edited <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> using the <a href="05-The-Provider-Layer#validation-provider">ValidationProvider</a> before the <a href="07-Action-Methods">ActionMethod</a> is called.The <a href="05-The-Provider-Layer#validation-provider">ValidationProvider</a> will use validation annotations and validation methods that are located in the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s them selves to validate the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s. </p> 
  <h3 id="ObjectBehavior_Validation_ValidationAnnotations">Validation annotations</h3> 
- <p> A <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s can be validated by putting validation annotations before the getter method of a property. The <a href="01-The-Introspect-Framework">IntrospectFramework</a> uses the JSR303 complient Apache BVal library for validation. Please read the BVal documentation on how to annotate the getter methods of the properties. </p> 
+ <p> A <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s can be validated by putting validation annotations before the getter method of a property. The <a href="01-The-Reflect-Framework">ReflectFramework</a> uses the JSR303 complient Apache BVal library for validation. Please read the BVal documentation on how to annotate the getter methods of the properties. </p> 
  <h3 id="ObjectBehavior_Validation_ValidationMethods">Validation methods</h3> 
  <p> </p>
  <p><a id="Reference_ValidationMethod"></a> </p>
@@ -340,7 +340,7 @@
   <li>Do not nest to deep. The <a href="07-Action-Methods#main-menu">MainMenu</a> is not very wide and a deep tree structure is time consuming to navigate trough</li> 
   <li>You can nest the same <a href="03-The-Service-Layer#service-objects">ServiceObject</a> as child of multiple other <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, but this is not recommended because it is more time consuming to navigate trough.</li> 
   <li>Do not add a <a href="03-The-Service-Layer#service-objects">ServiceObject</a> child if its type is already a <a href="03-The-Service-Layer#service-objects">ServiceObject</a> parent, to prevent infinite loops</li> 
-  <li>The <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation only impacts the way the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> are displayed in the <a href="07-Action-Methods#main-menu">MainMenu</a>. <a href="03-The-Service-Layer#service-objects">ServiceObject</a>'s that are nested still need to be registered with the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</a> method.</li> 
+  <li>The <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation only impacts the way the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> are displayed in the <a href="07-Action-Methods#main-menu">MainMenu</a>. <a href="03-The-Service-Layer#service-objects">ServiceObject</a>'s that are nested still need to be registered with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getServiceClasses()</a> method.</li> 
  </ul> 
  <p></p> 
  <p></p> 

@@ -11,9 +11,9 @@
   <li>And other services which are required to support the <a href="03-The-Service-Layer">ServiceLayer</a> or <a href="02-The-Domain-Layer">DomainLayer</a></li> 
  </ul> 
  <p></p> 
- <p> The <a>InfrastructureContainer</a> is an <a href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</a> that represents the <a href="04-The-Infrastructure-Layer">InfrastructureLayer</a> and holds and manages <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s.<br /> </p> Note that the 
+ <p> The <a>InfrastructureContainer</a> is an <a href="01-The-Reflect-Framework#dependency-injection-container">DependencyInjectionContainer</a> that represents the <a href="04-The-Infrastructure-Layer">InfrastructureLayer</a> and holds and manages <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s.<br /> </p> Note that the 
  <a href="04-The-Infrastructure-Layer">InfrastructureLayer</a> is a middle layer (see 
- <a href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</a>): 
+ <a href="01-The-Reflect-Framework#architecture-of-an-reflect-application">ReflectArchitecture</a>): 
  <ul> 
   <li> The <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s have NO references to objects in the upper <a href="06-The-UserInterface-Layer">UserInterfaceLayer</a>, <a href="03-The-Service-Layer">ServiceLayer</a> nor <a href="02-The-Domain-Layer">DomainLayer</a></li> 
   <li>The <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s may have references to the objects in the lower <a href="05-The-Provider-Layer">ProviderLayer</a>, but not visa versa!</li> 
@@ -38,11 +38,11 @@
  <ul> 
   <li>write new <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s.</li> 
   <li>reuse <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s from existing projects</li> 
-  <li>use or extend one of the <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s of one of the <a>Introspect</a>Infrastructure projects. Open the type hierarchy of the <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>, to see all these convenience classes</li> 
+  <li>use or extend one of the <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s of one of the <a href="11-Reflect-Infrastructure-Projects">ReflectInfrastructureProjects</a>. Open the type hierarchy of the <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>, to see all these convenience classes</li> 
   <li>or use or extend <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s from other (open source) projects</li> 
  </ul> 
  <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s can have references to other objects. These objects are injected into the InfrastructureObjects (see the 
- <a href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</a> section.) 
+ <a href="01-The-Reflect-Framework#constructor-injection">ConstructionInjection</a> section.) 
  <p></p> 
  <p></p> 
  <p></p> 

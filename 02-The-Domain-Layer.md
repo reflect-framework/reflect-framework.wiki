@@ -1,6 +1,6 @@
 <div id="content">
  <h1 id="TheDomainLayer">The Domain Layer</h1> 
- <p><a id="Reference_DomainLayer"></a> The Domain layer is the heart of any Introspect application. The domain layer represents: </p>
+ <p><a id="Reference_DomainLayer"></a> The <a href="02-The-Domain-Layer">DomainLayer</a> is the heart of any <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a>. The <a href="02-The-Domain-Layer">DomainLayer</a> represents: </p>
  <ul> 
   <li>The concepts of the business</li> 
   <li>The business rules</li> 
@@ -11,11 +11,11 @@
   <li><a href="http://en.wikipedia.org/wiki/Business_logic">Business logic</a> layer</li> 
   <li><a href="http://en.wikipedia.org/wiki/Domain_model">Domain model</a> layer</li> 
  </ul> 
- <p> The domain layer is basically where all the domain objects are. The <a>DomainContainer</a> is an <a href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</a> that can be used to create and hold <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>'s that need dependency injection. </p> Note that the 
+ <p> The domain layer is basically where all the domain objects are. The <a>DomainContainer</a> is an <a href="01-The-Reflect-Framework#dependency-injection-container">DependencyInjectionContainer</a> that can be used to create and hold <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>'s that need dependency injection. </p> Note that the 
  <a href="02-The-Domain-Layer">DomainLayer</a> is a middle layer (see 
- <a href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</a>): 
+ <a href="01-The-Reflect-Framework#architecture-of-an-reflect-application">ReflectArchitecture</a>): 
  <ul> 
-  <li> The <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s have NO references to objects in the upper <a href="06-The-UserInterface-Layer">UserInterfaceLayer</a> nor <a href="03-The-Service-Layer">ServiceLayer</a></li> 
+  <li>The <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s have NO references to objects in the upper <a href="06-The-UserInterface-Layer">UserInterfaceLayer</a> nor <a href="03-The-Service-Layer">ServiceLayer</a></li> 
   <li>The <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s may have references to the objects in the lower <a href="04-The-Infrastructure-Layer">InfrastructureLayer</a> or <a href="05-The-Provider-Layer">ProviderLayer</a>, but not visa versa!</li> 
  </ul> 
  <h2 id="TheDomainLayer_DomainObjects">Domain Objects</h2> 
@@ -48,8 +48,8 @@
   <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> to have references to other objects (being other <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s or <a href="05-The-Provider-Layer#provider-objects">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a>DomainContainer</a> with Customer customer=(Customer) domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s using dependency injection you need to:</li> 
   <ul> 
    <li>Add the reference object as a parameter in the constructor and link it to a private field, so that it can be used throughout the class.</li> 
-   <li>Make sure that the referenced object type is known by the <a href="01-The-Introspect-Framework">IntrospectFramework</a>: Its class must be returned by the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getDomainClasses()</a> method.</li> 
-   <li>The object that creates the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> needs to have a reference to the <a>DomainContainer</a> as a constructor parameter, so that that the <a>DomainContainer.get(Class)</a> method can be called to get or create the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> with the required dependencies injected by the <a href="01-The-Introspect-Framework">IntrospectFramework</a></li> 
+   <li>Make sure that the referenced object type is known by the <a href="01-The-Reflect-Framework">ReflectFramework</a>: Its class must be returned by the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getDomainClasses()</a> method.</li> 
+   <li>The object that creates the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> needs to have a reference to the <a>DomainContainer</a> as a constructor parameter, so that that the <a>DomainContainer.get(Class)</a> method can be called to get or create the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> with the required dependencies injected by the <a href="01-The-Reflect-Framework">ReflectFramework</a></li> 
   </ul> 
  </ul> 
  <h3 id="TheDomainLayer_DomainObjects_DomainObjectMembers">Domain object members</h3> 

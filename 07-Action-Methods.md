@@ -51,7 +51,7 @@
  <p> Any method in a <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> or <a href="03-The-Service-Layer#service-objects">ServiceObject</a> can be an Action method, provided that it complies with the following convention: </p> 
  <ul> 
   <li>The method has no parameter or a single <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> parameter</li> 
-  <li>Its return type (if any) are types recognized by the Introspect framework (see below)</li> 
+  <li>Its return type (if any) are types recognized by the <a href="01-The-Reflect-Framework">ReflectFramework</a> (see below)</li> 
   <li>The method is not a getter method or a setter method (see <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>)</li> 
   <li>The method is not a <a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a></li> 
   <li>The method is public (not private)</li> 
@@ -60,7 +60,7 @@
  <h2 id="ActionMethods_ActionMethodNames">Action method names</h2> 
  <p> The name of an <a href="07-Action-Methods">ActionMethod</a> should describe the action and match the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous Language</a> (in terms understood by both users and developers). Keep in mind that the goal of a user is almost never to create, update or delete objects. Method names like: createPerson(Person person), updatePerson(Person person) and removePerson(Person person) should therefore be avoided where possible. Method names like addNewBorn(BirthCirtificate birthCirtificate), addMarriage(Marriage marriage), deceased(DeathCertificate deathCertificate) would be better method names. </p> 
  <h2 id="ActionMethods_ActionMethodParameter">Action method parameter</h2> 
- <p> An action method either has no parameter or a single <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> as a parameter. If not, the Introspect Framework will not recognize a method as an <a href="07-Action-Methods">ActionMethod</a>. </p> 
+ <p> An action method either has no parameter or a single <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> as a parameter. If not, the <a href="01-The-Reflect-Framework">ReflectFramework</a> will not recognize a method as an <a href="07-Action-Methods">ActionMethod</a>. </p> 
  <h2 id="ActionMethods_ActionMethodReturnValue">Action method return value</h2> 
  <p> The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> renders the output of a method, depending on the type of the action method return value: </p> 
  <ul> 

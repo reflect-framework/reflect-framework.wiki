@@ -2,8 +2,8 @@
  <h1 id="TheServiceLayer">The Service Layer</h1> 
  <p><a id="Reference_ServiceLayer"></a> </p>
  <p> The <a href="03-The-Service-Layer">ServiceLayer</a> (sometimes also called <a href="application layer">application layer</a>) gives the user access to the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s so that the user can work on them. </p> 
- <p>The <a>ServiceContainer</a> is an <a href="01-The-Introspect-Framework#dependency-injection-container">DependencyInjectionContainer</a> that represents the <a href="03-The-Service-Layer">ServiceLayer</a> and holds and manages <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s. </p> 
- <p> Note that the <a href="03-The-Service-Layer">ServiceLayer</a> is a middle layer (see <a href="01-The-Introspect-Framework#architecture-of-an-introspect-application">IntrospectArchitecture</a>): </p> 
+ <p>The <a>ServiceContainer</a> is an <a href="01-The-Reflect-Framework#dependency-injection-container">DependencyInjectionContainer</a> that represents the <a href="03-The-Service-Layer">ServiceLayer</a> and holds and manages <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s. </p> 
+ <p> Note that the <a href="03-The-Service-Layer">ServiceLayer</a> is a middle layer (see <a href="01-The-Reflect-Framework#architecture-of-an-reflect-application">ReflectArchitecture</a>): </p> 
  <ul> 
   <li> The <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s have NO references to objects in the <a href="06-The-UserInterface-Layer">UserInterfaceLayer</a></li> 
   <li>The <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s may have references to the objects in the lower <a href="02-The-Domain-Layer">DomainLayer</a>, <a href="04-The-Infrastructure-Layer">InfrastructureLayer</a> and <a href="05-The-Provider-Layer">ProviderLayer</a>, but not visa versa!</li> 
@@ -13,9 +13,9 @@
  <p><a id="Reference_ServiceObject"></a> </p>
  <p> The word 'service' implies: </p> 
  <ul> 
-  <li>There is a client that needs to be served. For the IntrospectFramework this is the user, trough the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a></li> 
-  <li>There are activities\ operations. For the IntrospectFramework these are defined as <a href="07-Action-Methods">ActionMethod</a>'s</li> 
-  <li>An activity\ operation is done with other things. For the IntrospectFramework these operations are done with or on <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> s trough <a href="07-Action-Methods">ActionMethod</a> parameters and return values</li> 
+  <li>There is a client that needs to be served. For the ReflectFramework this is the user, trough the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a></li> 
+  <li>There are activities\ operations. For the ReflectFramework these are defined as <a href="07-Action-Methods">ActionMethod</a>'s</li> 
+  <li>An activity\ operation is done with other things. For the ReflectFramework these operations are done with or on <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> s trough <a href="07-Action-Methods">ActionMethod</a> parameters and return values</li> 
  </ul> 
  <p></p> Eric Evans explains in his book 
  <a href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven Design</a>, that a good 
@@ -45,9 +45,9 @@
  <p></p> 
  <h3 id="TheServiceLayer_ServiceObjects_Construction">Construction</h3> 
  <p> The principle of <a href="https://en.wikipedia.org/wiki/Naked_objects">“naked objects”</a> is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a <a href="03-The-Service-Layer#service-objects">ServiceObject</a>. In other words: a service class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
- <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s are instantiated by the <a href="01-The-Introspect-Framework">IntrospectFramework</a>, and therefore need to be registered to the <a href="01-The-Introspect-Framework#the-introspect-application">IntrospectApplication.getServiceClasses()</a> method. </p> In example: 
+ <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s are instantiated by the <a href="01-The-Reflect-Framework">ReflectFramework</a>, and therefore need to be registered to the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getServiceClasses()</a> method. </p> In example: 
  <pre>
- public class WebShop extends IntrospectApplicationFor... {
+ public class WebShop extends ReflectApplicationFor... {
  	@Override
  	public List
   
@@ -61,7 +61,7 @@
    </class<?>
   
   </class<?></pre> 
- <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s can have references to other objects. These objects are injected into the ServiceObject (see the <a href="01-The-Introspect-Framework#constructor-injection">ConstructionInjection</a> section) </p> 
+ <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s can have references to other objects. These objects are injected into the ServiceObject (see the <a href="01-The-Reflect-Framework#constructor-injection">ConstructionInjection</a> section) </p> 
  <h3 id="TheServiceLayer_ServiceObjects_Naming">Naming</h3> 
  <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s are normally named after the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s that they service and have the suffix 'Service' (e.g. CustomerService, OrderService, etc). </p> 
  <h3 id="TheServiceLayer_ServiceObjects_ServiceObjectMembers">Service object members</h3> 
