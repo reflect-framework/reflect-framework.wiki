@@ -4,6 +4,6 @@
  <ul> 
   <li><a href="https://github.com/ntenhoeve/Reflect-Framework/wiki">Documentation as Git Hub Wiki</a></li> 
   <li><a href="http://ntenhoeve.github.io/ReflectDocumentation.html">Documentation as Web Page</a></li> 
-  <li><a href="http://ntenhoeve.github.io/TheReflectFramework_Printable.html">Documentation as a printable Web Page (single page)</a></li> 
+  <li><a href="http://ntenhoeve.github.io/ReflectDocumentation_Printable.html">Documentation as a printable Web Page (single page)</a></li> 
  </ul> 
 </div>
