@@ -1,6 +1,6 @@
 <h3><a href="01-The-Reflect-Framework">The Reflect Framework</a></h3>
 <ul>
- <li><a href="01-The-Reflect-Framework#why-the-reflect-framework-was-developed">Why the Reflect framework was developed</a></li>
+ <li><a href="01-The-Reflect-Framework#why-the-reflect-framework-was-developed">Why the Reflect Framework was developed</a></li>
  <li><a href="01-The-Reflect-Framework#reflect-core-values">Reflect Core Values</a></li>
  <li><a href="01-The-Reflect-Framework#reflect-license">Reflect License</a></li>
  <li><a href="01-The-Reflect-Framework#architecture-of-an-reflect-application">Architecture of an Reflect Application</a></li>
@@ -81,7 +81,7 @@
 <ul></ul>
 <h3><a href="12-Downloads">Downloads</a></h3>
 <ul></ul>
-<h3><a href="13-ReflectDocumentationInterface">ReflectDocumentationInterface</a></h3>
+<h3><a href="13-Reflect-Documentation">Reflect Documentation</a></h3>
 <ul></ul>
 <h3><a href="14-Development">Development</a></h3>
 <ul></ul>
