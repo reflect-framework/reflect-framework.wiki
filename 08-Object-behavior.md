@@ -11,9 +11,9 @@
  <p> <a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s are recognized by the <a href="01-The-Reflect-Framework">ReflectFramework</a> and define how <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s or <a href="07-Action-Methods">ActionMethod</a>s behave (how they act and how they displayed). </p> 
  <a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s are normally located before the declaration of the member: 
  <ul> 
-  <li><a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s for a class: is located before the class key word </li> 
-  <li><a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s for a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>: is located before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a></li> 
-  <li><a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s for an <a href="07-Action-Methods">ActionMethod</a>: is located before the <a href="07-Action-Methods">ActionMethod</a></li> 
+  <li><a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s for a class: are located before the class key word </li> 
+  <li><a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s for a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>: are located before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a></li> 
+  <li><a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s for an <a href="07-Action-Methods">ActionMethod</a>: are located before the <a href="07-Action-Methods">ActionMethod</a></li> 
  </ul> 
  <p></p> 
  <p></p> 

@@ -6,7 +6,7 @@
  <h2 id="TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</h2> 
  <p><a id="Reference_UserInterfaceController"></a> </p>
  <p> The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> is responsible for showing information to the user and processing the information from the user using the objects in the lower layers (see <a href="01-The-Reflect-Framework#architecture-of-an-reflect-application">ReflectArchitecture</a>). </p> 
- <p> See the <a href="09-Reflect-Application-Projects">ReflectApplicationProjects</a> section to learn what types of user interfaces are available, or download all the sources of the <a href="01-The-Reflect-Framework">ReflectFramework</a> projects and see the class hierarchy of the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> class to find all the different user interface implementations. </p> 
+ <p> See the <a href="09-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> section to learn what types of user interfaces are available, or download all the sources of the <a href="01-The-Reflect-Framework">ReflectFramework</a> projects and see the class hierarchy of the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> class to find all the different user interface implementations. </p> 
  <p></p> 
  <p></p> 
 </div>

@@ -1,7 +1,7 @@
 <div id="content">
  <h1 id="TheServiceLayer">The Service Layer</h1> 
  <p><a id="Reference_ServiceLayer"></a> </p>
- <p> The <a href="03-The-Service-Layer">ServiceLayer</a> (sometimes also called <a href="application layer">application layer</a>) gives the user access to the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s so that the user can work on them. </p> 
+ <p> The <a href="03-The-Service-Layer">ServiceLayer</a> (sometimes also called application layer) gives the user access to the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s so that the user can work on them. </p> 
  <p>The <a>ServiceContainer</a> is an <a href="01-The-Reflect-Framework#dependency-injection-container">DependencyInjectionContainer</a> that represents the <a href="03-The-Service-Layer">ServiceLayer</a> and holds and manages <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s. </p> 
  <p> Note that the <a href="03-The-Service-Layer">ServiceLayer</a> is a middle layer (see <a href="01-The-Reflect-Framework#architecture-of-an-reflect-application">ReflectArchitecture</a>): </p> 
  <ul> 

@@ -66,12 +66,12 @@
  <li><a href="08-Object-behavior#validation">Validation</a></li>
  <li><a href="08-Object-behavior#service-object-children">Service Object Children</a></li>
 </ul>
-<h3><a href="09-Reflect-Application-Projects">Reflect Application Projects</a></h3>
+<h3><a href="09-Reflect-Application-Projects-(Getting-started)">Reflect Application Projects (Getting started)</a></h3>
 <ul>
- <li><a href="09-Reflect-Application-Projects#reflect-for-junit">Reflect for JUnit</a></li>
- <li><a href="09-Reflect-Application-Projects#reflect-for-commandline">Reflect for CommandLine</a></li>
- <li><a href="09-Reflect-Application-Projects#reflect-for-javafx">Reflect for JavaFx</a></li>
- <li><a href="09-Reflect-Application-Projects#possible-future-projects">Possible future projects</a></li>
+ <li><a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-junit">Reflect for JUnit</a></li>
+ <li><a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-commandline">Reflect for CommandLine</a></li>
+ <li><a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-javafx">Reflect for JavaFx</a></li>
+ <li><a href="09-Reflect-Application-Projects-(Getting-started)#possible-future-projects">Possible future projects</a></li>
 </ul>
 <h3><a href="10-Reflect-Provider-Projects">Reflect Provider Projects</a></h3>
 <ul>
