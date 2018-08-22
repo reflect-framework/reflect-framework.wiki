@@ -76,10 +76,6 @@
   <li><a href="http://www.openxava.org">Openxava</a> (for Java)</li> 
  </ul> These frame works have merit on their own, but they did not have all the things I was looking for (see 
  <a href="01-The-Reflect-Framework#reflect-core-values">ReflectCoreValues</a>). Specifically: 
- <h3 id="TheReflectFramework_WhyTheReflectFrameworkWasDeveloped_UsePOJOs">Use POJO's</h3> The 
- <a href="http://en.wikipedia.org/wiki/Business_logic">domain objects</a> and service objects (often repository objects) usually extend a convenience class that contains methods to interact with the Apache Isis framework/ object container. Extending such a class is not mandatory, because you can implement these methods in your objects, but to me this still ignores the principle of 
- <a href="https://en.wikipedia.org/wiki/Naked_objects">Naked Objects</a> or 
- <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">POJO’s</a>. 
  <h3 id="TheReflectFramework_WhyTheReflectFrameworkWasDeveloped_EditingObjectsWithoutJPADependency">Editing objects without JPA dependency</h3> I personally dislike the way Apache Isis manages the editing of objects. This is very tightly linked to its 
  <a href="http://en.wikipedia.org/wiki/Persistence_framework">persistence framework</a>. I however believe that objects do not necessarily need to be persisted after its been edited. I prefer a different approach: domain objects can be passed to a method as a method parameter. This method parameter can be edited by a user before a method is executed (depending on how the method is annotated). The domain object/ method parameter may then be handled by a 
  <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> like a persistence service (or not at all). 
@@ -200,16 +196,16 @@
  <ul> 
   <li>It provides the name, icon and description of the application (see <a href="08-Object-behavior">ObjectBehavior</a>)</li> 
   <li>It provides the location of the distribution package (jar, war)</li> 
-  <li>It provides the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> type, needed for the application with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getUserInterfaceControllerClass()</a> method. Each application type (commandline, swing, vaadin) requires different implementations of the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a></li> 
+  <li>It provides the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> type, needed for the application with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getUserInterfaceControllerClass()</a> method. Each application type (e.g. for the command line, desktop, mobile devices or the web) requires different implementations of the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a></li> 
   <li>It provides a list of <a href="03-The-Service-Layer#service-objects">ServiceObject</a> types with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getServiceClasses()</a> method. <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s basically provide the actionable/menu items</li> 
   <li>It provides a list of <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> types that need to be created using dependency injection, with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getDomainClasses()</a> method.</li> 
   <li>It provides a list of <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a> types with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getInfrastructureClasses()</a> method. <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s basically communicate to the outside world (i.e. data base access objects, email clients, soap clients, etc)</li> 
-  <li>It provides the <a href="05-The-Provider-Layer#provider-objects">Provider</a> types with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.get...ProviderClass()</a> methods. <a href="05-The-Provider-Layer#provider-objects">Provider</a> Objects help with <a href="https://en.wikipedia.org/wiki/Cross-cutting_concern">cross cutting concerns</a>. Each application type (commandline, swing, vaadin) requires different implementations of the providers</li> 
+  <li>It provides the <a href="05-The-Provider-Layer#provider-objects">Provider</a> types with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.get...ProviderClass()</a> methods. <a href="05-The-Provider-Layer#provider-objects">Provider</a> Objects help with <a href="https://en.wikipedia.org/wiki/Cross-cutting_concern">cross cutting concerns</a>. Each application type (e.g. for the command line, desktop, mobile devices or the web) requires different implementations of the providers</li> 
  </ul> 
- <p> Each application type (command line, Android, Vaadin, etc..) has its own implementation of <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> to help initializing the framework. See the type hierarchy of <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> to learn which classes can be used and view their java doc to learn how to use them. </p> 
+ <p> Each application type (e.g. for the command line, desktop, mobile devices or the web) has its own implementation of <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> to help initializing the framework. See the type hierarchy of <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> to learn which classes can be used and view their java doc to learn how to use them. </p> 
  <p> If you create a new application you will be extending one of these classes. You will only need to implement some of the methods mentioned above (at least the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getServiceClasses()</a> method). </p> An example of a desktop application: 
  <pre>
- public class AcmeWebShop extends ReflectApplicationForSwing {
+ public class AcmeWebShop extends ReflectApplicationForJavaFx {
  
  	// constructor not displayed
  
@@ -217,19 +213,12 @@
  
  	@Override
  	public List&lt;Class&lt;?&gt;&gt; getServiceClasses() {
- 		List&lt;Class&lt;?&gt;&gt; serviceClasses = new ArrayList&lt;Class&lt;?&gt;&gt;();
- 		serviceClasses.add(ShoppingCartService.class);
- 		serviceClasses.add(ProductService.class);
- 		return serviceClasses;
+ 		return Arrays.asList(ShoppingCartService.class, ProductService.class);
  	}
  
  	@Override
  	public List&lt;Class&lt;?&gt;&gt; getInfrastructureClasses() {
- 		List&lt;Class&lt;?&gt;&gt; infrastructureClasses = new ArrayList&lt;Class&lt;?&gt;&gt;();
- 		infrastructureClasses.add(ProductRepository.class);
- 		infrastructureClasses.add(EmailClient.class);
- 		infrastructureClasses.add(PaymentClient.class);
- 		return infrastructureClasses;
+ 		return Arrays.asList(ProductRepository.class, EmailClient.class, PaymentClient.class);
  	}
  
  }

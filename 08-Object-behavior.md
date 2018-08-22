@@ -46,14 +46,14 @@
  <p> The <a href="01-The-Reflect-Framework">ReflectFramework</a> supports DisplayNames for multiple languages. The <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a> is used to get the default displayNames from a language specific property files. For more information see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>. </p> 
  <h3 id="ObjectBehavior_DisplayName_DisplayNameAnnotation">DisplayName Annotation</h3> 
  <p> </p>
- <p><a id="Reference_DisplayName"></a> In some cases the default <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> does not suffice, in example when: </p>
+ <p><a id="Reference_DisplayName"></a> In some cases the default <a href="08-Object-behavior#displayname-annotation">DisplayName</a> does not suffice, in example when: </p>
  <ul> 
   <li>A different use of capital case is needed</li> 
   <li>Special characters are needed that can not be used in the code</li> 
   <li>The plural form of the default displayName of a ServiceObject is incorrect</li> 
  </ul> 
- <p> In these cases you can use the <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation before the class keyword, before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or before the <a href="07-Action-Methods">ActionMethod</a>. </p> TODO EXAMPLE ACMEWebShop 
- <p> Note that the <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation is intended for the English language only. Use the <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> default if you want to use multiple languages. </p> 
+ <p> In these cases you can use the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> annotation before the class keyword, before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or before a <a href="07-Action-Methods">ActionMethod</a>. </p> TODO EXAMPLE ACMEWebShop 
+ <p> Note that the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> annotation is intended for the English language only. Use the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> default if you want to use multiple languages. </p> 
  <p></p> 
  <p></p> 
  <p></p> 
