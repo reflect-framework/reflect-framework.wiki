@@ -142,17 +142,17 @@
  <h3 id="ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon Annotation</h3> 
  <p> </p>
  <p><a id="Reference_FontIcon"></a> </p>
- <p> You can define the <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> by placing an FontIcon annotation before the class key word of the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> or the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> or before the <a href="07-Action-Methods">ActionMethod</a>. </p> 
+ <p> You can define the <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> by placing an <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> annotation before the class key word of the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> or the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> or before the <a href="07-Action-Methods">ActionMethod</a>. </p> 
  <p> Syntax: <a href="08-Object-behavior#fonticon-annotation">FontIcon</a>(String fontIconUrl) </p> 
- <p> Parameter fontIconUrl: See <a>FontIconUrl</a> </p> 
+ <p> Parameter fontIconUrl: See <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a> </p> 
  <p></p> 
  <p></p> 
  <h3 id="ObjectBehavior_FontIcon_FontIconMethod">FontIcon Method</h3> 
  <p> </p>
  <p><a id="Reference_FontIconMethod"></a> </p>
  <p> Instead of the <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#fonticon-method">FontIconMethod</a>. This allows you to change the icon dynamically during runtime, based on the object state (e.g. when the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> Person is a male or female). </p> 
- <p> Syntax: public string fontIcon&lt;className or <a href="07-Action-Methods">ActionMethod</a>Name&gt;() </p> The return value must be an 
- <a>FontIconUrl</a>. TODO EXAMPLE customer male or female icon 
+ <p> Syntax: public string &lt;className or <a href="07-Action-Methods">ActionMethod</a>Name&gt;FontIcon() </p> The return value must be an 
+ <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a>. TODO EXAMPLE customer male or female icon 
  <p></p> 
  <p></p> 
  <p></p> 

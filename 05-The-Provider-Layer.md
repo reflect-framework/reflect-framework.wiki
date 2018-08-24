@@ -156,7 +156,28 @@
  <p></p> 
  <h2 id="TheProviderLayer_URLProviders">URL Providers</h2> 
  <p> </p>
- <p><a id="Reference_UrlProvider"></a> <a>ReflectUrl</a>'s needs to have a <a href="05-The-Provider-Layer#url-providers">UrlProvider</a> that need to be registered with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getUrlProviderClasses()</a> so that they can be registered with <a>URL.setURLStreamHandlerFactory()</a> (See <a>ReflectUrlStreamHandlerFactory</a>). </p> 
+ <p><a id="Reference_UrlProvider"></a> </p>
+ <p> You can use custom URL's or <a>ReflectUrl</a>'s that are translated to normal URL's using <a href="05-The-Provider-Layer#url-providers">UrlProvider</a>s. <a href="05-The-Provider-Layer#url-providers">UrlProvider</a> that need to be registered with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getUrlProviderClasses()</a> so that they can be registered with <a>URL.setURLStreamHandlerFactory()</a> (See <a>ReflectUrlStreamHandlerFactory</a>). The following paragraphs show examples of <a href="05-The-Provider-Layer#url-providers">UrlProvider</a>s </p> 
+ <h3 id="TheProviderLayer_URLProviders_ApplicationUrlProvider">ApplicationUrlProvider</h3> 
+ <p> </p>
+ <p><a id="Reference_ApplicationUrlProvider"></a> A <a href="05-The-Provider-Layer#applicationurlprovider">ApplicationUrlProvider</a> handles a <a>ApplicationUrl</a>. {@include ApplicationUrl} </p> 
+ <p></p> 
+ <h3 id="TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrlProvider</h3> 
+ <p> </p>
+ <p><a id="Reference_ClassResourceUrlProvider"></a> A <a href="05-The-Provider-Layer#classresourceurlprovider">ClassResourceUrlProvider</a> handles a <a>ClassResourceUrl</a>. {@include ClassResourceUrl} </p> 
+ <p></p> 
+ <h3 id="TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrlProvider</h3> 
+ <p> </p>
+ <p><a id="Reference_FontIconUrlProvider"></a> The <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrlProvider</a> resolves <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a>s. </p>
+ <p><a id="Reference_FontIconUrl"></a> </p>
+ <p> A <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a> is a <a>ReflectUrl</a> that helps to create a reference to a font icon. </p> 
+ <p> The format of a <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a> is: reflect-font-icon://&lt;font name&gt;/&lt;font fontIconUrl&gt;#&lt;uni code&gt; </p> 
+ <p> E.g.: reflect-font-icon://FontAwesomeUrl/META-INF/resources/webjars/font-awesome/4.5.0/ fonts/fontawesome-webfont.ttf#\uf0c9 for a menu/navigation icon </p> 
+ <p> <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a>'s can be used in your code with e.g. FontAwesomeUrl.NAVIGATION </p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
  <p></p>
  <p></p> 
  <p></p> 
