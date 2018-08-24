@@ -156,7 +156,7 @@
  <p></p> 
  <h2 id="TheProviderLayer_URLProviders">URL Providers</h2> 
  <p> </p>
- <p><a id="Reference_UrlProvider"></a> <a>ReflectUrl</a>'s needs to have a <a href="05-The-Provider-Layer#url-providers">UrlProvider</a> that need to be registered with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getUrlProviderClasses()</a> so that they can be registered with <a>URL.setURLStreamHandlerFactory()</a> (See <a>ReflectUrlStreamHandlerFactory</a>). TODO look at a maybe nicer solution: http://stackoverflow.com/questions/15195890/nio2-how-to-generically-map-a-uri-to-a-path </p> 
+ <p><a id="Reference_UrlProvider"></a> <a>ReflectUrl</a>'s needs to have a <a href="05-The-Provider-Layer#url-providers">UrlProvider</a> that need to be registered with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getUrlProviderClasses()</a> so that they can be registered with <a>URL.setURLStreamHandlerFactory()</a> (See <a>ReflectUrlStreamHandlerFactory</a>). </p> 
  <p></p>
  <p></p> 
  <p></p> 

@@ -17,20 +17,12 @@
  </ul> 
  <h3 id="TheReflectFramework_ReflectCoreValues_WrittenInJava">Written in Java</h3> At the time of this writing, 
  <a href="https://java.com">Java</a> is still the 
- <a href="https://www.codingdojo.com/blog/7-most-in-demand-programming-languages-of-2018/">most used programming language</a>. Most developers are able to write (or read) Java code. There are many Java libraries available that can be used in the application, e.g. for: 
- <ul> 
-  <li>Testing or improving code</li> 
-  <li>Logging</li> 
-  <li>Storing or retreiving data (e.g. JPA)</li> 
-  <li>PDF and M$ Excel reading and writing</li> 
-  <li>email clients</li> 
-  <li>etc</li> 
- </ul> 
+ <a href="https://www.codingdojo.com/blog/7-most-in-demand-programming-languages-of-2018/">most used programming language</a>. Most developers are able to write (or read) Java code. There are many Java libraries available that can be used in your application. 
  <h3 id="TheReflectFramework_ReflectCoreValues_ProvideAGoodStructureForApplications">Provide a good structure for applications</h3> 
  <ul> 
   <li>Enforce <a href="http://en.wikipedia.org/wiki/Separation_of_concerns">separation of concerns</a> (see <a href="01-The-Reflect-Framework#architecture-of-an-reflect-application">ReflectArchitecture</a>).</li> 
   <li>Facilitate <a href="http://en.wikipedia.org/wiki/Domain-driven_design">domain driven design</a>.</li> 
-  <li>The <a href="01-The-Reflect-Framework">ReflectFramework</a> should not create a <a href="http://en.wikipedia.org/wiki/Vendor_lock-in">vendor lock-in</a> (not that there is such a thing as an <a href="01-The-Reflect-Framework">ReflectFramework</a> Vendor, since it is open source). <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>'s, <a href="03-The-Service-Layer#service-objects">ServiceObject</a>'s and <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>'s should have no (or almost no) dependencies with the <a href="01-The-Reflect-Framework">ReflectFramework</a> so that it could easily (within a few hours) be replaced with another dependency injection framework (such as <a href="http://en.wikipedia.org/wiki/Spring_Framework">Spring</a>, <a href="http://en.wikipedia.org/wiki/Google_Guice">Guice</a> or <a href="http://picocontainer.codehaus.org/">Pico container</a>, etc...) or visa versa.</li> 
+  <li><a href="02-The-Domain-Layer#domain-objects">DomainObject</a>'s, <a href="03-The-Service-Layer#service-objects">ServiceObject</a>'s and <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>'s should have no (or almost no) dependencies with the <a href="01-The-Reflect-Framework">ReflectFramework</a> so that it could easily be replaced with another dependency injection framework (such as <a href="http://en.wikipedia.org/wiki/Spring_Framework">Spring</a>, <a href="http://en.wikipedia.org/wiki/Google_Guice">Guice</a> or <a href="http://picocontainer.codehaus.org/">Pico container</a>, etc...) or visa versa. You would only need to change some annotations and link it to the other dependency injection framework</li> 
   <li>The <a href="01-The-Reflect-Framework">ReflectFramework</a> must accept <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s that are <a href="https://en.wikipedia.org/wiki/Plain_old_Java_object">Plain Old Java Objects (POJO's)</a>.</li> 
   <li>The <a href="01-The-Reflect-Framework">ReflectFramework</a> exists of a few basic interfaces like <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> and <a href="05-The-Provider-Layer#provider-objects">Provider</a>s that can have multiple different implementations.</li> 
  </ul> 
@@ -86,16 +78,16 @@
  </ul> 
  <h3 id="TheReflectFramework_WhyTheReflectFrameworkWasDeveloped_MissingANakedObjectsWORAFramework">Missing a Naked Objects WORA framework</h3> 
  <a href="https://java.com/">Java</a> was developed with the 
- <a href="https://en.wikipedia.org/wiki/Write_once,_run_anywhere">Write Once Run Anywhere (WORA)</a>philosophy. A lot has changed since. So does WORA still apply for Java? The answer: Yes and No: 
+ <a href="https://en.wikipedia.org/wiki/Write_once,_run_anywhere">Write Once Run Anywhere (WORA)</a> philosophy. A lot has changed since. So does WORA still apply for Java? The answer: Yes and No: 
  <ul> 
-  <li>Yes: The <a href="https://en.wikipedia.org/wiki/Java_virtual_machine">Java Virtual Machine (JVM)</a> can run on almost all devices</li> 
-  <li>No: It is nearly impossible to write a GUI for a desktop, and deploy it as a web application or mobile application or vice-versa</li> 
+  <li>Yes: The <a href="https://en.wikipedia.org/wiki/Java_virtual_machine">Java Virtual Machine (JVM)</a> can run on almost all devices (from PC to devices out in space) and has been very successful on the server side.</li> 
+  <li>No: Apple does not allow the Oracle JVM on its devices and Android devices use Googles JVM which is different. Furthermore: It is nearly impossible to write a GUI for a desktop, and deploy it as a web application or mobile application or vice-versa</li> 
  </ul> Frameworks like 
  <a href="https://facebook.github.io/react-native/">React Native</a>, 
  <a href="https://flutter.io">Google Flutter</a> and 
  <a href="https://www.codenameone.com">Codename One</a> all aim to write code once and execute it on different platforms. The need for such frameworks is obvious: Most of us want our applications to run on as many devices as possible, without having to re-write test and release the (GUI) application for multiple platforms, because this is tedious, no value added, costly work. 
  <p></p> 
- <p> At the time of this writing, none of the existing frameworks can be dispatched to different platforms (e.g. the web, desktop, and mobile devices). The <a href="01-The-Reflect-Framework">ReflectFramework</a> lets you wrap your <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s and <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s, in several native implementations of the <a href="01-The-Reflect-Framework">ReflectFramework</a>. For more information see: <a href="09-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> </p> 
+ <p> At the time of this writing, none of the existing Naked Object frameworks can be dispatched to different platforms (e.g. the command line, desktop, mobile devices and the web). The <a href="01-The-Reflect-Framework">ReflectFramework</a> lets you wrap your <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s and <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s, in several native implementations of the <a href="01-The-Reflect-Framework">ReflectFramework</a>. For more information see: <a href="09-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> </p> 
  <p></p> 
  <p></p> 
  <h2 id="TheReflectFramework_ReflectLicense">Reflect License</h2> 

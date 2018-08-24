@@ -23,7 +23,7 @@
  <p> <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s represent entities; the nouns of the domain. If your application domain is a sales application it’s likely that your domain model contains <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s such as: customers, products and orders. </p> 
  <p> <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s are created by a developer or are reused from an existing application that needs to be re-written. They can be created from scratch or generated from a schema (in example from a <a href="http://en.wikipedia.org/wiki/Database_schema">database schema</a>, <a href="http://nl.wikipedia.org/wiki/XML_Schema">XML schema</a> or <a href="http://en.wikipedia.org/wiki/Web_Services_Description_Language">web service</a>) </p> 
  <h3 id="TheDomainLayer_DomainObjects_Naming">Naming</h3> 
- <p> <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s names are nouns, such as customer, product and order. They basically describe the things that are important in your application. <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s names need to match the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous Language</a> (in terms understood by both users and developers). </p> 
+ <p> <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s names are nouns, such as customer, product and order. They basically describe the things that are important in your application. <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s names are part of the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous Language</a>: in terms understood by both users and developers. </p> 
  <h3 id="TheDomainLayer_DomainObjects_Presentation">Presentation</h3> 
  <p> An <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> can display domain objects in 3 ways:<br /> </p> 
  <ul> 
@@ -44,7 +44,7 @@
  <br /> There are 2 ways to create new 
  <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s: 
  <ul> 
-  <li>Creating a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> with the new keyword:<br /> In example: Order order=new OrderLine()</li> 
+  <li>Creating a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> with the new keyword:<br /> In example: Order order=new Order()</li> 
   <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> to have references to other objects (being other <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s or <a href="05-The-Provider-Layer#provider-objects">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a>DomainContainer</a> with Customer customer=(Customer) domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s using dependency injection you need to:</li> 
   <ul> 
    <li>Add the reference object as a parameter in the constructor and link it to a private field, so that it can be used throughout the class.</li> 

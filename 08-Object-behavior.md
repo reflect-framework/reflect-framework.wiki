@@ -8,7 +8,7 @@
  <h3 id="ObjectBehavior_BehavioralAnnotations">Behavioral Annotations</h3> 
  <p> </p>
  <p><a id="Reference_BehavioralAnnotation"></a> </p>
- <p> <a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s are recognized by the <a href="01-The-Reflect-Framework">ReflectFramework</a> and define how <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s or <a href="07-Action-Methods">ActionMethod</a>s behave (how they act and how they displayed). </p> 
+ <p> <a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s are recognized by the <a href="01-The-Reflect-Framework">ReflectFramework</a> and define how <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s or <a href="07-Action-Methods">ActionMethod</a>s behave (how they act and how they are displayed). </p> 
  <a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s are normally located before the declaration of the member: 
  <ul> 
   <li><a href="08-Object-behavior#behavioral-annotations">BehavioralAnnotation</a>s for a class: are located before the class key word </li> 
@@ -20,10 +20,10 @@
  <h3 id="ObjectBehavior_BehavioralMethods">Behavioral Methods</h3> 
  <p> </p>
  <p><a id="Reference_BehavioralMethod"></a> </p>
- <p> <a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a>s are recognized by the <a href="01-The-Reflect-Framework">ReflectFramework</a> and dynamically define how <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s or <a href="07-Action-Methods">ActionMethod</a>s behave (how they act and how they displayed). Dynamic means that the behavior can change over time, depending on the state of the object (property values). </p> 
+ <p> <a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a>s are recognized by the <a href="01-The-Reflect-Framework">ReflectFramework</a> and dynamically define how <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s or <a href="07-Action-Methods">ActionMethod</a>s behave (how they act and how they displayed). The <a href="01-The-Reflect-Framework">ReflectFramework</a> will call these <a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a>s when the user interface is updated to get the current behavioral values depending on the state of the object (property values) </p> 
  <h3 id="ObjectBehavior_BehavioralMethodConvention">Behavioral Method Convention</h3> 
  <ul> 
-  <li>Syntax: &lt;memberName&gt;&lt;behaviourName&gt;<br /> &lt;memberName&gt;= can be a <a>Class</a>Name, a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> Name or a <a href="07-Action-Methods">ActionMethod</a>Name<br /> &lt;behaviourName&gt;= A behavior like Icon, Hidden, Disabled, Validation, etc </li> 
+  <li>Syntax: &lt;memberName&gt;&lt;behaviourName&gt;<br /> &lt;memberName&gt;= can be a <a>Class</a>Name, a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> Name or a <a href="07-Action-Methods">ActionMethod</a>Name<br /> &lt;behaviourName&gt;= A behavior like FontIcon, Hidden, Disabled, Validation, etc</li> 
   <li><a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a>s do NOT have any parameters</li> 
   <li><a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a>s ALWAYS return a value (see <a href="08-Object-behavior#behavioral-methods">BehavioralMethod.returnType()</a> of the different implementations</li> 
   <li><a href="08-Object-behavior#behavioral-methods">BehavioralMethod</a>s are public</li> 
@@ -40,20 +40,25 @@
  <h2 id="ObjectBehavior_DisplayName">Display Name</h2> 
  <p> </p>
  <p><a id="Reference_DisplayNameModel"></a> </p>
- <p> The <a>Class</a>Names, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> names and <a href="07-Action-Methods">ActionMethod</a>Names are part of the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">ubiquitous language</a> (in terms both understand by users and developers) and should therefore match both the code and user interface. </p> 
+ <p> The <a>Class</a>Names, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> names and <a href="07-Action-Methods">ActionMethod</a>Names are part of the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">ubiquitous language</a> (in terms both understand by users and developers). The <a href="01-The-Reflect-Framework">ReflectFramework</a> therefore displays the same names as used in the program code. </p> 
  <h3 id="ObjectBehavior_DisplayName_DisplayNameDefault">DisplayName Default</h3> 
  <p> <a>Class</a> names, <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> names and <a href="07-Action-Methods">ActionMethod</a> names in the <a href="https://en.wikipedia.org/wiki/Codebase">codebase</a> use names such as OrderService, orderLines, addOrderLine (using no spaces, <a href="https://nl.wikipedia.org/wiki/CamelCase">camelCase</a> and no special characters). If the user is a an human, more user friendly names are needed such as “Orders” “Order lines” and “Add order line”. This format is called the <a href="08-Object-behavior#displayname-annotation">DisplayName</a>. The <a href="01-The-Reflect-Framework">ReflectFramework</a> will automatically convert the names used in the code to a human readable format (<a href="08-Object-behavior#displayname-annotation">DisplayName</a>) when needed. </p> 
  <p> The <a href="01-The-Reflect-Framework">ReflectFramework</a> supports DisplayNames for multiple languages. The <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a> is used to get the default displayNames from a language specific property files. For more information see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>. </p> 
  <h3 id="ObjectBehavior_DisplayName_DisplayNameAnnotation">DisplayName Annotation</h3> 
  <p> </p>
- <p><a id="Reference_DisplayName"></a> In some cases the default <a href="08-Object-behavior#displayname-annotation">DisplayName</a> does not suffice, in example when: </p>
+ <p><a id="Reference_DisplayName"></a> The <a href="01-The-Reflect-Framework">ReflectFramework</a> will automatically convert the names used in the program code to a human readable English format by default. In some cases the default <a href="08-Object-behavior#displayname-annotation">DisplayName</a> does not suffice, in example when: </p>
  <ul> 
   <li>A different use of capital case is needed</li> 
   <li>Special characters are needed that can not be used in the code</li> 
   <li>The plural form of the default displayName of a ServiceObject is incorrect</li> 
  </ul> 
- <p> In these cases you can use the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> annotation before the class keyword, before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or before a <a href="07-Action-Methods">ActionMethod</a>. </p> TODO EXAMPLE ACMEWebShop 
- <p> Note that the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> annotation is intended for the English language only. Use the <a href="08-Object-behavior#displayname-annotation">DisplayName</a> default if you want to use multiple languages. </p> 
+ <p> In these cases you can override the English default text with the language property file or with a <a href="08-Object-behavior#displayname-annotation">DisplayName</a> annotation, The <a href="08-Object-behavior#displayname-annotation">DisplayName</a> annotation is placed: </p> 
+ <ul> 
+  <li>before the class keyword</li> 
+  <li>before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a></li> 
+  <li>or before a <a href="07-Action-Methods">ActionMethod</a></li> 
+ </ul> 
+ <p></p> TODO EXAMPLE ACMEWebShop 
  <p></p> 
  <p></p> 
  <p></p> 
@@ -61,9 +66,9 @@
  <h2 id="ObjectBehavior_Description">Description</h2> 
  <p> </p>
  <p><a id="Reference_DescriptionModel"></a> </p>
- <p> Each <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or <a href="07-Action-Methods">ActionMethod</a> can have a text to explain the class member in more detail. This description is often displayed in a graphical user interface when the user hovers over the property or action menu. </p> 
+ <p> Each <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or <a href="07-Action-Methods">ActionMethod</a> can have a text to explain the class member in more detail. This <a href="08-Object-behavior#description">DescriptionModel</a> is often displayed in a graphical user interface as <a href="https://en.wikipedia.org/wiki/Tooltip">tooltip</a> or can be used by most <a href="https://en.wikipedia.org/wiki/Computer_accessibility">accessibility tools (e.g. for blind people)</a> when the user hovers over the <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or <a href="07-Action-Methods">ActionMethod</a> (menu item) or icon </p> 
  <h3 id="ObjectBehavior_Description_DescriptionDefault">Description Default</h3> 
- <p> By default the description is the same as the default <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a>, therefore it is recommended to override the default value where needed. You can override the default value by defining the description in the language property files (see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>) or by adding a description annotation. </p> 
+ <p> By default the description is the same as the default <a href="08-Object-behavior#displayname-annotation">DisplayName</a>, therefore it is recommended to override the default value where needed. You can override the default value by by adding the <a href="08-Object-behavior#description-annotation">Description</a> in the language property files (see <a href="05-The-Provider-Layer#language-provider">LanguageProvider</a>) or by adding a description annotation. </p> 
  <h3 id="ObjectBehavior_Description_DescriptionAnnotation">Description Annotation</h3> 
  <p> </p>
  <p><a id="Reference_Description"></a> </p>
@@ -100,46 +105,54 @@
  <p></p> 
  <p></p> 
  <p></p> 
- <h2 id="ObjectBehavior_Icon">Icon</h2> 
+ <h2 id="ObjectBehavior_FontIcon">FontIcon</h2> 
  <p> </p>
- <p><a id="Reference_IconModelFactory"></a> </p>
- <p><a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> objects, <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s and <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s can have icons that are displayed in graphical user interfaces. These icons help the user to quickly identify what they are looking at.</p> 
- <h3 id="ObjectBehavior_Icon_IconDefault">Icon Default</h3> 
- <p> </p>
- <p><a id="Reference_IconDefaultModel"></a> The <a href="01-The-Reflect-Framework">ReflectFramework</a> will try to find an image with the same <a>Class</a>Name or <a href="07-Action-Methods">ActionMethod</a>Name but with the “.png” extension in the same package. </p>
+ <p><a id="Reference_FontIconModelFactory"></a> </p>
+ <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s ,<a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s and <a href="07-Action-Methods">ActionMethod</a>s can have <a href="https://www.sitepoint.com/introduction-icon-fonts-font-awesome-icomoon/">FontIcons</a> that are displayed in graphical user interfaces. These icons help the user to quickly identify what they are looking at. </p> 
+ <p> <a href="https://www.sitepoint.com/introduction-icon-fonts-font-awesome-icomoon/">Fonticons</a> have become very popular in graphical user interface design. Icon fonts are just fonts. However, instead of containing letters or numbers, they contain symbols and glyphs that can be used in a graphical user interface. Advantages of font icons over <a href="https://en.wikipedia.org/wiki/Image_file_formats#Raster_formats">raster format files</a>: </p> 
  <ul> 
-  <li>Filename signature for object icon: &lt;package&gt;/&lt;className&gt;.png (e.g. c:/MyProject/bin/com/acme/web/shop/customer/CustomerService.png)</li> 
-  <li>Filename signature for ActionMethod icon: &lt;package&gt;/&lt;className&gt;_&lt;actionMethodName&gt;.png (e.g. c:/MyProject/bin/com/acme/web/shop/customer/CustomerService_findCustomer.png) </li> 
- </ul> 
- <p> No icon will be displayed when the icon file can not be found. </p> 
- <p> Currently the PNG image format is the only format that is supported. Adding more image types will slow down lookup performance. </p> 
- <p></p> 
- <p></p> 
- <h3 id="ObjectBehavior_Icon_IconAnnotation">Icon Annotation</h3> 
- <p> </p>
- <p><a id="Reference_Icon"></a> </p>
- <p> If you do not want to use the default icon, you can define an alternative icon by placing an Icon annotation before the “class” key word or before the <a href="07-Action-Methods">ActionMethod</a>. </p> 
- <p> Syntax: <a href="08-Object-behavior#icon-annotation">Icon</a>(String iconURL) </p> 
- <p> Parameter iconURI: image or unicode character to be used as an icon </p> The iconURL can be a: 
- <ul> 
-  <li><a>FontIconUrl</a> <b>Note that this is the preferred way of defining an icon</b></li> 
-  <li><a>ApplicationUrl</a></li> 
-  <li>&lt;fileName&gt; e.g. Cut.jpg that will be located in the &lt;imageFolder&gt;/Cut.jpg</li> 
-  <li>&lt;relativePath&gt;/&lt;fileName&gt; e.g. /edit/Cut.jpg that will be located in the &lt;imageFolder&gt;/edit/Cut.jpg</li> 
-  <li>&lt;absolutePath&gt;/&lt;fileName&gt; e.g. file://c:/MyProject/images/Cut.jpg, or you can use the ReflectIconUri class to give you an absolute URI to one of the standard icons.</li> 
+  <li>Browsers are usually faster in rendering fonts than loading image files. </li> 
+  <li>Fonts Icons are <a href="https://en.wikipedia.org/wiki/Vector_graphics">vector graphics</a>, so they scale well at any size.</li> 
+  <li>As font icons are text characters, all icons can be styled in the same way (size, color, shadow, etc)</li> 
  </ul> 
  <p></p> 
- <p></p> 
- <h3 id="ObjectBehavior_Icon_IconMethod">Icon Method</h3> 
- <p> </p>
- <p><a id="Reference_IconMethod"></a> </p>
- <p> Instead of the <a href="08-Object-behavior#icon-annotation">Icon</a> annotation you can also define the icon with a <a href="08-Object-behavior#icon-method">IconMethod</a>. This allows you to change the icon dynamically during runtime, based on state (e.g. when the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> Person is a male or female). </p> 
- <p> Syntax: public string icon&lt;className or actionMethodName&gt;() </p> The return value must be an iconURI, which can be a: 
+ <p> There are many free font icons that you can use in your application (e.g. download or include with a build tool like <a href="https://maven.apache.org/">Maven</a>). Examples of free Icon fonts are: </p> 
  <ul> 
-  <li> &lt;fileName&gt; e.g. Cut.jpg that will be located in the &lt;imageFolder&gt;/Cut.jpg</li> 
-  <li>&lt;relativePath&gt;/&lt;fileName&gt; e.g. /edit/Cut.jpg that will be located in the &lt;imageFolder&gt;/edit/Cut.jpg</li> 
-  <li>&lt;absolutePath&gt;/&lt;fileName&gt; e.g. file://c:/MyProject/images/Cut.jpg, or you can use the ReflectIconUri class to give you an absolute URI to one of the standard icons.</li> 
- </ul> TODO EXAMPLE customer male or female icon 
+  <li><a href="https://material.io/tools/icons/">Google Material Icons</a></li> 
+  <li><a href="https://fontawesome.com">Font Awesome</a></li> 
+  <li><a href="https://speckyboy.com/free-icon-fonts/">and many more...</a></li> 
+ </ul> 
+ <p></p> 
+ <p> There are free online tools to create your own icon font, e.g by: importing from icons from their (free) database, other (free) icon fonts or <a href="https://en.wikipedia.org/wiki/Scalable_Vector_Graphics"> XML-based vector image format (SVG)</a> from other (free) web sites. Example of web site that help you build your icon font are: </p> 
+ <ul> 
+  <li><a href="http://fontastic.me">Fontastic</a></li> 
+  <li><a href="https://icomoon.io">Icomoon</a></li> 
+  <li><a href="https://www.flaticon.com">FlatIcon</a></li> 
+ </ul> 
+ <p></p> Note that the icon is also linked to the 
+ <a href="08-Object-behavior#description-annotation">Description</a> of that class so that it can be displayed as a 
+ <a href="https://en.wikipedia.org/wiki/Tooltip">tooltip</a> or can be used by most 
+ <a href="https://en.wikipedia.org/wiki/Computer_accessibility">accessibility tools (e.g. for blind people)</a> when the user hovers over the icon. 
+ <h3 id="ObjectBehavior_FontIcon_FontIconDefault">FontIcon Default</h3> 
+ <p> </p>
+ <p><a id="Reference_FontIconNoUrlModel"></a> </p>
+ <p> The default is no <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> </p> 
+ <p></p> 
+ <p></p> 
+ <h3 id="ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon Annotation</h3> 
+ <p> </p>
+ <p><a id="Reference_FontIcon"></a> </p>
+ <p> You can define the <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> by placing an FontIcon annotation before the class key word of the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> or the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> or before the <a href="07-Action-Methods">ActionMethod</a>. </p> 
+ <p> Syntax: <a href="08-Object-behavior#fonticon-annotation">FontIcon</a>(String fontIconUrl) </p> 
+ <p> Parameter fontIconUrl: See <a>FontIconUrl</a> </p> 
+ <p></p> 
+ <p></p> 
+ <h3 id="ObjectBehavior_FontIcon_FontIconMethod">FontIcon Method</h3> 
+ <p> </p>
+ <p><a id="Reference_FontIconMethod"></a> </p>
+ <p> Instead of the <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#fonticon-method">FontIconMethod</a>. This allows you to change the icon dynamically during runtime, based on the object state (e.g. when the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> Person is a male or female). </p> 
+ <p> Syntax: public string fontIcon&lt;className or <a href="07-Action-Methods">ActionMethod</a>Name&gt;() </p> The return value must be an 
+ <a>FontIconUrl</a>. TODO EXAMPLE customer male or female icon 
  <p></p> 
  <p></p> 
  <p></p> 
@@ -189,10 +202,9 @@
   <li>Depending on the state of a <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> you do not want the user to edit certain <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a></li> 
   <li>Depending on the state of a <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> you do not want a user to invoke an <a href="07-Action-Methods">ActionMethod</a> (e.g. prevent invoking <a href="07-Action-Methods">ActionMethod</a> “submit” once the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> already is submitted)</li> 
   <li>Because a user is not authorized to edit a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> Value</li> 
-  <li>Because a user is not authorized to invoke an <a href="07-Action-Methods">ActionMethod</a></li> 
  </ul> 
  <p></p> 
- <p> Note that if an user is not authorized to change a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or call an <a href="07-Action-Methods">ActionMethod</a> it is best to hide the method or property instead of disabling it. In general you do not want to confuse users (clutter the user interface) with options that they are not allowed to use anyway. </p> 
+ <p> Important note: If an user is not authorized to change a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or call an <a href="07-Action-Methods">ActionMethod</a> it is best to hide the method or property instead of disabling it. In general you do not want to confuse users (clutter the user interface) with options that they are not allowed to use anyway. Disabled <a href="07-Action-Methods">ActionMethod</a>s <a href="https://axesslab.com/disabled-buttons-suck/">have a bad impact on usability</a>. </p> 
  <h3 id="ObjectBehavior_Disabled_DisabledAnnotation">Disabled Annotation</h3> 
  <p> </p>
  <p><a id="Reference_Disabled"></a> </p>
