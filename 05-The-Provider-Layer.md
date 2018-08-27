@@ -141,7 +141,7 @@
  <p></p> 
  <h2 id="TheProviderLayer_ReflectionProvider">Reflection Provider</h2> 
  <p> </p>
- <p><a id="Reference_ReflectionProvider"></a> The <a href="05-The-Provider-Layer#reflection-provider">ReflectionProvider</a> provides information on objects ( <a>ClassInfo</a>), properties (<a>PropertyInfo</a>) of <a href="07-Action-Methods">ActionMethod</a> (<a>ActionMethodInfo</a>) using <a href="https://en.wikipedia.org/wiki/Reflection_(computer_programming)">reflection</a>. The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> uses this information to know how the user interface should look like and behave. You can use the <a href="05-The-Provider-Layer#reflection-provider">ReflectionProvider</a> in your code when you need meta information (See <a href="01-The-Reflect-Framework#constructor-injection">ConstructionInjection</a>) TODO Code example </p> 
+ <p><a id="Reference_ReflectionProvider"></a> The <a href="05-The-Provider-Layer#reflection-provider">ReflectionProvider</a> provides information on objects ( <a>ApplicationInfo</a>), properties (<a>PropertyInfo</a>) of <a href="07-Action-Methods">ActionMethod</a> (<a>ActionMethodInfo</a>) using <a href="https://en.wikipedia.org/wiki/Reflection_(computer_programming)">reflection</a>. The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> uses this information to know how the user interface should look like and behave. You can use the <a href="05-The-Provider-Layer#reflection-provider">ReflectionProvider</a> in your code when you need meta information (See <a href="01-The-Reflect-Framework#constructor-injection">ConstructionInjection</a>) TODO Code example </p> 
  <p></p> 
  <h2 id="TheProviderLayer_AboutProvider">About Provider</h2> 
  <p> </p>
@@ -157,7 +157,7 @@
  <h2 id="TheProviderLayer_URLProviders">URL Providers</h2> 
  <p> </p>
  <p><a id="Reference_UrlProvider"></a> </p>
- <p> You can use custom URL's or <a>ReflectUrl</a>'s that are translated to normal URL's using <a href="05-The-Provider-Layer#url-providers">UrlProvider</a>s. <a href="05-The-Provider-Layer#url-providers">UrlProvider</a> that need to be registered with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getUrlProviderClasses()</a> so that they can be registered with <a>URL.setURLStreamHandlerFactory()</a> (See <a>ReflectUrlStreamHandlerFactory</a>). The following paragraphs show examples of <a href="05-The-Provider-Layer#url-providers">UrlProvider</a>s </p> 
+ <p> You can use custom URL's or <a>ReflectUrl</a>'s that are translated to normal URL's using <a href="05-The-Provider-Layer#url-providers">UrlProvider</a>s. <a href="05-The-Provider-Layer#url-providers">UrlProvider</a>s need to be registered with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getUrlProviderClasses()</a> so that they can be registered with <a>URL.setURLStreamHandlerFactory()</a> (See <a>ReflectUrlStreamHandlerFactory</a>). The following paragraphs show examples of <a href="05-The-Provider-Layer#url-providers">UrlProvider</a>s </p> 
  <h3 id="TheProviderLayer_URLProviders_ApplicationUrlProvider">ApplicationUrlProvider</h3> 
  <p> </p>
  <p><a id="Reference_ApplicationUrlProvider"></a> A <a href="05-The-Provider-Layer#applicationurlprovider">ApplicationUrlProvider</a> handles a <a href="05-The-Provider-Layer#applicationurlprovider">ApplicationUrl</a>. </p>
@@ -173,7 +173,7 @@
  <p><a id="Reference_ClassResourceUrlProvider"></a> A <a href="05-The-Provider-Layer#classresourceurlprovider">ClassResourceUrlProvider</a> handles a <a href="05-The-Provider-Layer#classresourceurlprovider">ClassResourceUrl</a>. </p>
  <p><a id="Reference_ClassResourceUrl"></a> </p>
  <p> A <a href="05-The-Provider-Layer#classresourceurlprovider">ClassResourceUrl</a> is a <a>ReflectUrl</a> that helps to create a reference to a class resource (See <a>Class.getResource(String)</a>) </p> 
- <p> The format of a <a href="05-The-Provider-Layer#applicationurlprovider">ApplicationUrl</a> is: reflect-class-resource://&lt;class path&gt;/&lt;resource name&gt; </p> 
+ <p> The format of a <a href="05-The-Provider-Layer#classresourceurlprovider">ClassResourceUrl</a> is: reflect-class-resource://&lt;class path&gt;/&lt;resource name&gt; </p> 
  <p> E.g.: reflect-class-resource://com.acme.SalesApp/sales.png; (for a sales.png file in the com.acme package, next to the SalesApp class) </p> 
  <p></p> 
  <p></p> 
@@ -182,9 +182,9 @@
  <p> </p>
  <p><a id="Reference_FontIconUrlProvider"></a> The <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrlProvider</a> resolves <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a>s. </p>
  <p><a id="Reference_FontIconUrl"></a> </p>
- <p> A <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a> is a <a>ReflectUrl</a> that helps to create a reference to a font icon. </p> 
+ <p> A <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a> is a <a>ReflectUrl</a> that helps to create a reference to a <a href="08-Object-behavior#fonticon-annotation">FontIcon</a>. </p> 
  <p> The format of a <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a> is: reflect-font-icon://&lt;font name&gt;/&lt;font fontIconUrl&gt;#&lt;uni code&gt; </p> 
- <p> E.g.: reflect-font-icon://FontAwesome/META-INF/resources/webjars/font-awesome/4.5.0/ fonts/fontawesome-webfont.ttf#\uf0c9 for a menu/navigation icon </p> 
+ <p> E.g.: reflect-font-icon://FontAwesome/META-INF/resources/webjars/font-awesome/4.5.0/ fonts/fontawesome-webfont.ttf#F0C9 for a menu/navigation icon </p> 
  <p> <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a>'s can be used in your code with e.g. FontAwesomeUrl.NAVIGATION </p> 
  <p></p> 
  <p></p> 

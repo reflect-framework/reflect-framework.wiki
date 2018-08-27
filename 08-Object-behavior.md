@@ -109,14 +109,14 @@
  <p> </p>
  <p><a id="Reference_FontIconModelFactory"></a> </p>
  <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s ,<a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s and <a href="07-Action-Methods">ActionMethod</a>s can have <a href="https://www.sitepoint.com/introduction-icon-fonts-font-awesome-icomoon/">FontIcons</a> that are displayed in graphical user interfaces. These icons help the user to quickly identify what they are looking at. </p> 
- <p> <a href="https://www.sitepoint.com/introduction-icon-fonts-font-awesome-icomoon/">Fonticons</a> have become very popular in graphical user interface design. Icon fonts are just fonts. However, instead of containing letters or numbers, they contain symbols and glyphs that can be used in a graphical user interface. Advantages of font icons over <a href="https://en.wikipedia.org/wiki/Image_file_formats#Raster_formats">raster format files</a>: </p> 
+ <p> <a href="https://www.sitepoint.com/introduction-icon-fonts-font-awesome-icomoon/">Fonticons</a> have become very popular in graphical user interface design. ApplicationIcon fonts are just fonts. However, instead of containing letters or numbers, they contain symbols and glyphs that can be used in a graphical user interface. Advantages of font icons over <a href="https://en.wikipedia.org/wiki/Image_file_formats#Raster_formats">raster format files</a>: </p> 
  <ul> 
   <li>Browsers are usually faster in rendering fonts than loading image files. </li> 
   <li>Fonts Icons are <a href="https://en.wikipedia.org/wiki/Vector_graphics">vector graphics</a>, so they scale well at any size.</li> 
   <li>As font icons are text characters, all icons can be styled in the same way (size, color, shadow, etc)</li> 
  </ul> 
  <p></p> 
- <p> There are many free font icons that you can use in your application (e.g. download or include with a build tool like <a href="https://maven.apache.org/">Maven</a>). Examples of free Icon fonts are: </p> 
+ <p> There are many free font icons that you can use in your application (e.g. download or include with a build tool like <a href="https://maven.apache.org/">Maven</a>). Examples of free ApplicationIcon fonts are: </p> 
  <ul> 
   <li><a href="https://material.io/tools/icons/">Google Material Icons</a></li> 
   <li><a href="https://fontawesome.com">Font Awesome</a></li> 
@@ -153,6 +153,37 @@
  <p> Instead of the <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#fonticon-method">FontIconMethod</a>. This allows you to change the icon dynamically during runtime, based on the object state (e.g. when the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> Person is a male or female). </p> 
  <p> Syntax: public string &lt;className or <a href="07-Action-Methods">ActionMethod</a>Name&gt;FontIcon() </p> The return value must be an 
  <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a>. TODO EXAMPLE customer male or female icon 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_ApplicationIcon">ApplicationIcon</h2> 
+ <p> </p>
+ <p><a id="Reference_ApplicationIconModelFactory"></a> </p>
+ <p> With a <a href="08-Object-behavior#applicationicon-annotation">ApplicationIcon</a> the graphical user interface of a <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> can easily identified by the user. This icon is a file that contains an image. The type, size and depends on the type(platforms) of your application. In example: </p> 
+ <ul> 
+  <li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/stage/Stage.html#getIcons--">Icon requirements for JavaFX (desktop) applications</a></li> 
+  <li><a href="https://developer.android.com/studio/write/image-asset-studio">Icon requirements for Android (mobile) applications</a></li> 
+  <li><a href="https://en.m.wikipedia.org/wiki/Favicon">Icon requirements for Web applications</a></li> 
+ </ul> 
+ <p></p> 
+ <h3 id="ObjectBehavior_ApplicationIcon_ApplicationIconDefault">ApplicationIcon Default</h3> 
+ <p> The default is no <a href="08-Object-behavior#applicationicon-annotation">ApplicationIcon</a> </p> 
+ <h3 id="ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon Annotation</h3> 
+ <p> </p>
+ <p><a id="Reference_ApplicationIcon"></a> </p>
+ <p> You can define the <a href="08-Object-behavior#applicationicon-annotation">ApplicationIcon</a> by placing an <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> annotation before the “class” of the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a>. </p> 
+ <p> Syntax: <a href="08-Object-behavior#applicationicon-annotation">ApplicationIcon</a>(String iconURL) </p> 
+ <p> Parameter iconURI: a URL to a image file. Best practice is to put the icon file in the package of the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> class and refer to it using a <a href="05-The-Provider-Layer#classresourceurlprovider">ClassResourceUrl</a>. TODO: example. </p> 
+ <p></p> 
+ <p></p> 
+ <h3 id="ObjectBehavior_ApplicationIcon_ApplicationIconMethod">ApplicationIcon Method</h3> 
+ <p> </p>
+ <p><a id="Reference_ApplicationIconMethod"></a> </p>
+ <p> Instead of the <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#applicationicon-method">ApplicationIconMethod</a>. This allows you to change the icon dynamically during runtime, based on state (e.g. when the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> Person is a male or female). </p> 
+ <p> Syntax: public string &lt;ApplicationClassName&gt;ApplicationIcon() </p> The return value must be an a URL to the 
+ <a href="08-Object-behavior#applicationicon-annotation">ApplicationIcon</a> file, e.g. a 
+ <a href="05-The-Provider-Layer#classresourceurlprovider">ClassResourceUrl</a>. TODO EXAMPLE of a changing application icon 
  <p></p> 
  <p></p> 
  <p></p> 

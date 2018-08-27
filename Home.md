@@ -56,6 +56,7 @@
  <li><a href="08-Object-behavior#description">Description</a></li>
  <li><a href="08-Object-behavior#title">Title</a></li>
  <li><a href="08-Object-behavior#fonticon">FontIcon</a></li>
+ <li><a href="08-Object-behavior#applicationicon">ApplicationIcon</a></li>
  <li><a href="08-Object-behavior#hidden">Hidden</a></li>
  <li><a href="08-Object-behavior#disabled">Disabled</a></li>
  <li><a href="08-Object-behavior#order">Order</a></li>
