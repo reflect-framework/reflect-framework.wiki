@@ -67,22 +67,28 @@
  <li><a href="08-Object-behavior#validation">Validation</a></li>
  <li><a href="08-Object-behavior#service-object-children">Service Object Children</a></li>
 </ul>
-<h3><a href="09-Reflect-Application-Projects-(Getting-started)">Reflect Application Projects (Getting started)</a></h3>
+<h3><a href="09-Graphical-Design-Rules">Graphical Design Rules</a></h3>
 <ul>
- <li><a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-junit">Reflect for JUnit</a></li>
- <li><a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-commandline">Reflect for CommandLine</a></li>
- <li><a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-javafx">Reflect for JavaFx</a></li>
- <li><a href="09-Reflect-Application-Projects-(Getting-started)#possible-future-projects">Possible future projects</a></li>
+ <li><a href="09-Graphical-Design-Rules#google's-material-design">Google's Material Design</a></li>
+ <li><a href="09-Graphical-Design-Rules#responsive-design">Responsive Design</a></li>
+ <li><a href="09-Graphical-Design-Rules#colors">Colors</a></li>
 </ul>
-<h3><a href="10-Reflect-Provider-Projects">Reflect Provider Projects</a></h3>
+<h3><a href="10-Reflect-Application-Projects-(Getting-started)">Reflect Application Projects (Getting started)</a></h3>
 <ul>
- <li><a href="10-Reflect-Provider-Projects#reflectprovidertomcatauthorization">ReflectProviderTomcatAuthorization</a></li>
+ <li><a href="10-Reflect-Application-Projects-(Getting-started)#reflect-for-junit">Reflect for JUnit</a></li>
+ <li><a href="10-Reflect-Application-Projects-(Getting-started)#reflect-for-commandline">Reflect for CommandLine</a></li>
+ <li><a href="10-Reflect-Application-Projects-(Getting-started)#reflect-for-javafx">Reflect for JavaFx</a></li>
+ <li><a href="10-Reflect-Application-Projects-(Getting-started)#possible-future-projects">Possible future projects</a></li>
 </ul>
-<h3><a href="11-Reflect-Infrastructure-Projects">Reflect Infrastructure Projects</a></h3>
+<h3><a href="11-Reflect-Provider-Projects">Reflect Provider Projects</a></h3>
+<ul>
+ <li><a href="11-Reflect-Provider-Projects#reflectprovidertomcatauthorization">ReflectProviderTomcatAuthorization</a></li>
+</ul>
+<h3><a href="12-Reflect-Infrastructure-Projects">Reflect Infrastructure Projects</a></h3>
 <ul></ul>
-<h3><a href="12-Downloads">Downloads</a></h3>
+<h3><a href="13-Downloads">Downloads</a></h3>
 <ul></ul>
-<h3><a href="13-Documentation">Documentation</a></h3>
+<h3><a href="14-Documentation">Documentation</a></h3>
 <ul></ul>
-<h3><a href="14-Development">Development</a></h3>
+<h3><a href="15-Development">Development</a></h3>
 <ul></ul>

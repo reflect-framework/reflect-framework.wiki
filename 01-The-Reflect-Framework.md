@@ -3,7 +3,7 @@
  <p><a id="Reference_ReflectFramework"></a> </p>
  <p> The <a href="01-The-Reflect-Framework">ReflectFramework</a> is a light weight <a href="http://en.wikipedia.org/wiki/Java_(programming_language)">Java</a> <a href="http://en.wikipedia.org/wiki/Application_framework">Application Framework</a> for creating <a href="https://en.wikipedia.org/wiki/Business_software">business like applications</a> that can view and manipulate information by using <a href="https://en.wikipedia.org/wiki/Form_(document)">forms</a> and <a href="https://en.wikipedia.org/wiki/Table_(information)">tables</a>. </p> 
  <p> With the <a href="01-The-Reflect-Framework">ReflectFramework</a> you only need to create <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s. The <a href="01-The-Reflect-Framework">ReflectFramework</a> provides you the <a href="https://en.wikipedia.org/wiki/User_interface">user interface</a>, without writing any <a href="https://en.wikipedia.org/wiki/User_interface">user interface</a> code. This means that the <a href="01-The-Reflect-Framework">ReflectFramework</a> is ideal for rapid prototyping, rapid development or to learn programming (e.g. to teach: <a href="https://en.wikipedia.org/wiki/Object-oriented_programming">Object Oriented Programming</a> or <a href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven Design</a>). </p> 
- <p> The <a href="01-The-Reflect-Framework">ReflectFramework</a> provides different <a href="https://en.wikipedia.org/wiki/User_interface">user interface</a> implementations that you can use for your <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s. Please read the <a href="09-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> section to learn what <a href="https://en.wikipedia.org/wiki/User_interface">user interfaces</a> are available and how to get started. If you want to know more about the details of the <a href="01-The-Reflect-Framework">ReflectFramework</a>, keep reading.... </p> 
+ <p> The <a href="01-The-Reflect-Framework">ReflectFramework</a> provides different <a href="https://en.wikipedia.org/wiki/User_interface">user interface</a> implementations that you can use for your <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s. Please read the <a href="10-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> section to learn what <a href="https://en.wikipedia.org/wiki/User_interface">user interfaces</a> are available and how to get started. If you want to know more about the details of the <a href="01-The-Reflect-Framework">ReflectFramework</a>, keep reading.... </p> 
  <h2 id="TheReflectFramework_ReflectCoreValues">Reflect Core Values</h2> 
  <p> </p>
  <p><a id="Reference_ReflectCoreValues"></a> The <a href="01-The-Reflect-Framework">ReflectFramework</a> is designed around the following core values: </p>
@@ -32,7 +32,7 @@
   <li><a href="https://en.wikipedia.org/wiki/Flat_design">Flat design</a>: A minimalist graphical user interface that does not distract the user in executing his or her tasks, e.g. like Google's <a href="https://material.io/design/">Material Design</a></li> 
  </ul> 
  <h3 id="TheReflectFramework_ReflectCoreValues_WriteOnceAndDeployAsDifferentTypeOfApplications">Write once and deploy as different type of applications</h3> 
- <p> The <a href="01-The-Reflect-Framework">ReflectFramework</a> allows you to write your code once, and deploy it as different types of applications without much of a hassle. See the <a href="09-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> for more information. </p> 
+ <p> The <a href="01-The-Reflect-Framework">ReflectFramework</a> allows you to write your code once, and deploy it as different types of applications without much of a hassle. See the <a href="10-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> for more information. </p> 
  <h3 id="TheReflectFramework_ReflectCoreValues_SimpleToConfigure">Simple to configure</h3> The 
  <a href="01-The-Reflect-Framework">ReflectFramework</a> has no configuration files (see 
  <a href="http://www.martinfowler.com/articles/injection.html#CodeOrConfigurationFiles">“Code or configuration files”</a> section in Martin Fowlers article for the arguments why).
@@ -87,7 +87,7 @@
  <a href="https://flutter.io">Google Flutter</a> and 
  <a href="https://www.codenameone.com">Codename One</a> all aim to write code once and execute it on different platforms. The need for such frameworks is obvious: Most of us want our applications to run on as many devices as possible, without having to re-write test and release the (GUI) application for multiple platforms, because this is tedious, no value added, costly work. 
  <p></p> 
- <p> At the time of this writing, none of the existing Naked Object frameworks can be dispatched to different platforms (e.g. the command line, desktop, mobile devices and the web). The <a href="01-The-Reflect-Framework">ReflectFramework</a> lets you wrap your <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s and <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s, in several native implementations of the <a href="01-The-Reflect-Framework">ReflectFramework</a>. For more information see: <a href="09-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> </p> 
+ <p> At the time of this writing, none of the existing Naked Object frameworks can be dispatched to different platforms (e.g. the command line, desktop, mobile devices and the web). The <a href="01-The-Reflect-Framework">ReflectFramework</a> lets you wrap your <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s and <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>s, in several native implementations of the <a href="01-The-Reflect-Framework">ReflectFramework</a>. For more information see: <a href="10-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> </p> 
  <p></p> 
  <p></p> 
  <h2 id="TheReflectFramework_ReflectLicense">Reflect License</h2> 
@@ -100,7 +100,7 @@
  <ul> 
   <li>Separation of concerns (separate responsibilities within the application into different layers).</li> 
   <li>Low coupling between layers, high cohesion within them.</li> 
-  <li>User interface modules should contain no business logic.</li> 
+  <li>UserTestObject interface modules should contain no business logic.</li> 
   <li>Layers should be testable individual.</li> 
   <li>Business logic layers contain no user interface and don't refer to user interface modules.</li> 
   <li>No circular references between layers.</li> 
@@ -215,14 +215,14 @@
  
  }
  </pre> 
- <p> For more (detailed) examples see the <a href="09-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> section. </p> 
+ <p> For more (detailed) examples see the <a href="10-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> section. </p> 
  <p></p> 
  <p></p> 
  <h2 id="TheReflectFramework_StartingANewReflectProject">Starting a new Reflect Project</h2> 
  <p> </p>
  <p><a id="Reference_ReflectStartingANewProject"></a> </p>
  <p> How you create a new <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> depends on the type of application type that you want to create. </p> 
- <p> First decide on the type of application you want to create. Then look up the corresponding paragraph in the <a href="09-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> section. There you will learn how to create a java project that contains an application class that extends the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> class. This class will initialize and start the <a href="01-The-Reflect-Framework">ReflectFramework</a>. This class also contains methods that you need to implement to provide the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> classes and <a href="04-The-Infrastructure-Layer">InfrastructureLayer</a> classes that are required in the application. </p> 
+ <p> First decide on the type of application you want to create. Then look up the corresponding paragraph in the <a href="10-Reflect-Application-Projects-(Getting-started)">ReflectApplicationProjects</a> section. There you will learn how to create a java project that contains an application class that extends the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> class. This class will initialize and start the <a href="01-The-Reflect-Framework">ReflectFramework</a>. This class also contains methods that you need to implement to provide the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> classes and <a href="04-The-Infrastructure-Layer">InfrastructureLayer</a> classes that are required in the application. </p> 
  <p></p> 
  <p></p> 
  <p></p> 
