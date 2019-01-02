@@ -25,7 +25,7 @@
  <p> </p>
  <p></p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceApplicationBar">Graphical User Interface Application Bar</h2>
- <p><a id="Reference_ApplicationBar"></a> </p>
+ <p><a id="Reference_ApplicationBar"></a> TODO PICTURE <a href="06-The-UserInterface-Layer#graphical-user-interface-application-bar">ApplicationBar</a> </p>
  <p> A <a href="06-The-UserInterface-Layer#graphical-user-interface-application-bar">ApplicationBar</a> is a <a>ReflectGuiComponent</a>. It is located at the top over the whole width of the application.It provides content and actions related to the current screen. It’s used for branding, screen titles, navigation, and actions. </p> 
  <h3 id="TheUserInterfaceLayer_GraphicalUserInterfaceApplicationBar_Principles">Principles</h3> 
  <ul> 
@@ -50,7 +50,7 @@
  <a href="03-The-Service-Layer#service-objects">ServiceObject</a> is always displayed as a sub menu 
  <p></p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceTabs">Graphical User Interface Tabs</h2>
- <p><a id="Reference_Tab"></a> </p>
+ <p><a id="Reference_Tab"></a> TODO PICTURE Tabs </p>
  <p> A <a href="06-The-UserInterface-Layer#graphical-user-interface-tabs">Tab</a> is a <a>ReflectGuiComponent</a> on which some kind of information is displayed. This is often a <a href="06-The-UserInterface-Layer#form-tab">FormTab</a> or a <a href="06-The-UserInterface-Layer#table-tab">TableTab</a> that show the results or parameter of a <a href="07-Action-Methods">ActionMethod</a>. A graphical user interface of a <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> can have multiple tabs at the same time (see <a href="https://en.wikipedia.org/wiki/Tab_(GUI)">tabbed document interface (TDI)</a>). Only one <a href="06-The-UserInterface-Layer#graphical-user-interface-tabs">Tab</a> wil be displayed at a time. Each <a href="06-The-UserInterface-Layer#graphical-user-interface-tabs">Tab</a> will have a TabHeader that is displayed in the TabHeaderBar. You can select another <a href="06-The-UserInterface-Layer#graphical-user-interface-tabs">Tab</a> by clicking on one of the other TabHeaders or the TabSelectionButton </p> 
  <p> A <a>GraphicalUserInterfaceApplication</a> can contain multiple types of tabs: </p>
  <h3 id="TheUserInterfaceLayer_GraphicalUserInterfaceTabs_TableTab">Table Tab</h3>
