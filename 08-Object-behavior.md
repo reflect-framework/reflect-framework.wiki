@@ -141,11 +141,7 @@
  <p></p> 
  <h3 id="ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon Annotation</h3> 
  <p> </p>
- <p><a id="Reference_FontIcon"></a> </p>
- <p> You can define the <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> by placing an <a href="08-Object-behavior#fonticon-annotation">FontIcon</a> annotation before the class key word of the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> or the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> or before the <a href="07-Action-Methods">ActionMethod</a>. </p> 
- <p> Syntax: <a href="08-Object-behavior#fonticon-annotation">FontIcon</a>(String fontIconUrl) </p> 
- <p> Parameter fontIconUrl: See <a href="05-The-Provider-Layer#fonticonurlprovider">FontIconUrl</a> </p> 
- <p></p> 
+ <p><a id="Reference_FontIcon"></a> ContentButton rfxButton=new ContentButton(); rfxButton.setGraphic(new FontIcon(FontAwesomeIconName.CLONE,16)); <br /> icon color can be set with css, e.g.: .rfx-primary-button &gt; .rfx-font-icon {-fx-fill: -rfx-color-primary-foreground1;} </p> 
  <p></p> 
  <h3 id="ObjectBehavior_FontIcon_FontIconMethod">FontIcon Method</h3> 
  <p> </p>
@@ -206,7 +202,7 @@
  <p> Syntax: @Hidden(propertyHiddenFor, exceptForRoles) </p> 
  <p> Parameters: </p> 
  <ul> 
-  <li><a>propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a>FormView</a>s, <a>TableView</a>s or both (hidden for both is default).</li> 
+  <li><a>propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="06-The-UserInterface-Layer#form-tab">FormTab</a>s, <a href="06-The-UserInterface-Layer#table-tab">TableTab</a>s or both (hidden for both is default).</li> 
   <li><a>exceptForRoleNames()</a> : optional comma separated string of user roles that are allowed to see the <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or <a href="07-Action-Methods">ActionMethod</a></li> 
  </ul> 
  <p></p> TODO EXAMPLE 
@@ -216,7 +212,7 @@
  <p> </p>
  <p><a id="Reference_HiddenMethod"></a> </p>
  <p> You can hide a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or <a href="07-Action-Methods#action-methods-for-domain-objects">DomainObjectActionMethod</a> depending on the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> state (the value of its properties), with an ...Hidden method. If you have a <a href="08-Object-behavior#hidden-annotation">Hidden</a> annotation and a ...Hidden method, both need to be true in order to hide the <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or <a href="07-Action-Methods">ActionMethod</a>. </p> 
- <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> in a <a>TableView</a>! </p> 
+ <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> in a <a href="06-The-UserInterface-Layer#table-tab">TableTab</a>! </p> 
  <p> Syntax: public boolean &lt;property name or actionMethodName&amp;gtHidden;() </p> 
  <p> ReturnValue: a boolean that is true if the <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> or <a href="07-Action-Methods">ActionMethod</a> needs to be hidden </p> 
  <p></p> 
@@ -284,12 +280,12 @@
  <h2 id="ObjectBehavior_FieldMode">Field Mode</h2> 
  <p> </p>
  <p><a id="Reference_TextFieldMode"></a> </p>
- <p><a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s are rendered by the user interface layer as fields when a <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> is displayed in a form view. The <a>FormView</a> will determine in what type of field these <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s are displayed (textbox, combobox, etc). When the <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> is a String, you can select an alternative field type using the <a href="08-Object-behavior#field-mode">TextFieldMode</a> annotation. The <a href="08-Object-behavior#field-mode">TextFieldMode</a> annotation needs to be put before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>. Note that the format can not be changed during runtime. </p> 
+ <p> <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s are rendered by the user interface layer as fields when a <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> is displayed in a <a href="06-The-UserInterface-Layer#form-tab">FormTab</a>. The <a href="06-The-UserInterface-Layer#form-tab">FormTab</a> will determine in what type of field these <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s are displayed (textbox, combobox, etc). When the <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a> is a String, you can select an alternative field type using the <a href="08-Object-behavior#field-mode">TextFieldMode</a> annotation. The <a href="08-Object-behavior#field-mode">TextFieldMode</a> annotation needs to be put before the getter method of a <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>. Note that the format can not be changed during runtime. </p> 
  <p> Syntax: @TextFieldMode(FieldModeType mode) </p> 
  <p> Examples of alternative <a>FieldModeType</a>s: </p> 
  <ul> 
   <li><a>FieldModeType.TEXT_AREA</a>: renders a text field to edit a string with multiple lines</li> 
-  <li><a>FieldModeType.PASSWORD</a>: renders a field to edit a password string (obscuring the input so that other viewers can not read the secret password)</li> 
+  <li><a>FieldModeType.PASSWORD</a>: renders a field to edit a password string (obscuring the input so that other users can not read the secret password)</li> 
   <li><a>FieldModeType.RICH_TEXT_AREA</a>: renders a field to edit a string, with formatting options such as bold, underline, italic,etc...)</li> 
  </ul> 
  <p></p> 
@@ -299,38 +295,38 @@
  <h2 id="ObjectBehavior_ExecutionMode">Execution Mode</h2> 
  <p> </p>
  <p><a id="Reference_ExecutionMode"></a> </p>
- <p> <a href="07-Action-Methods">ActionMethod</a>s can be annotated, so that the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> knows how the <a href="07-Action-Methods">ActionMethod</a> needs to be invoked after the user has clicked on the corresponding menu item. Note that the <a href="08-Object-behavior#execution-mode">ExecutionMode</a> can not be changed during runtime. </p> 
+ <p> <a href="07-Action-Methods">ActionMethod</a>s can be annotated, so that the <a href="06-The-UserInterface-Layer#user-interface-controller">UserInterfaceController</a> knows how the <a href="07-Action-Methods">ActionMethod</a> needs to be invoked after the user has clicked on the corresponding menu item. Note that the <a href="08-Object-behavior#execution-mode">ExecutionMode</a> can not be changed during runtime. </p> 
  <p> Syntax: @ExecutionMode(<a href="08-Object-behavior#execution-mode">ExecutionModeType</a> mode) </p> 
  <p> <a href="08-Object-behavior#execution-mode">ExecutionModeType</a>: </p> 
  <p> </p>
  <p><a id="Reference_ExecutionModeType"></a> </p>
  <ul> 
   <li><a href="08-Object-behavior#execution-mode">ExecutionModeType.EXECUTE_METHOD_DIRECTLY</a> : executes the method directly without user intervention</li> 
-  <li><a href="08-Object-behavior#execution-mode">ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</a>: the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> opens a confirmation dialog. The method is executed after the user activates the confirmation button. The method is NOT executed when the user cancels the confirmation dialog.</li> 
-  <li> <a href="08-Object-behavior#execution-mode">ExecutionModeType.EDIT_PARAMETER_THEN_EXECUTE_METHOD_OR_CANCEL</a>: the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> opens a form on a new tab, so that the user can modify (edit) the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>. The method is executed with the edited <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> as the method parameter, when the user clicks the confirmation button on the button bar. The method is NOT executed when the user clicks on cancel in the bottom bar.</li> 
+  <li><a href="08-Object-behavior#execution-mode">ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</a>: the <a href="06-The-UserInterface-Layer#user-interface-controller">UserInterfaceController</a> opens a confirmation dialog. The method is executed after the user activates the confirmation button. The method is NOT executed when the user cancels the confirmation dialog.</li> 
+  <li> <a href="08-Object-behavior#execution-mode">ExecutionModeType.EDIT_PARAMETER_THEN_EXECUTE_METHOD_OR_CANCEL</a>: the <a href="06-The-UserInterface-Layer#user-interface-controller">UserInterfaceController</a> opens a form on a new tab, so that the user can modify (edit) the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>. The method is executed with the edited <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> as the method parameter, when the user clicks the confirmation button on the button bar. The method is NOT executed when the user clicks on cancel in the bottom bar.</li> 
  </ul> 
  <p></p> 
  <p></p> 
  <p></p> 
  <p></p> 
- <h2 id="ObjectBehavior_ParameterFactory">Parameter Factory</h2> 
+ <h2 id="ObjectBehavior_ParameterRandomGenerator">Parameter RandomGenerator</h2> 
  <p> </p>
  <p><a id="Reference_ParameterFactoryModelFactory"></a> </p>
  <p> The parameter factory allows you to create an object for an <a href="07-Action-Methods">ActionMethod</a>. This object can then be edited by the user (depending how the <a href="07-Action-Methods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#execution-mode">ExecutionMode</a> annotation) after which it is passed as method parameter when the <a href="07-Action-Methods">ActionMethod</a> is invoked. </p> 
- <p> The <a href="07-Action-Methods#main-menu">MainMenu</a> will display all <a href="07-Action-Methods">ActionMethod</a>s of all registered <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s that can directly be executed (without the need of an opened <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>). This means that only <a href="07-Action-Methods">ActionMethod</a>s that either have no method parameter or have an <a href="08-Object-behavior#parameterfactory-annotation">ParameterFactory</a> are displayed as menu items in the <a href="07-Action-Methods#main-menu">MainMenu</a>. </p>
+ <p> The <a>MainMenu</a> will display all <a href="07-Action-Methods">ActionMethod</a>s of all registered <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s that can directly be executed (without the need of an opened <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>). This means that only <a href="07-Action-Methods">ActionMethod</a>s that either have no method parameter or have an <a href="08-Object-behavior#parameterfactory-annotation">ParameterFactory</a> are displayed as menu items in the <a>MainMenu</a>. </p>
  <p> </p>
- <h3 id="ObjectBehavior_ParameterFactory_ParameterFactoryAnnotation">ParameterFactory Annotation</h3> 
+ <h3 id="ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory Annotation</h3> 
  <p> </p>
  <p><a id="Reference_ParameterFactory"></a> </p>
- <p> When adding the <a href="08-Object-behavior#parameterfactory-annotation">ParameterFactory</a> Annotation before an <a href="07-Action-Methods">ActionMethod</a>, the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> know's it is allowed to try to instantiate a new DomainObject. This <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> can then be edited by the user (depending how the <a href="07-Action-Methods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#execution-mode">ExecutionMode</a>) after which it is passed as method parameter when the <a href="07-Action-Methods">ActionMethod</a> is invoked. </p> 
+ <p> When adding the <a href="08-Object-behavior#parameterfactory-annotation">ParameterFactory</a> Annotation before an <a href="07-Action-Methods">ActionMethod</a>, the <a href="06-The-UserInterface-Layer#user-interface-controller">UserInterfaceController</a> know's it is allowed to try to instantiate a new DomainObject. This <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> can then be edited by the user (depending how the <a href="07-Action-Methods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#execution-mode">ExecutionMode</a>) after which it is passed as method parameter when the <a href="07-Action-Methods">ActionMethod</a> is invoked. </p> 
  <p> Note that the method parameter (a <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>) can only be instantiated by an <a href="08-Object-behavior#parameterfactory-annotation">ParameterFactory</a> annotation if it has a public constructor without parameters. If not use the ...ParameterFactory method. </p> 
  <p> Syntax: </p>
  <p></p> 
  <p></p> 
- <h3 id="ObjectBehavior_ParameterFactory_ParameterFactoryMethod">ParameterFactory Method</h3> 
+ <h3 id="ObjectBehavior_ParameterRandomGenerator_ParameterFactoryMethod">ParameterFactory Method</h3> 
  <p> </p>
  <p><a id="Reference_ParameterFactoryMethod"></a> </p>
- <p> When adding the <a href="08-Object-behavior#parameterfactory-annotation">ParameterFactory</a> method (normally located after an <a href="07-Action-Methods">ActionMethod</a>), the <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> will first get a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> from the <a href="08-Object-behavior#parameterfactory-method">ParameterFactoryMethod</a>. This object can then be edited by the user (depending how the <a href="07-Action-Methods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#execution-mode">ExecutionMode</a>) after which it is passed as method parameter when the <a href="07-Action-Methods">ActionMethod</a> is invoked. </p> 
+ <p> When adding the <a href="08-Object-behavior#parameterfactory-annotation">ParameterFactory</a> method (normally located after an <a href="07-Action-Methods">ActionMethod</a>), the <a href="06-The-UserInterface-Layer#user-interface-controller">UserInterfaceController</a> will first get a new <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> from the <a href="08-Object-behavior#parameterfactory-method">ParameterFactoryMethod</a>. This object can then be edited by the user (depending how the <a href="07-Action-Methods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#execution-mode">ExecutionMode</a>) after which it is passed as method parameter when the <a href="07-Action-Methods">ActionMethod</a> is invoked. </p> 
  <p> Syntax: public&lt;domainObject type&gt; prameterFactory&lt;actionMethodName&gt;() </p> 
  <p> TODO EXAMPLE OF ordersWithinPeriod METHOD </p>
  <p></p> 
@@ -340,7 +336,7 @@
  <h2 id="ObjectBehavior_Validation">Validation</h2> 
  <p> </p>
  <p><a id="Reference_ValidationMethodFactory"></a> </p>
- <p> The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> sometimes let’s the user edit an <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> before it is passed as an <a href="07-Action-Methods">ActionMethod</a> parameter (depending on how the <a href="07-Action-Methods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#execution-mode">ExecutionMode</a>). The <a href="06-The-UserInterface-Layer#userinterfacecontroller">UserInterfaceController</a> then validates the edited <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> using the <a href="05-The-Provider-Layer#validation-provider">ValidationProvider</a> before the <a href="07-Action-Methods">ActionMethod</a> is called.The <a href="05-The-Provider-Layer#validation-provider">ValidationProvider</a> will use validation annotations and validation methods that are located in the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s them selves to validate the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s. </p> 
+ <p> The <a href="06-The-UserInterface-Layer#user-interface-controller">UserInterfaceController</a> sometimes let’s the user edit an <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> before it is passed as an <a href="07-Action-Methods">ActionMethod</a> parameter (depending on how the <a href="07-Action-Methods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#execution-mode">ExecutionMode</a>). The <a href="06-The-UserInterface-Layer#user-interface-controller">UserInterfaceController</a> then validates the edited <a href="02-The-Domain-Layer#domain-objects">DomainObject</a> using the <a href="05-The-Provider-Layer#validation-provider">ValidationProvider</a> before the <a href="07-Action-Methods">ActionMethod</a> is called.The <a href="05-The-Provider-Layer#validation-provider">ValidationProvider</a> will use validation annotations and validation methods that are located in the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s them selves to validate the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>s. </p> 
  <h3 id="ObjectBehavior_Validation_ValidationAnnotations">Validation annotations</h3> 
  <p> A <a href="02-The-Domain-Layer#properties">DomainObjectProperty</a>s can be validated by putting validation annotations before the getter method of a property. The <a href="01-The-Reflect-Framework">ReflectFramework</a> uses the JSR303 complient Apache BVal library for validation. Please read the BVal documentation on how to annotate the getter methods of the properties. </p> 
  <h3 id="ObjectBehavior_Validation_ValidationMethods">Validation methods</h3> 
@@ -357,34 +353,6 @@
   <li>May not change the state of the <a href="02-The-Domain-Layer#domain-objects">DomainObject</a></li> 
  </ul> TODO code example TODO EXPLAIN 
  <a>ValidationViolations</a> 
- <p></p> 
- <p></p> 
- <p></p> 
- <p></p> 
- <p></p> 
- <h2 id="ObjectBehavior_ServiceObjectChildren">Service Object Children</h2> 
- <p> </p>
- <p><a id="Reference_ServiceObjectChildrenModel"></a> </p>
- <p> <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s can be nested so that they can be displayed as a <a href="https://en.wikipedia.org/wiki/Tree_view">tree view</a> in the <a href="07-Action-Methods#main-menu">MainMenu</a>. </p> 
- <h3 id="ObjectBehavior_ServiceObjectChildren_ServiceObjectChildrenAnnotation">ServiceObjectChildren annotation</h3> 
- <p> </p>
- <p><a id="Reference_ServiceObjectChildren"></a> </p>
- <p> You can nest <a href="03-The-Service-Layer#service-objects">ServiceObject</a>'s by adding a <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation before the class keyword. It has the following parameters: </p> 
- <ul> 
-  <li><a>serviceClasses()</a>: an array of <a href="03-The-Service-Layer#service-objects">ServiceObject</a> classes that need to be displayed as children of that <a href="03-The-Service-Layer#service-objects">ServiceObject</a></li> 
-  <li><a>beforeActionMethods()</a>: a boolean to indicate if these children should be displayed before or after the <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>s (default=before)</li> 
- </ul> 
- <p></p> 
- <p> Example: </p>
- <p> <code> @ServiceObjectChildren(serviceClasses = { CheckingAccountService.class, SavingsAccountService.class}, beforeActionMethods=false)<br /> public class BankAccountService {<br /><br /> &nbsp;&nbsp;public void logout() {<br /> &nbsp;&nbsp;&nbsp;&nbsp;//logout<br /> &nbsp;&nbsp;}<br /><br /> &nbsp;&nbsp;//etc...<br /> }<br /> </code> </p> 
- <p></p> 
- <p> Things to consider: </p> 
- <ul> 
-  <li>Do not nest to deep. The <a href="07-Action-Methods#main-menu">MainMenu</a> is not very wide and a deep tree structure is time consuming to navigate trough</li> 
-  <li>You can nest the same <a href="03-The-Service-Layer#service-objects">ServiceObject</a> as child of multiple other <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, but this is not recommended because it is more time consuming to navigate trough.</li> 
-  <li>Do not add a <a href="03-The-Service-Layer#service-objects">ServiceObject</a> child if its type is already a <a href="03-The-Service-Layer#service-objects">ServiceObject</a> parent, to prevent infinite loops</li> 
-  <li>The <a href="08-Object-behavior#serviceobjectchildren-annotation">ServiceObjectChildren</a> annotation only impacts the way the <a href="03-The-Service-Layer#service-objects">ServiceObject</a> are displayed in the <a href="07-Action-Methods#main-menu">MainMenu</a>. <a href="03-The-Service-Layer#service-objects">ServiceObject</a>'s that are nested still need to be registered with the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication.getServiceClasses()</a> method.</li> 
- </ul> 
  <p></p> 
  <p></p> 
  <p></p> 
