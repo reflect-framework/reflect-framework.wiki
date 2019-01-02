@@ -39,9 +39,9 @@
  <li><a href="06-The-UserInterface-Layer#user-interface-controller">User Interface Controller</a></li>
  <li><a href="06-The-UserInterface-Layer#graphical-user-interface-controller">Graphical User Interface Controller</a></li>
  <li><a href="06-The-UserInterface-Layer#graphical-user-interface-main-window">Graphical User Interface Main Window</a></li>
- <li><a href="06-The-UserInterface-Layer#application-bar">Application Bar</a></li>
- <li><a href="06-The-UserInterface-Layer#main-menu">Main Menu</a></li>
- <li><a href="06-The-UserInterface-Layer#tab">Tab</a></li>
+ <li><a href="06-The-UserInterface-Layer#graphical-user-interface-application-bar">Graphical User Interface Application Bar</a></li>
+ <li><a href="06-The-UserInterface-Layer#graphical-user-interface-main-menu">Graphical User Interface Main Menu</a></li>
+ <li><a href="06-The-UserInterface-Layer#graphical-user-interface-tabs">Graphical User Interface Tabs</a></li>
  <li><a href="06-The-UserInterface-Layer#graphical-user-interface-design-rules">Graphical User Interface Design Rules</a></li>
 </ul>
 <h3><a href="07-Action-Methods">Action Methods</a></h3>
