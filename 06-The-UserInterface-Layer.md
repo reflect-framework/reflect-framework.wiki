@@ -26,7 +26,7 @@
  <p></p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceApplicationBar">Graphical User Interface Application Bar</h2>
  <p><a id="Reference_ApplicationBar"></a> TODO PICTURE <a href="06-The-UserInterface-Layer#graphical-user-interface-application-bar">ApplicationBar</a> </p>
- <p> A <a href="06-The-UserInterface-Layer#graphical-user-interface-application-bar">ApplicationBar</a> is a <a>ReflectGuiComponent</a>. It is located at the top over the whole width of the application.It provides content and actions related to the current screen. It’s used for branding, screen titles, navigation, and actions. </p> 
+ <p> A <a href="06-The-UserInterface-Layer#graphical-user-interface-application-bar">ApplicationBar</a> is a <a>ReflectGuiComponent</a>. It is located at the top over the whole width of the <a href="06-The-UserInterface-Layer#graphical-user-interface-main-window">MainWindow</a>. It provides content and actions related to the current screen. It’s used for branding, screen titles, navigation, and actions. </p> 
  <h3 id="TheUserInterfaceLayer_GraphicalUserInterfaceApplicationBar_Principles">Principles</h3> 
  <ul> 
   <li>Persistent: Top app bars appear at the top of each screen in an app, and can disappear upon scroll when the <a>ReflectDisplayHeight.SMALL</a>.</li> 
@@ -65,7 +65,6 @@
   <li>a <a>PropertyActionMethodMenu</a></li> 
   <li><a>PropertyValidationLabel</a> if any</li> 
  </ul> 
- <p> A <a href="06-The-UserInterface-Layer#property-panels">PropertyPanel</a> usually extends some kind of <a href="https://en.wikipedia.org/wiki/List_of_graphical_user_interface_elements">user interface element (also known as component or element)</a>. The type of the user interface element depends on the framework used (e.g. JavaFx Component, Vaadin Component or Android Component). </p> 
  <p> The PropertyPanelFactory will create a PropertyPanel, by passing all necessary information as <a>Constructor</a> <a>Parameter</a>s. </p> 
  <p></p> 
  <p></p> 
