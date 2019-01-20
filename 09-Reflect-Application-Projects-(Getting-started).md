@@ -1,13 +1,13 @@
 <div id="content">
  <h1 id="ReflectApplicationProjectsGettingStarted">Reflect Application Projects (Getting started)</h1> 
- <p><a id="Reference_ReflectApplicationProjects"></a> </p>
- <p> There are different implementations of the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> class, to support different type of applications (e.g. for the command line, desktop, mobile devices, web environments). This chapter will explain the different <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a>, and how to get started with them. If needed you can of course write your own implementation of the <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> class. </p> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectapplicationprojects.java"></a> </p>
+ <p> There are different implementations of the <a href="ReferenceName_ReflectApplication">ReflectApplication</a> class, to support different type of applications (e.g. for the command line, desktop, mobile devices, web environments). This chapter will explain the different <a href="ReferenceName_ReflectApplication">ReflectApplication</a>, and how to get started with them. If needed you can of course write your own implementation of the <a href="ReferenceName_ReflectApplication">ReflectApplication</a> class. </p> 
  <h2 id="ReflectApplicationProjectsGettingStarted_ReflectForJUnit">Reflect for JUnit</h2> 
- <p> </p>
- <p><a id="Reference_ReflectApplicationForJUnit"></a> The <a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-junit">ReflectApplicationForJUnit</a> is created to be used for <a href="http://en.wikipedia.org/wiki/JUnit">JUnit tests</a>. Its big advantage over using one of the other <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> implementations in a JUnit test is that the <a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-junit">ReflectApplicationForJUnit</a>: </p>
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_junit_reflectapplicationforjunit.java"></a> The <a href="ReferenceName_ReflectApplicationForJUnit">ReflectApplicationForJUnit</a> is created to be used for <a href="http://en.wikipedia.org/wiki/JUnit">JUnit tests</a>. Its big advantage over using one of the other <a href="ReferenceName_ReflectApplication">ReflectApplication</a> implementations in a JUnit test is that the <a href="ReferenceName_ReflectApplicationForJUnit">ReflectApplicationForJUnit</a>: </p> 
  <ul> 
-  <li>Does not have a <a href="06-The-UserInterface-Layer">UserInterfaceLayer</a>, because it is not needed for testing. None of the <a href="03-The-Service-Layer#service-objects">ServiceObject</a>s, <a href="02-The-Domain-Layer#domain-objects">DomainObject</a>'s <a href="04-The-Infrastructure-Layer#infrastructure-objects">InfrastructureObject</a>, <a href="05-The-Provider-Layer#provider-objects">Provider</a> Objects that you create or maintain do know the UserTestObject Interface (see <a href="01-The-Reflect-Framework#architecture-of-an-reflect-application">ReflectArchitecture</a>). We do not need to test the <a href="01-The-Reflect-Framework">ReflectFramework</a> <a href="06-The-UserInterface-Layer">UserInterfaceLayer</a> if we assume it works as it should.</li> 
-  <li>You only need to register the classes that need testing. You register classes by overriding the get...Class or get...Classes methods in the <a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-junit">ReflectApplicationForJUnit</a> class</li> 
+  <li>Does not have a <a href="ReferenceName_UserInterfaceLayer">UserInterfaceLayer</a>, because it is not needed for testing. None of the <a href="ReferenceName_ServiceObject">ServiceObject</a>s, <a href="ReferenceName_DomainObject">DomainObject</a>'s <a href="ReferenceName_InfrastructureObject">InfrastructureObject</a>, <a href="ReferenceName_Provider">Provider</a> Objects that you create or maintain do know the UserTestObject Interface (see <a href="ReferenceName_ReflectArchitecture">ReflectArchitecture</a>). We do not need to test the <a href="ReferenceName_ReflectFramework">ReflectFramework</a> <a href="ReferenceName_UserInterfaceLayer">UserInterfaceLayer</a> if we assume it works as it should.</li> 
+  <li>You only need to register the classes that need testing. You register classes by overriding the get...Class or get...Classes methods in the <a href="ReferenceName_ReflectApplicationForJUnit">ReflectApplicationForJUnit</a> class</li> 
  </ul> 
  <p> If you are new to JUnit test I recommend to watch one of the many instruction video's on the Internet. Your IDE most likely supports you with implementing and running JUnit tests (and if not you can probably download a plug-in for it) </p> 
  <h3 id="ReflectApplicationProjectsGettingStarted_ReflectForJUnit_HowToDownloadAReflectForJUnitDemoProject">How to download a ReflectForJUnit demo project</h3> 
@@ -42,18 +42,18 @@
  <p></p> 
  <p></p> 
  <h2 id="ReflectApplicationProjectsGettingStarted_ReflectForCommandLine">Reflect for CommandLine</h2> 
- <p> </p>
- <p><a id="Reference_ReflectApplicationForCommandLine"></a> </p>
- <p> The <a href="01-The-Reflect-Framework#the-reflect-application">ReflectApplication</a> is an implementation of the <a href="01-The-Reflect-Framework">ReflectFramework</a> for <a href="https://en.wikipedia.org/wiki/Command-line_interface">command line interfaces</a>.<br /> <br /> If you execute the application with parameters it will: </p> 
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect_reflect-for-commandline_src_main_java_nth_reflect_fw_ui_commandline_reflectapplicationforcommandline.java"></a> </p> 
+ <p> The <a href="ReferenceName_ReflectApplication">ReflectApplication</a> is an implementation of the <a href="ReferenceName_ReflectFramework">ReflectFramework</a> for <a href="https://en.wikipedia.org/wiki/Command-line_interface">command line interfaces</a>.<br /> <br /> If you execute the application with parameters it will: </p> 
  <ul> 
   <li>parse the given command line</li> 
-  <li>call one of the <a href="07-Action-Methods#action-methods-for-service-objects">ServiceObjectActionMethod</a>'s with an optional parameter</li> 
+  <li>call one of the <a href="ReferenceName_ServiceObjectActionMethod">ServiceObjectActionMethod</a>'s with an optional parameter</li> 
   <li>Return the result of the method or return a message if a method was successfully executed or not</li> 
-  <li>The <a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-commandline">ReflectApplicationForCommandLine</a> is than terminated (state is lost unless the application stores state somehow)</li> 
+  <li>The <a href="ReferenceName_ReflectApplicationForCommandLine">ReflectApplicationForCommandLine</a> is than terminated (state is lost unless the application stores state somehow)</li> 
  </ul> If you execute the application without parameters it will: 
  <ul> 
   <li>Return a list of possible commands and arguments</li> 
-  <li>The <a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-commandline">ReflectApplicationForCommandLine</a> is than terminated</li> 
+  <li>The <a href="ReferenceName_ReflectApplicationForCommandLine">ReflectApplicationForCommandLine</a> is than terminated</li> 
  </ul> 
  <p></p> 
  <h3 id="ReflectApplicationProjectsGettingStarted_ReflectForCommandLine_HowToDownloadAReflectForCommandLineDemoProject">How to download a ReflectForCommandLine demo project</h3> 
@@ -63,9 +63,9 @@
  <p></p> 
  <p></p> 
  <h2 id="ReflectApplicationProjectsGettingStarted_ReflectForJavaFx">Reflect for JavaFx</h2> 
- <p> </p>
- <p><a id="Reference_ReflectApplicationForJavaFX"></a> </p>
- <p> <a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-javafx">ReflectApplicationForJavaFX</a> is an implementation of the <a href="01-The-Reflect-Framework">ReflectFramework</a> that provides a <a href="http://en.wikipedia.org/wiki/Graphical_user_interface"> graphical user interface</a> for a computer with an <a href="https://en.wikipedia.org/wiki/Desktop_environment">desktop environment</a>. It might also be used for mobile devices in the future as well, but porting JavaFX for Android is still somewhat of a problem at the time of this writing. <a href="09-Reflect-Application-Projects-(Getting-started)#reflect-for-javafx">ReflectApplicationForJavaFX</a> tries to comply with the <a href="https://material.io/guidelines/">Google Material Design</a> as much as possible. The application can be used on a <a href="https://en.wikipedia.org/wiki/Desktop_computer">desktop</a>, <a href="https://en.wikipedia.org/wiki/Laptop">lap-top</a>, <a href="https://en.wikipedia.org/wiki/Tablet_computer">tablet</a> or <a href="https://en.wikipedia.org/wiki/Mobile_device">mobile device</a>. It has an <a href="https://en.wikipedia.org/wiki/Responsive_web_design">responsive web design</a>: It optimizes the user interface depending on the size of the <a href="06-The-UserInterface-Layer#graphical-user-interface-main-window">MainWindow</a>. </p> 
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_reflectapplicationforjavafx.java"></a> </p> 
+ <p> <a href="ReferenceName_ReflectApplicationForJavaFX">ReflectApplicationForJavaFX</a> is an implementation of the <a href="ReferenceName_ReflectFramework">ReflectFramework</a> that provides a <a href="http://en.wikipedia.org/wiki/Graphical_user_interface"> graphical user interface</a> for a computer with an <a href="https://en.wikipedia.org/wiki/Desktop_environment">desktop environment</a>. It might also be used for mobile devices in the future as well, but porting JavaFX for Android is still somewhat of a problem at the time of this writing. <a href="ReferenceName_ReflectApplicationForJavaFX">ReflectApplicationForJavaFX</a> tries to comply with the <a href="https://material.io/guidelines/">Google Material Design</a> as much as possible. The application can be used on a <a href="https://en.wikipedia.org/wiki/Desktop_computer">desktop</a>, <a href="https://en.wikipedia.org/wiki/Laptop">lap-top</a>, <a href="https://en.wikipedia.org/wiki/Tablet_computer">tablet</a> or <a href="https://en.wikipedia.org/wiki/Mobile_device">mobile device</a>. It has an <a href="https://en.wikipedia.org/wiki/Responsive_web_design">responsive web design</a>: It optimizes the user interface depending on the size of the <a href="ReferenceName_MainWindow">MainWindow</a>. </p> 
  <h3 id="ReflectApplicationProjectsGettingStarted_ReflectForJavaFx_HowToDownloadAReflectForJavaFXDemoProject">How to download a ReflectForJavaFX demo project</h3> 
  <p> TODO </p> 
  <h3 id="ReflectApplicationProjectsGettingStarted_ReflectForJavaFx_HowToCreateANewReflectForJavaFXProject">How to create a new ReflectForJavaFX project</h3> 
