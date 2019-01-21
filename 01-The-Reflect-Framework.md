@@ -124,7 +124,7 @@
  <a href="ReferenceName_DependencyInjectionContainer">DependencyInjectionContainer</a> 
  <br /> 
  <br /> 
- <img src="referencename_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_referencename_reflect_reflect-core_src_main_java_nth_reflect_fw_referencename_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectarchitecture.png" /> 
+ <img src="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_ReflectArchitecture.png" /> 
  <br /> 
  <br /> Red objects are provided by the 
  <a href="ReferenceName_ReflectFramework">ReflectFramework</a> 
