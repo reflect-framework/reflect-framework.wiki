@@ -13,7 +13,16 @@
  <p> The <a href="ReferenceName_GraphicalUserinterfaceController">GraphicalUserinterfaceController</a> extends the <a href="ReferenceName_UserInterfaceController">UserInterfaceController</a> and adds functionality needed for a <a href="https://en.wikipedia.org/wiki/Graphical_user_interface">Graphical User Interface</a>. The <a href="ReferenceName_GraphicalUserinterfaceController">GraphicalUserinterfaceController</a> creates and manipulates a <a href="ReferenceName_MainWindow">MainWindow</a> for a person to interact with. </p> 
  <p></p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceMainWindow">Graphical User Interface Main Window</h2> 
- <p> <a id="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_mainwindow_mainwindow.java"></a> The <a href="ReferenceName_MainWindow">MainWindow</a> represents the Graphical UserTestObject Interface with <a href="http://vaadin.com">Vaadin</a> <a href="ReferenceName_Component">Component</a>s </p> 
+ <p> <a id="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_mainwindow_mainwindow.java"></a> TODO PICTURE MAIN WINDOW </p> 
+ <p> The <a href="ReferenceName_MainWindow">MainWindow</a> contains all the <a href="ReferenceName_ReflectGuiComponent">ReflectGuiComponent</a>s needed for a <a href="ReferenceName_ReflectApplication">ReflectApplication</a>: </p> 
+ <ul> 
+  <li><a href="ReferenceName_ApplicationBar">ApplicationBar</a></li> 
+  <li><a href="ReferenceName_MainMenu">MainMenu</a></li> 
+  <li><a href="ReferenceName_Tab">Tab</a>s</li> 
+ </ul> 
+ <p></p> 
+ <p> </p> 
+ <p></p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceApplicationBar">Graphical User Interface Application Bar</h2> 
  <p> <a id="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_applicationbar_applicationbar.java"></a> TODO PICTURE <a href="ReferenceName_ApplicationBar">ApplicationBar</a> </p> 
  <p> A <a href="ReferenceName_ApplicationBar">ApplicationBar</a> is a <a href="ReferenceName_ReflectGuiComponent">ReflectGuiComponent</a>. It is located at the top over the whole width of the <a href="ReferenceName_MainWindow">MainWindow</a>. It provides content and actions related to the current screen. It’s used for branding, screen titles, navigation, and actions. </p> 
@@ -34,7 +43,11 @@
  <p></p> 
  <p></p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceMainMenu">Graphical User Interface Main Menu</h2> 
- <p> <a id="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_mainwindow_mainmenu.java"></a> The <a href="ReferenceName_MainMenu">MainMenu</a> HTML element is a placeholder (a container) for the main menu. The <a href="ReferenceName_MainMenu">MainMenu</a> element and all its children will be repositioned and resized with javascript (see main-window.js) </p> 
+ <p> <a id="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_mainmenu_mainmenu.java"></a> TODO PICTURE MAIN MENU </p> 
+ <p> The <a href="ReferenceName_MainMenu">MainMenu</a> is displayed on a panel on the left hand side of the user interface. Sometimes this panel is hidden but it can always be made visible again using the menu icon on the <a href="ReferenceName_ApplicationBar">ApplicationBar</a>. The <a href="ReferenceName_MainMenu">MainMenu</a> provides the user access to the <a href="ReferenceName_DomainObject">DomainObject</a>s so that the user can work on them. The <a href="ReferenceName_MainMenu">MainMenu</a> contains all <a href="ReferenceName_ActionMethod">ActionMethod</a>s of <a href="ReferenceName_ServiceObject">ServiceObject</a>s that either have no method parameter or have an <a href="ReferenceName_ParameterFactory">ParameterFactory</a>. </p> 
+ <p> <a href="ReferenceName_ActionMethod">ActionMethod</a>s of <a href="ReferenceName_ServiceObject">ServiceObject</a>s that take a <a href="ReferenceName_DomainObject">DomainObject</a> as a parameter and have no <a href="ReferenceName_ParameterFactory">ParameterFactory</a> are displayed in <a href="ReferenceName_FormMenu">FormMenu</a>s and propertyMenus. </p> Each 
+ <a href="ReferenceName_ServiceObject">ServiceObject</a> is always displayed as a sub menu 
+ <p></p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceTabs">Graphical User Interface Tabs</h2> 
  <p> </p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceDesignRules">Graphical User Interface Design Rules</h2> 
