@@ -5,25 +5,15 @@
  <p> Note that this layer is the top layer, which means it may know all the objects in the lower layers but not visa versa! See <a href="ReferenceName_ReflectArchitecture">ReflectArchitecture</a> </p> 
  <p> The <a href="ReferenceName_ReflectFramework">ReflectFramework</a> has multiple user interface implementations. See the <a href="ReferenceName_ReflectApplicationProjects">ReflectApplicationProjects</a> section to learn what types of user interfaces are available, or download all the sources of the <a href="ReferenceName_ReflectFramework">ReflectFramework</a> projects and see the class hierarchy of the <a href="ReferenceName_UserInterfaceController">UserInterfaceController</a> class to find all the different user interface implementations. </p> 
  <h2 id="TheUserInterfaceLayer_UserInterfaceController">User Interface Controller</h2> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer1userinterface_controller_userinterfacecontroller.java"></a> </p> 
- <p> The <a href="ReferenceName_UserInterfaceController">UserInterfaceController</a> is responsible for showing information to the user (or other systems) and processing the information from the user using the objects in the lower layers (see <a href="ReferenceName_ReflectArchitecture">ReflectArchitecture</a>). </p> 
- <p> The <a href="ReferenceName_UserInterfaceController">UserInterfaceController</a> provides a basic interface for handling communication with other systems (e.g. a <a href="https://simple.wikipedia.org/wiki/SOAP_(protocol)">SOAP</a> or <a href="https://en.wikipedia.org/wiki/Representational_state_transfer">RESTFULL interface</a>) or with a person or other system via a <a href="https://en.wikipedia.org/wiki/Command-line_interface">command line interface</a>. </p> 
+ <p> <a id="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_graphicaluserinterfacecontroller.java"></a> </p> 
+ <p> The <a href="ReferenceName_GraphicalUserinterfaceController">GraphicalUserinterfaceController</a> extends the <a href="ReferenceName_UserInterfaceController">UserInterfaceController</a> and adds functionality needed for a <a href="https://en.wikipedia.org/wiki/Graphical_user_interface">Graphical User Interface</a>. The <a href="ReferenceName_GraphicalUserinterfaceController">GraphicalUserinterfaceController</a> creates and manipulates a <a href="ReferenceName_MainWindow">MainWindow</a> for a person to interact with. </p> 
  <p></p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceController">Graphical User Interface Controller</h2> 
  <p> <a id="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_graphicaluserinterfacecontroller.java"></a> </p> 
  <p> The <a href="ReferenceName_GraphicalUserinterfaceController">GraphicalUserinterfaceController</a> extends the <a href="ReferenceName_UserInterfaceController">UserInterfaceController</a> and adds functionality needed for a <a href="https://en.wikipedia.org/wiki/Graphical_user_interface">Graphical User Interface</a>. The <a href="ReferenceName_GraphicalUserinterfaceController">GraphicalUserinterfaceController</a> creates and manipulates a <a href="ReferenceName_MainWindow">MainWindow</a> for a person to interact with. </p> 
  <p></p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceMainWindow">Graphical User Interface Main Window</h2> 
- <p> <a id="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_mainwindow_mainwindow.java"></a> TODO PICTURE MAIN WINDOW </p> 
- <p> The <a href="ReferenceName_MainWindow">MainWindow</a> contains all the <a href="ReferenceName_ReflectGuiComponent">ReflectGuiComponent</a>s needed for a <a href="ReferenceName_ReflectApplication">ReflectApplication</a>: </p> 
- <ul> 
-  <li><a href="ReferenceName_ApplicationBar">ApplicationBar</a></li> 
-  <li><a href="ReferenceName_MainMenu">MainMenu</a></li> 
-  <li><a href="ReferenceName_Tab">Tab</a>s</li> 
- </ul> 
- <p></p> 
- <p> </p> 
- <p></p> 
+ <p> <a id="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_mainwindow_mainwindow.java"></a> </p> 
  <h2 id="TheUserInterfaceLayer_GraphicalUserInterfaceApplicationBar">Graphical User Interface Application Bar</h2> 
  <p> <a id="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_applicationbar_applicationbar.java"></a> TODO PICTURE <a href="ReferenceName_ApplicationBar">ApplicationBar</a> </p> 
  <p> A <a href="ReferenceName_ApplicationBar">ApplicationBar</a> is a <a href="ReferenceName_ReflectGuiComponent">ReflectGuiComponent</a>. It is located at the top over the whole width of the <a href="ReferenceName_MainWindow">MainWindow</a>. It provides content and actions related to the current screen. It’s used for branding, screen titles, navigation, and actions. </p> 
