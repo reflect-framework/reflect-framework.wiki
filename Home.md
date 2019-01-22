@@ -11,11 +11,13 @@
 <h3><a href="02-The-Domain-Layer">The Domain Layer</a></h3>
 <ul>
  <li><a href="02-The-Domain-Layer#domain-objects">Domain Objects</a></li>
+ <li><a href="02-The-Domain-Layer#properties">Properties</a></li>
+ <li><a href="02-The-Domain-Layer#action-methods">Action Methods</a></li>
 </ul>
 <h3><a href="03-The-Service-Layer">The Service Layer</a></h3>
 <ul>
  <li><a href="03-The-Service-Layer#service-objects">Service Objects</a></li>
- <li><a href="03-The-Service-Layer#action-methods">Action Methods</a></li>
+ <li><a href="02-The-Domain-Layer#action-methods">Action Methods</a></li>
 </ul>
 <h3><a href="04-The-Infrastructure-Layer">The Infrastructure Layer</a></h3>
 <ul>

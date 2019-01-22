@@ -1,12 +1,19 @@
 <div id="content">
  <h1 id="ActionMethods">Action Methods</h1> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectactionmethod.java"></a> </p>
- <p> <a href="ReferenceName_DomainObject">DomainObject</a>s may have <a href="ReferenceName_ActionMethod">ActionMethod</a>s that to do something with or for the given <a href="ReferenceName_DomainObject">DomainObject</a>. In example: an ShoppingCart object may have an ActionMethod such as checkout(). </p> 
- <h3 id="ActionMethods_DomainObjectMenu">Domain Object Menu</h3> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectpropertyactionmethod.java"></a> </p>
+ <p> <a href="ReferenceName_DomainObject">DomainObject</a>s may have <a href="ReferenceName_ActionMethod">ActionMethod</a>s that do something with the value of a <a href="ReferenceName_DomainObjectProperty">DomainObjectProperty</a> (e.g. manipulate it). </p> 
+ <p> The name of the ActionMethod for a <a href="ReferenceName_DomainObjectProperty">DomainObjectProperty</a> must begin with the action name, followed by its property name </p> Examples: 
+ <ul> 
+  <li>A ShoppingCar object may have an property lineItems that has a <a href="ReferenceName_DomainObjectPropertyActionMethod">DomainObjectPropertyActionMethod</a>s such as addLineItems(LineItem lineItem) or removeLineItem(LineItem lineItem) or removeAllLineItems().</li> 
+  <li>A Customer object may have an property address that has a PropertyActionMethod such as moveToNewAddress(Address new Address)</li> 
+ </ul> 
+ <a href="ReferenceName_ActionMethod">ActionMethod</a>s of 
+ <a href="ReferenceName_DomainObject">DomainObject</a>s are displayed as menu items in the PropertyMenu. 
+ <h3 id="ActionMethods_DomainObjectPropertyMenu">Domain Object Property Menu</h3> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_formmenu.java"></a> TODO PICTURE Domain object MENU and table row context menu </p> 
- <p> <a href="ReferenceName_ActionMethod">ActionMethod</a>s of <a href="ReferenceName_DomainObject">DomainObject</a>s are displayed as menu items in the <a href="ReferenceName_FormMenu">FormMenu</a>. </p> 
- <p> The <a href="ReferenceName_FormMenu">FormMenu</a> is displayed on the <a href="https://en.wikipedia.org/wiki/Toolbar">toolbar</a> of a <a href="ReferenceName_FormTab">FormTab</a> (that displays a <a href="ReferenceName_DomainObject">DomainObject</a>) or as a <a href="">context menu</a> when the user clicks on a row of a <a href="ReferenceName_TableTab">TableTab</a>. The <a href="ReferenceName_FormMenu">FormMenu</a> allows a user to perform an action on or with a <a href="ReferenceName_DomainObject">DomainObject</a>. An <a href="ReferenceName_FormMenu">FormMenu</a> contains all the <a href="ReferenceName_ActionMethod">ActionMethod</a>s of the <a href="ReferenceName_DomainObject">DomainObject</a> and all <a href="ReferenceName_ActionMethod">ActionMethod</a> s of <a href="ReferenceName_ServiceObject">ServiceObject</a>s that take the <a href="ReferenceName_DomainObject">DomainObject</a> as a parameter. Each <a href="ReferenceName_ServiceObject">ServiceObject</a> is displayed as a sub menu. </p> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectpropertymenu.java"></a> TODO PICTURE property context MENU and field table row context menu </p> 
+ <p> The <a href="ReferenceName_DomainObjectPropertyMenu">DomainObjectPropertyMenu</a> is displayed as a <a href="https://en.wikipedia.org/wiki/Context_menu">context menu</a> in a <a href="ReferenceName_FormTab">FormTab</a> when the menu button of a referenceProperty or a row of a collectionproperty is clicked. The propertyMenu allows a user to manipulate a <a href="ReferenceName_DomainObjectProperty">DomainObjectProperty</a>. It contains all <a href="ReferenceName_DomainObjectPropertyActionMethod">DomainObjectPropertyActionMethod</a>s of and all <a href="ReferenceName_ActionMethod">ActionMethod</a>s of <a href="ReferenceName_ServiceObject">ServiceObject</a>s that take the <a href="ReferenceName_DomainObject">DomainObject</a> as a parameter. Each <a href="ReferenceName_ServiceObject">ServiceObject</a> is displayed as a sub menu. </p> 
+ <p></p> 
  <p></p> 
  <p></p> 
 </div>
