@@ -1,6 +1,6 @@
 <div id="content">
  <h1 id="Documentation">Documentation</h1> 
- <p> The documentation of the <a href="ReferenceName_documentation">ReflectFramework</a> is generated from its JavaDoc (starting with the <a href="ReferenceName_documentation">ReflectDocumentation</a> file) and is published in different formats and at different locations with help of the <a href="ReferenceName_documentation">SoftwareDocumentationGenerator</a>: </p> 
+ <p> The documentation of the <a href="ReferenceName_thereflectframework">ReflectFramework</a> is generated from its JavaDoc (starting with the <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectdocumentation.java">ReflectDocumentation</a> file) and is published in different formats and at different locations with help of the <a href="ReferenceName_SoftwareDocumentationGenerator">SoftwareDocumentationGenerator</a>: </p> 
  <ul> 
   <li><a href="https://github.com/ntenhoeve/Reflect-Framework/wiki">Documentation as Git Hub Wiki</a></li> 
   <li><a href="http://ntenhoeve.github.io/ReflectDocumentation.html">Documentation as Web Page</a></li> 
