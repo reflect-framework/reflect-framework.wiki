@@ -1,18 +1,11 @@
 <div id="content">
- <h1 id="TheProviderLayer">The Provider Layer</h1> 
+ <h1>The Provider Layer</h1> 
  <p> <a id="reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providerlayer"></a> </p>
- <p> The <a href="#TheProviderLayer">ProviderLayer</a> contains <a href="#TheProviderLayer_ProviderObjects">Provider</a> objects that provide generic <a href="#TheReflectFramework">ReflectFramework</a> capabilities (<a href="cross cutting concerns">cross cutting concerns</a>) to support the higher layers (see <a href="#TheReflectFramework_ArchitectureOfAnReflectApplication">ReflectArchitecture</a>) </p> 
- <p> The <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer">ProviderContainer</a> is an <a href="#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> that represents the <a href="#TheProviderLayer">ProviderLayer</a> and holds and manages <a href="#TheProviderLayer_ProviderObjects">Provider</a> Objects. </p> 
+ <p> The <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providerlayer">ProviderLayer</a> contains <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_reflectionprovider">Provider</a> objects that provide generic <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_reflectframework">ReflectFramework</a> capabilities (<a href="cross cutting concerns">cross cutting concerns</a>) to support the higher layers (see <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectarchitecture">ReflectArchitecture</a>) </p> 
+ <p> The <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer">ProviderContainer</a> is an <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_container_dependencyinjectioncontainer">DependencyInjectionContainer</a> that represents the <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providerlayer">ProviderLayer</a> and holds and manages <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_reflectionprovider">Provider</a> Objects. </p> 
  <p></p> 
- <p> Note that this layer is the bottom layer (see <a href="#TheReflectFramework_ArchitectureOfAnReflectApplication">ReflectArchitecture</a> ), which means that objects in the upper layers may haved references to <a href="#TheProviderLayer_ProviderObjects">Provider</a>Objects, but not visa versa! </p> 
- <h2 id="TheProviderLayer_ProviderObjects">Provider Objects</h2> 
- <p> <a id="reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_notification_notificationprovider"></a> </p> 
- <ul> 
-  <li>TODO What it does</li> 
-  <li>TODO How you can use it (or explain who uses it)</li> 
-  <li>TODO Code example</li> 
-  <li>TODO How to register a custom ... provider</li> 
- </ul> 
- <p></p> 
+ <p> Note that this layer is the bottom layer (see <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectarchitecture">ReflectArchitecture</a> ), which means that objects in the upper layers may haved references to <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_reflectionprovider">Provider</a>Objects, but not visa versa! </p> 
+ <h2>Provider Objects</h2> 
+ <p> <a id="reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_reflectionprovider"></a> The <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_reflectionprovider">ReflectionProvider</a> provides information on objects ( <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_info_appinfo_applicationinfo">ApplicationInfo</a>), properties ( <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_info_property_propertyinfo">PropertyInfo</a>) of <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectactionmethod">ActionMethod</a> ( <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_info_actionmethod_actionmethodinfo">ActionMethodInfo</a>) using <a href="https://en.wikipedia.org/wiki/Reflection_(computer_programming)">reflection</a>. The <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer1userinterface_controller_userinterfacecontroller">UserInterfaceController</a> uses this information to know how the user interface should look like and behave. You can use the <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_reflectionprovider">ReflectionProvider</a> in your code when you need meta information (See <a href="#reflect_reflect-core_src_main_java_nth_reflect_fw_container_constructioninjection">ConstructionInjection</a>) TODO Code example </p> 
  <p></p> 
 </div>
