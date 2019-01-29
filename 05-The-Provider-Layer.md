@@ -1,96 +1,34 @@
 <div id="content">
  <h1 id="TheProviderLayer">The Provider Layer</h1> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providerlayer.java"></a> </p>
- <p> The <a href="05-The-Provider-Layer#TheProviderLayer">ProviderLayer</a> contains <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a> objects that provide generic <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> capabilities (<a href="cross cutting concerns">cross cutting concerns</a>) to support the higher layers (see <a href="01-The-Reflect-Framework#TheReflectFramework_ArchitectureOfAnReflectApplication">ReflectArchitecture</a>) </p> 
- <p> The <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer.java">ProviderContainer</a> is an <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> that represents the <a href="05-The-Provider-Layer#TheProviderLayer">ProviderLayer</a> and holds and manages <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a> Objects. </p> 
+ <p> The <a href="05-The-Provider-Layer#TheProviderLayer">ProviderLayer</a> contains <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a> objects that provide generic <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> capabilities (<a href="cross cutting concerns">cross cutting concerns</a>) to support the higher layers (see <a href="01-The-Reflect-Framework#TheReflectFramework_ArchitectureOfAnReflectApplication">ReflectArchitecture</a>) </p> 
+ <p> The <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer.java">ProviderContainer</a> is an <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> that represents the <a href="05-The-Provider-Layer#TheProviderLayer">ProviderLayer</a> and holds and manages <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a> Objects. </p> 
  <p></p> 
- <p> Note that this layer is the bottom layer (see <a href="01-The-Reflect-Framework#TheReflectFramework_ArchitectureOfAnReflectApplication">ReflectArchitecture</a> ), which means that objects in the upper layers may haved references to <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>Objects, but not visa versa! </p> 
+ <p> Note that this layer is the bottom layer (see <a href="01-The-Reflect-Framework#TheReflectFramework_ArchitectureOfAnReflectApplication">ReflectArchitecture</a> ), which means that objects in the upper layers may haved references to <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a>Objects, but not visa versa! </p> 
  <h2 id="TheProviderLayer_ProviderObjects">Provider Objects</h2> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_provider.java"></a> <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>s are responsible for different <a href="cross cutting concerns">cross cutting concerns</a> within an <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> such as: </p> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_provider.java"></a> <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a>s are responsible for different <a href="cross cutting concerns">cross cutting concerns</a> within an <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> such as: </p> 
  <ul> 
-  <li>Authorization (see <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a>)</li> 
-  <li>Validation (see <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider">ValidationProvider</a>)</li> 
+  <li>Authorization (see <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_authorization_defaultauthorizationprovider.java">AuthorizationProvider</a>)</li> 
+  <li>Validation (see <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_validation_defaultvalidationprovider.java">ValidationProvider</a>)</li> 
   <li>Multi language (see <a href="05-The-Provider-Layer#TheProviderLayer_LanguageProvider">LanguageProvider</a>)</li> 
   <li>Notifications (see <a href="05-The-Provider-Layer#TheProviderLayer_NotificationProvider">NotificationProvider</a>)</li> 
   <li>File path information (see <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">UrlProvider</a>)</li> 
   <li>Object meta information (see <a href="05-The-Provider-Layer#TheProviderLayer_ReflectionProvider">ReflectionProvider</a>)</li> 
-  <li>Version information (see <a href="05-The-Provider-Layer#TheProviderLayer_AboutProvider">AboutProvider</a>)</li> 
+  <li>Version information (see <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_about_defaultaboutprovider.java">AboutProvider</a>)</li> 
  </ul> 
- <p> <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>s may be used by any class within an application. </p> 
- <p> Providers are interfaces and can have multiple implementations (depending on what type of application you are using/writing). Which implementation of each provider needs to be used within an application is defined in the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> class. You are free to implement your own <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a> implementation and register it by overwriting one of the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.get...ProviderClass()</a> methods </p> 
+ <p> <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a>s may be used by any class within an application. </p> 
+ <p> Providers are interfaces and can have multiple implementations (depending on what type of application you are using/writing). Which implementation of each provider needs to be used within an application is defined in the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> class. You are free to implement your own <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a> implementation and register it by overwriting one of the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.get...ProviderClass()</a> methods </p> 
  <h3 id="TheProviderLayer_ProviderObjects_ProviderConstruction">Provider Construction</h3> 
- <p> <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>'s are instantiated by the <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer.java">ProviderContainer</a> (see <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a>) <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>Objects can have references to other <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>Objects. These objects are injected into the <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>Objects (see the <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer_ConstructorInjection">ConstructionInjection</a> section. </p> 
+ <p> <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a>'s are instantiated by the <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer.java">ProviderContainer</a> (see <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a>) <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a>Objects can have references to other <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a>Objects. These objects are injected into the <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a>Objects (see the <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer_ConstructorInjection">ConstructionInjection</a> section. </p> 
  <h3 id="TheProviderLayer_ProviderObjects_ProviderPresentation">Provider Presentation</h3> 
- <p> The methods of <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>Objects are not displayed by the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceController">UserInterfaceController</a>. </p> 
+ <p> The methods of <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">Provider</a>Objects are not displayed by the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceController">UserInterfaceController</a>. </p> 
  <h2 id="TheProviderLayer_AuthorizationProvider">Authorization Provider</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_authorization_authorizationprovider.java"></a> </p> 
- <p> <a href="https://en.wikipedia.org/wiki/Authorization_(computer_access_control)">Authorization</a>, means the ability to control what an individual user can see and do within an application, based upon their identity and the role(s) assigned to them. </p> The 
- <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> facilitates this with methods: 
- <ul> 
-  <li> <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider.getCurrentUserName()</a></li> 
-  <li> <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider.userInRole(String userRole)</a></li> 
- </ul> 
- <h3 id="TheProviderLayer_AuthorizationProvider_TypesOfAuthorizationProvider">Types of AuthorizationProvider</h3> There can be different types of 
- <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> implementations, depending on the authorization mechanism you prefer. In example: you could write an implementation that uses: 
- <ul> 
-  <li>hard coded authorization</li> 
-  <li>file based authorization</li> 
-  <li>database authorization</li> 
-  <li>web container authorization (e.g. <a href="https://tomcat.apache.org/tomcat-7.0-doc/realm-howto.html">Apache Tomcat Realm</a>)</li> 
-  <li><a href="https://nl.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol">LDAP</a></li> 
-  <li><a href="https://nl.wikipedia.org/wiki/Active_Directory">Active directory</a></li> 
-  <li>or other</li> 
- </ul> An example of a basic hard coded validation 
- <pre>
- public class AuthorizationProviderTestObject implements AuthorizationProvider {
- 
- 	private final List&lt;UserTestObject&gt; users;
- 	private UserTestObject currentUser;
- 
- 	public AuthorizationProviderTestObject() {
- 		users = new ArrayList&lt;&gt;();
- 		users.add(new UserTestObject(&quot;carla&quot;, &quot;pasword1&quot;, &quot;salesmanager&quot;));
- 		users.add(new UserTestObject(&quot;john&quot;, &quot;pasword2&quot;, &quot;customer&quot;));
- 	}
- 
- 	public void login(String userName, String password)
- 			throws InvalidNameOrPasswordException {
- 		for (UserTestObject user : users) {
- 			if (user.isValid(userName, password)) {
- 				currentUser = user;
- 				return;
- 			}
- 		}
- 		throw new InvalidNameOrPasswordException();
- 	}
- 
- 	@Override
- 	public String getCurrentUserName() {
- 		return currentUser == null ? &quot;&quot; : currentUser.getName();
- 	}
- 
- 	@Override
- 	public boolean userInRole(String role) {
- 		return currentUser == null ? false : currentUser.inRole(role);
- 	}
- 
- }
- 
- </pre> 
- <h3 id="TheProviderLayer_AuthorizationProvider_RegisteringAnAuthorizationProvider">Registering an AuthorizationProvider</h3> 
- <p> The <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> is registered to the framework with the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.getAuthorizationProviderClass()</a> method. By default it returns the <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_authorization_defaultauthorizationprovider.java">DefaultAuthorizationProvider</a>, which always returns true on the <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">userInRole(String)</a> method. You can register another <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> implementation by overriding the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.getAuthorizationProviderClass()</a> method. </p> 
- <h3 id="TheProviderLayer_AuthorizationProvider_UsingAnAuthorizationProvider">Using an AuthorizationProvider</h3> 
- <p> The <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> is used by the @Hidden and @Disabled annotations (see <a href="08-Object-behavior#ObjectBehavior">ObjectBehavior</a>). If you want to use the <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> in your code you need to inject it into your object (see <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer_ConstructorInjection">ConstructionInjection</a>) </p> 
- <p></p> 
+ <p> </p> 
  <p></p> 
  <h2 id="TheProviderLayer_ValidationProvider">Validation Provider</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_validation_validationprovider.java"></a> </p> 
- <p> The <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceController">UserInterfaceController</a> sometimes let’s the user edit an <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> before it is passed as an <a href="07-Action-Methods#ActionMethods">ActionMethod</a> parameter (depending on how the ActionMethod is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a> ). The <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceController">UserInterfaceController</a> then validates the edited <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> using the <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider">ValidationProvider</a> before the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is called.The <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider">ValidationProvider</a> will use ValidationAnnotationsTODO_LINK and ValidationMethods_TODO_LINK that are located in the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s them selves so that they can be validated. </p> 
- <h3 id="TheProviderLayer_ValidationProvider_ValidationProviderImplementation">ValidationProvider implementation</h3> 
- <p> There are many validation libraries and frameworks available. The ReflectFramework complies with the JSR303 by using the <a href="http://bval.apache.org/">Apache Bean Validator (BVal)</a> library, combined with <a href="08-Object-behavior#ObjectBehavior_Validation_ValidationMethods">ValidationMethod</a>s. You are free to implement or extend your own implementation and register it to your <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> by overriding the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.getValidationProviderClass()</a> method </p> 
- <p></p> 
+ <p> </p> 
  <p></p> 
  <h2 id="TheProviderLayer_LanguageProvider">Language Provider</h2> 
  <p> </p> 
@@ -145,49 +83,15 @@
  <p></p> 
  <h2 id="TheProviderLayer_AboutProvider">About Provider</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_about_aboutprovider.java"></a> The <a href="05-The-Provider-Layer#TheProviderLayer_AboutProvider">AboutProvider</a> provides the following information on all objects used in an <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>: </p> 
- <ul> 
-  <li>The class name</li> 
-  <li>The package name (jar,war,etc...)</li> 
-  <li>The version of the jar file (from the meta info file)</li> 
-  <li>The authors of the jar file (from the meta info file)</li> 
- </ul> This about information can be displayed on a graphical user interface. 
- <p></p> 
+ <p> </p> 
  <p></p> 
  <h2 id="TheProviderLayer_URLProviders">URL Providers</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_urlprovider.java"></a> </p> 
- <p> You can use custom URL's or <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_reflecturl.java">ReflectUrl</a>'s that are translated to normal URL's using <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">UrlProvider</a>s. <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">UrlProvider</a>s need to be registered with the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.getUrlProviderClasses()</a> so that they can be registered with <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">URL.setURLStreamHandlerFactory()</a> (See <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_reflecturlstreamhandlerfactory.java">ReflectUrlStreamHandlerFactory</a>). The following paragraphs show examples of <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">UrlProvider</a>s </p> 
- <h3 id="TheProviderLayer_URLProviders_ApplicationUrlProvider">ApplicationUrlProvider</h3> 
- <p> </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_application_applicationurlprovider.java"></a> A <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ApplicationUrlProvider">ApplicationUrlProvider</a> handles a <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ApplicationUrlProvider">ApplicationUrl</a>. </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_application_applicationurl.java"></a> </p> 
- <p> A <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ApplicationUrlProvider">ApplicationUrl</a> is a <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_reflecturl.java">ReflectUrl</a> that helps to create a reference to the application folder e.g. to get a resource file </p> 
- <p> The format of a <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ApplicationUrlProvider">ApplicationUrl</a> is: reflect-application://&lt;relative path to resource&gt; </p> 
- <p> E.g.: reflect-application://images/sales.png (for a reference to the sales.png file in the application sub folder images) </p> 
- <p></p> 
- <p></p> 
- <p></p> 
- <h3 id="TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrlProvider</h3> 
- <p> </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_classresource_classresourceurlprovider.java"></a> A <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrlProvider</a> handles a <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrl</a>. </p> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_classresource_classresourceurlprovider.java"></a> A <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">ClassResourceUrlProvider</a> handles a <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">ClassResourceUrl</a>. </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_classresource_classresourceurl.java"></a> </p> 
- <p> A <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrl</a> is a <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_reflecturl.java">ReflectUrl</a> that helps to create a reference to a class resource (See <a href="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_reflectstyleclass.java">Class.getResource(String)</a>) </p> 
- <p> The format of a <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrl</a> is: reflect-class-resource://&lt;class path&gt;/&lt;resource name&gt; </p> 
+ <p> A <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">ClassResourceUrl</a> is a <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_reflecturl.java">ReflectUrl</a> that helps to create a reference to a class resource (See <a href="ReferenceName_reflect_reflect-core_src_test_java_nth_reflect_fw_layer5provider_reflection_info_type_testdomainclass.java">Class.getResource(String)</a>) </p> 
+ <p> The format of a <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders">ClassResourceUrl</a> is: reflect-class-resource://&lt;class path&gt;/&lt;resource name&gt; </p> 
  <p> E.g.: reflect-class-resource://com.acme.SalesApp/sales.png; (for a sales.png file in the com.acme package, next to the SalesApp class) </p> 
- <p></p> 
- <p></p> 
- <p></p> 
- <h3 id="TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrlProvider</h3> 
- <p> </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_fonticon_fonticonurlprovider.java"></a> The <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrlProvider</a> resolves <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrl</a>s. </p> 
- <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_fonticon_fonticonurl.java"></a> </p> 
- <p> A <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrl</a> is a <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_reflecturl.java">ReflectUrl</a> that helps to create a reference to a <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a>. </p> 
- <p> The format of a <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrl</a> is: reflect-font-icon://&lt;font name&gt;/&lt;font fontIconUrl&gt;#&lt;uni code&gt; </p> 
- <p> E.g.: reflect-font-icon://FontAwesome/META-INF/resources/webjars/font-awesome/4.5.0/ fonts/fontawesome-webfont.ttf#F0C9 for a menu/navigation icon </p> 
- <p> <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrl</a>'s can be used in your code with e.g. FontAwesomeUrl.NAVIGATION </p> 
- <p></p> 
- <p></p> 
  <p></p> 
  <p></p> 
  <p></p> 
