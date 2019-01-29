@@ -36,8 +36,8 @@
  <p> The principle of “naked objects” is that any <a href="http://en.wikipedia.org/wiki/Plain_Old_Java_Object">'Plain Old Java Object' (POJO)</a> can function as a domain object. In other words: a domain class does not have to inherit from any special class, nor implement any particular interface, nor have any specific attributes. </p> 
  <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s can be created by different objects e.g.: 
  <ul> 
-  <li>By a <a href="07-Action-Methods#ActionMethods">ServiceObjectActionMethod</a> such as customerService.createNewCustomer() </li> 
-  <li>By a <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectactionmethod.java">DomainObjectActionMethod</a> such as shoppingCart.lineItemCreate(LineItem lineItem)</li> 
+  <li>By a <a href="07-Action-Methods#ActionMethods_ActionMethodsForServiceObjects">ServiceObjectActionMethod</a> such as customerService.createNewCustomer() </li> 
+  <li>By a <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> such as shoppingCart.lineItemCreate(LineItem lineItem)</li> 
   <li>By a <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> such as domainContainer.getObject(Customer.class)</li> 
   <li>By a <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a> method such as orderRepository.allOpenOrders() or shoppingCartFactory.createForCustomer(Customer customer).</li> 
  </ul> 
@@ -45,7 +45,7 @@
  <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s: 
  <ul> 
   <li>Creating a new <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> with the new keyword:<br /> In example: Order order=new Order()</li> 
-  <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> to have references to other objects (being other <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s, <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s or <a href="05-The-Provider-Layer#TheProviderLayer_AboutProvider">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> with Customer customer=(Customer) domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s using dependency injection you need to:</li> 
+  <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> to have references to other objects (being other <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s, <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s or <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> with Customer customer=(Customer) domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s using dependency injection you need to:</li> 
   <ul> 
    <li>Add the reference object as a parameter in the constructor and link it to a private field, so that it can be used throughout the class.</li> 
    <li>Make sure that the referenced object type is known by the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>: Its class must be returned by the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.getDomainClasses()</a> method.</li> 
@@ -56,7 +56,7 @@
  <p> Domain objects contain: </p> 
  <ul> 
   <li>Getter and setter methods (and possible fields): that define <a href="http://en.wikipedia.org/wiki/Property_(programming)">properties</a></li> 
-  <li><a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectactionmethod.java">DomainObjectActionMethod</a>s: that define user actions</li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a>s: that define user actions</li> 
   <li>Methods: that define <a href="08-Object-behavior#ObjectBehavior">ObjectBehavior</a></li> 
   <li>Annotations: that define <a href="08-Object-behavior#ObjectBehavior">ObjectBehavior</a></li> 
  </ul> These members are discussed in more detail in the following paragraphs. 
@@ -125,7 +125,7 @@
  <h3 id="TheDomainLayer_Properties_Fields">Fields</h3> 
  <ul> 
   <li>Properties can use <a href="http://en.wikipedia.org/wiki/Field_%28computer_science%29">fields</a> to hold information in the domain object. These fields need to be private (not accessible by other objects) to ensure <a href="http://en.wikipedia.org/wiki/Encapsulation_(computer_science)"> encapsulation</a> (See private fields givenName, familyName and male in the example above)</li> 
-  <li>A property does not need to have a field. The value can be a computation of fields of other properties (such as the fullName property in the example above), or maybe even a value from an <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a> or a <a href="05-The-Provider-Layer#TheProviderLayer_AboutProvider">Provider</a>.</li> 
+  <li>A property does not need to have a field. The value can be a computation of fields of other properties (such as the fullName property in the example above), or maybe even a value from an <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a> or a <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>.</li> 
   <li>Fields are commonly defined at the beginning of the class</li> 
  </ul> 
  <h3 id="TheDomainLayer_Properties_PropertyTypes">Property types</h3> Property types can be divided into 3 groups: 
@@ -139,7 +139,7 @@
  <a href="08-Object-behavior#ObjectBehavior">ObjectBehavior</a>. 
  <p></p> 
  <h2 id="TheDomainLayer_ActionMethods">Action Methods</h2> 
- <p> Domain objects can contain action methods (see <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectactionmethod.java">DomainObjectActionMethod</a> section) </p> 
+ <p> Domain objects can contain action methods (see <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> section) </p> 
  <p></p> 
  <p></p> 
 </div>
