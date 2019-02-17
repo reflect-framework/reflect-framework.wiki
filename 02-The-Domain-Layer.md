@@ -44,7 +44,7 @@
  <br /> There are 2 ways to create new 
  <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s: 
  <ul> 
-  <li>Creating a new <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> with the new keyword:<br /> In example: Order order=new Order()</li> 
+  <li>Creating a new <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> with the new keyword:<br /> In example: PropertyActionMethod order=new PropertyActionMethod()</li> 
   <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> to have references to other objects (being other <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s, <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s or <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> with Customer customer=(Customer) domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s using dependency injection you need to:</li> 
   <ul> 
    <li>Add the reference object as a parameter in the constructor and link it to a private field, so that it can be used throughout the class.</li> 

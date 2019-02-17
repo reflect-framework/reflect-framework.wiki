@@ -65,7 +65,7 @@
  <li><a href="08-Object-behavior#ObjectBehavior_ApplicationIcon">ApplicationIcon</a></li>
  <li><a href="08-Object-behavior#ObjectBehavior_Hidden">Hidden</a></li>
  <li><a href="08-Object-behavior#ObjectBehavior_Disabled">Disabled</a></li>
- <li><a href="08-Object-behavior#ObjectBehavior_Order">Order</a></li>
+ <li><a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a></li>
  <li><a href="08-Object-behavior#ObjectBehavior_Format">Format</a></li>
  <li><a href="08-Object-behavior#ObjectBehavior_FieldMode">Field Mode</a></li>
  <li><a href="08-Object-behavior#ObjectBehavior_ExecutionMode">Execution Mode</a></li>
