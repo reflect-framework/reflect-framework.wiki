@@ -136,21 +136,21 @@
  <h3 id="ObjectBehavior_FontIcon_FontIconDefault">FontIcon Default</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fonticon_fonticonnourlmodel.java"></a> </p> 
- <p> The default is no <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> </p> 
+ <p> The default is no <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> </p> 
  <p></p> 
  <p></p> 
  <h3 id="ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon Annotation</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fonticon_fonticon.java"></a> </p> 
- <p> You can define the <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> by placing an <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> annotation before the class key word of the <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a> or the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> or before the <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. </p> 
- <p> Syntax: <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a>(String fontIconUrl) </p> 
+ <p> You can define the <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> by placing an <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> annotation before the class key word of the <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a> or the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> or before the <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. </p> 
+ <p> Syntax: <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a>(String fontIconUrl) </p> 
  <p> Parameter fontIconUrl: See <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrl</a> </p> 
  <p></p> 
  <p></p> 
  <h3 id="ObjectBehavior_FontIcon_FontIconMethod">FontIcon Method</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fonticon_fonticonmethod.java"></a> </p> 
- <p> Instead of the <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconMethod">FontIconMethod</a>. This allows you to change the icon dynamically during runtime, based on the object state (e.g. when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> Person is a male or female). </p> 
+ <p> Instead of the <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconMethod">FontIconMethod</a>. This allows you to change the icon dynamically during runtime, based on the object state (e.g. when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> Person is a male or female). </p> 
  <p> Syntax: public string &lt;className or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>Name&gt;FontIcon() </p> The return value must be an 
  <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrl</a>. TODO EXAMPLE customer male or female icon 
  <p></p> 
@@ -172,7 +172,7 @@
  <h3 id="ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon Annotation</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_applicationicon_applicationicon.java"></a> </p> 
- <p> You can define the <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon</a> by placing an <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> annotation before the “class” of the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>. </p> 
+ <p> You can define the <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon</a> by placing an <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> annotation before the “class” of the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>. </p> 
  <p> Syntax: <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon</a>(String iconURL) </p> 
  <p> Parameter iconURI: a URL to a image file. Best practice is to put the icon file in the package of the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> class and refer to it using a <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrl</a>. TODO: example. </p> 
  <p></p> 
@@ -180,7 +180,7 @@
  <h3 id="ObjectBehavior_ApplicationIcon_ApplicationIconMethod">ApplicationIcon Method</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_applicationicon_applicationiconmethod.java"></a> </p> 
- <p> Instead of the <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconMethod">ApplicationIconMethod</a>. This allows you to change the icon dynamically during runtime, based on state (e.g. when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> Person is a male or female). </p> 
+ <p> Instead of the <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconMethod">ApplicationIconMethod</a>. This allows you to change the icon dynamically during runtime, based on state (e.g. when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> Person is a male or female). </p> 
  <p> Syntax: public string &lt;ApplicationClassName&gt;ApplicationIcon() </p> The return value must be an a URL to the 
  <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon</a> file, e.g. a 
  <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrl</a>. TODO EXAMPLE of a changing application icon 
@@ -206,7 +206,7 @@
  <p> Syntax: @Hidden(propertyHiddenFor, exceptForRoles) </p> 
  <p> Parameters: </p> 
  <ul> 
-  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_form_formtab.java">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
+  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_form_formtab.java">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
   <li><a href="ReferenceName_">exceptForRoleNames()</a> : optional comma separated string of user roles that are allowed to see the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a></li> 
  </ul> 
  <p></p> TODO EXAMPLE 
@@ -216,7 +216,7 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_hidden_hiddenmethod.java"></a> </p> 
  <p> You can hide a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> depending on the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> state (the value of its properties), with an ...Hidden method. If you have a <a href="08-Object-behavior#ObjectBehavior_Hidden_HiddenAnnotation">Hidden</a> annotation and a ...Hidden method, both need to be true in order to hide the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. </p> 
- <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_tab_table_tabletab.java">TableTab</a>! </p> 
+ <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>! </p> 
  <p> Syntax: public boolean &lt;property name or actionMethodName&amp;gtHidden;() </p> 
  <p> ReturnValue: a boolean that is true if the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a> needs to be hidden </p> 
  <p></p> 
