@@ -193,7 +193,7 @@
  <p> Syntax: @Hidden(propertyHiddenFor, exceptForRoles) </p> 
  <p> Parameters: </p> 
  <ul> 
-  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_FormTab">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
+  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_FormTab">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
   <li><a href="ReferenceName_">exceptForRoleNames()</a> : optional comma separated string of user roles that are allowed to see the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a></li> 
  </ul> 
  <p></p> TODO EXAMPLE 
@@ -203,7 +203,7 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_hidden_hiddenmethod.java"></a> </p> 
  <p> You can hide a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> depending on the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> state (the value of its properties), with an ...Hidden method. If you have a <a href="08-Object-behavior#ObjectBehavior_Hidden_HiddenAnnotation">Hidden</a> annotation and a ...Hidden method, both need to be true in order to hide the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. </p> 
- <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_table_tabletab.java">TableTab</a>! </p> 
+ <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>! </p> 
  <p> Syntax: public boolean &lt;property name or actionMethodName&amp;gtHidden;() </p> 
  <p> ReturnValue: a boolean that is true if the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a> needs to be hidden </p> 
  <p></p> 
