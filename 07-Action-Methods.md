@@ -4,10 +4,10 @@
  <p> An <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is a method in a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> or <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a> that is displayed by the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> as a menu item. An <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked by the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> when the user clicks on the menu item. </p> 
  <p> There are several menu's where these <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s are displayed: </p> 
  <ul> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionMethodsForServiceObjects_MainMenu">MainMenu</a></li> 
+  <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_MainMenu">MainMenu</a></li> 
   <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GridTab_GridTabMenu">GridTabMenu</a></li> 
   <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_FormTab_FormTabMenu">FormTabMenu</a></li> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">PropertyPanelMenu</a></li> 
+  <li><a href="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_menu_propertypanelmenu.java">PropertyPanelMenu</a></li> 
  </ul> 
  <h2 id="ActionMethods_ActionMethodsForDomainObjects">Action Methods for Domain Objects</h2> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectactionmethod.java"></a> </p> 
@@ -16,39 +16,18 @@
  <p></p> 
  <h2 id="ActionMethods_ActionMethodsForDomainObjectProperties">Action Methods for Domain Object Properties</h2> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectpropertyactionmethod.java"></a> </p> 
- <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that do something with the value of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>, e.g. modify it or display it or open it in a browser. In this case the we need to annotate it with the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation to indicated that the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is an <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a> and needs to be displayed in the <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">PropertyPanelMenu</a>. You therefore must specify the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> name in the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation. </p> 
+ <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that do something with the value of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>, e.g. modify it or display it or open it in a browser. In this case the we need to annotate it with the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation to indicated that the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is an <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a> and needs to be displayed in the <a href="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_menu_propertypanelmenu.java">PropertyPanelMenu</a>. You therefore must specify the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> name in the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation. </p> 
  <p> Examples: </p> 
  <ul> 
   <li>A ShoppingCar object may have an property lineItems that has a <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a>s such as addLineItem(LineItem lineItem) or removeLineItem(LineItem lineItem) or removeAllLineItems().</li> 
   <li>A Customer object may have an property address that has a PropertyActionMethod such as moveToNewAddress(Address new Address)</li> 
  </ul> 
  <p></p> 
- <h3 id="ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">Domain Object Property Menu</h3> 
- <p> <a id="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_menu_propertypanelmenu.java"></a> TODO PICTURE property context MENU and field table row context menu </p> 
- <p></p> The 
- <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">PropertyPanelMenu</a> is displayed as a 
- <a href="https://en.wikipedia.org/wiki/Context_menu">context menu</a> when the menu button (an icon button with 3 vertical dots) of a 
- <a href="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_propertypanel.java">PropertyPanel</a> is pressed. It contains all 
- <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a>s and all 
- <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s of 
- <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s that take the 
- <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> type as a parameter. Each 
- <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a> is displayed as a sub menu. 
- <p> </p> Note that the menu button is not displayed there are no visible 
- <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a>s 
- <p></p> 
- <p></p> 
  <p></p> 
  <h2 id="ActionMethods_ActionMethodsForServiceObjects">Action Methods for Service Objects</h2> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer2service_serviceobjectactionmethod.java"></a> </p> 
- <p> <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s exist because they always have one ore more <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s. ActionMethods of serviceObjects can appear as menu items in the <a href="07-Action-Methods#ActionMethods_ActionMethodsForServiceObjects_MainMenu">MainMenu</a>, <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_FormTab_FormTabMenu">FormTabMenu</a>, or <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">PropertyPanelMenu</a> </p> 
- <p> In Example: a CustomerService object may have an <a href="07-Action-Methods#ActionMethods">ActionMethod</a> such as findCustomer(CustomerSearchArgument searchArgument) that is displayed in the <a href="07-Action-Methods#ActionMethods_ActionMethodsForServiceObjects_MainMenu">MainMenu</a>. </p> 
- <h3 id="ActionMethods_ActionMethodsForServiceObjects_MainMenu">Main menu</h3> 
- <p> <a id="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_mainmenu_mainmenu.java"></a> TODO PICTURE MAIN MENU </p> 
- <p> The <a href="07-Action-Methods#ActionMethods_ActionMethodsForServiceObjects_MainMenu">MainMenu</a> is displayed on a panel on the left hand side of the user interface. Sometimes this panel is hidden but it can always be made visible again using the menu icon on the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_ApplicationBar">ApplicationBar</a>. The <a href="07-Action-Methods#ActionMethods_ActionMethodsForServiceObjects_MainMenu">MainMenu</a> provides the user access to the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s so that the user can work on them. The <a href="07-Action-Methods#ActionMethods_ActionMethodsForServiceObjects_MainMenu">MainMenu</a> contains all <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s of <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s that either have no method parameter or have an <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory</a>. </p> 
- <p> <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s of <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s that take a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> as a parameter and have no <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory</a> are displayed in <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_FormTab_FormTabMenu">FormTabMenu</a>s and propertyMenus. </p> Each 
- <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a> is always displayed as a sub menu 
- <p></p> 
+ <p> <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s exist because they always have one ore more <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s. ActionMethods of serviceObjects can appear as menu items in the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_MainMenu">MainMenu</a>, <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_FormTab_FormTabMenu">FormTabMenu</a>, or <a href="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_menu_propertypanelmenu.java">PropertyPanelMenu</a> </p> 
+ <p> In Example: a CustomerService object may have an <a href="07-Action-Methods#ActionMethods">ActionMethod</a> such as findCustomer(CustomerSearchArgument searchArgument) that is displayed in the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_MainMenu">MainMenu</a>. </p> 
  <p></p> 
  <h2 id="ActionMethods_ActionMethodsConvention">Action Methods Convention</h2> 
  <p> Any method in a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> or <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a> can be an Action method, provided that it complies with the following convention: </p> 
