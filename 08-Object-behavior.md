@@ -2,43 +2,38 @@
  <h1 id="ObjectBehavior">Object behavior</h1> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_objectbehavior.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>, <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s and <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s can have behavior that defines how the objects act or how they are displayed. Behavior can be defined with: </p>
  <ul> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s</li> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s</li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s</li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s</li> 
  </ul> 
- <h3 id="ActionMethods_ActionBehavior_BehavioralAnnotations">Behavioral Annotations</h3> 
- <p> </p> 
+ <h3 id="ActionMethods_ActionMethodBehavior_BehavioralAnnotations">Behavioral Annotations</h3> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_behavioralannotation.java"></a> </p> 
- <p> <a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s are recognized by the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> and define how <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s, <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>s or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s behave (how they act and how they are displayed). </p> 
- <a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s are normally located before the declaration of the member: 
+ <p> <a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s are recognized by the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> and define how <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s, <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>s or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s behave (how they act and how they are displayed). </p> 
+ <a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s are normally located before the declaration of the member: 
  <ul> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s for a class: are located before the class key word </li> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s for a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>: are located before the getter method of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a></li> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s for an <a href="07-Action-Methods#ActionMethods">ActionMethod</a>: are located before the <a href="07-Action-Methods#ActionMethods">ActionMethod</a></li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s for a class: are located before the class key word </li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s for a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>: are located before the getter method of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a></li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s for an <a href="07-Action-Methods#ActionMethods">ActionMethod</a>: are located before the <a href="07-Action-Methods#ActionMethods">ActionMethod</a></li> 
  </ul> 
  <p></p> 
- <p></p> 
- <h3 id="ActionMethods_ActionBehavior_BehavioralMethods">Behavioral Methods</h3> 
- <p> </p> 
+ <h3 id="ActionMethods_ActionMethodBehavior_BehavioralMethods">Behavioral Methods</h3> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_behavioralmethod.java"></a> </p> 
- <p> <a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s are recognized by the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> and dynamically define how <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s, <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>s or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s behave (how they act and how they displayed). The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> will call these <a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s when the user interface is updated to get the current behavioral values depending on the state of the object (property values) </p> 
- <h3 id="ActionMethods_ActionBehavior_BehavioralMethodConvention">Behavioral Method Convention</h3> 
+ <p> <a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s are recognized by the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> and dynamically define how <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s, <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>s or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s behave (how they act and how they displayed). The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> will call these <a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s when the user interface is updated to get the current behavioral values depending on the state of the object (property values) </p> 
+ <h3 id="ActionMethods_ActionMethodBehavior_BehavioralMethodConvention">Behavioral Method Convention</h3> 
  <ul> 
   <li>Syntax: &lt;memberName&gt;&lt;behaviourName&gt;<br /> &lt;memberName&gt;= can be a <a href="ReferenceName_Class">Class</a>Name, a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> Name or a <a href="07-Action-Methods#ActionMethods">ActionMethod</a>Name<br /> &lt;behaviourName&gt;= A behavior like FontIcon, Hidden, Disabled, Validation, etc</li> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s do NOT have any parameters</li> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s ALWAYS return a value (see <a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod.returnType()</a> of the different implementations</li> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s are public</li> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s are not static</li> 
-  <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s are normally located after the declaration of the member:</li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s do NOT have any parameters</li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s ALWAYS return a value (see <a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod.returnType()</a> of the different implementations</li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s are public</li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s are not static</li> 
+  <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s are normally located after the declaration of the member:</li> 
   <ul> 
-   <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s for classes: are located after the constructors </li> 
-   <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>: are located after the getter and setter methods of the properties</li> 
-   <li><a href="07-Action-Methods#ActionMethods_ActionBehavior_BehavioralMethods">BehavioralMethod</a>s for <a href="07-Action-Methods#ActionMethods">ActionMethod</a>: are located after the <a href="07-Action-Methods#ActionMethods">ActionMethod</a></li> 
+   <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s for classes: are located after the constructors </li> 
+   <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>: are located after the getter and setter methods of the properties</li> 
+   <li><a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s for <a href="07-Action-Methods#ActionMethods">ActionMethod</a>: are located after the <a href="07-Action-Methods#ActionMethods">ActionMethod</a></li> 
   </ul> 
  </ul> 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_DisplayName">Display Name</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_displayname_displaynamemodel.java"></a> </p> 
  <p> The <a href="ReferenceName_Class">Class</a>Names, <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> names and <a href="07-Action-Methods#ActionMethods">ActionMethod</a>Names are part of the <a href="http://martinfowler.com/bliki/UbiquitousLanguage.html">ubiquitous language</a> (in terms both understand by users and developers). The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> therefore displays the same names as used in the program code. </p> 
  <h3 id="ObjectBehavior_DisplayName_DisplayNameDefault">DisplayName Default</h3> 
@@ -62,9 +57,7 @@
  <p></p> 
  <p></p> 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_Description">Description</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_description_descriptionmodel.java"></a> </p> 
  <p> Each <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a> can have a text to explain the class member in more detail. This <a href="08-Object-behavior#ObjectBehavior_Description">DescriptionModel</a> is often displayed in a graphical user interface as <a href="https://en.wikipedia.org/wiki/Tooltip">tooltip</a> or can be used by most <a href="https://en.wikipedia.org/wiki/Computer_accessibility">accessibility tools (e.g. for blind people)</a> when the user hovers over the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a> (menu item) or icon </p> 
  <h3 id="ObjectBehavior_Description_DescriptionDefault">Description Default</h3> 
@@ -77,9 +70,7 @@
  <p></p> 
  <p></p> 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_Title">Title</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_title_titlemodel.java"></a> </p> 
  <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s that have identity (entities) need to have a dynamic title that help users to distinguish objects of the same type (e.g. Type customer versus “John Doe”). This title should exist of all the properties that identify the object. The title is therefore dynamic: it changes when the value of these properties change. </p> 
  <p> In example: The title of a customer could be a customer number, followed by the given name, followed by the family name. If the customer changes it’s name, than so does the title (but not its identity) </p> 
@@ -106,9 +97,7 @@
  <p></p> 
  <p></p> 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_FontIcon">FontIcon</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fonticon_fonticonmodelfactory.java"></a> </p> 
  <p> <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s ,<a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s and <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s can have <a href="https://www.sitepoint.com/introduction-icon-fonts-font-awesome-icomoon/">FontIcons</a> that are displayed in graphical user interfaces. These icons help the user to quickly identify what they are looking at. </p> 
  <p> <a href="https://www.sitepoint.com/introduction-icon-fonts-font-awesome-icomoon/">Fonticons</a> have become very popular in graphical user interface design. ApplicationIcon fonts are just fonts. However, instead of containing letters or numbers, they contain symbols and glyphs that can be used in a graphical user interface. Advantages of font icons over <a href="https://en.wikipedia.org/wiki/Image_file_formats#Raster_formats">raster format files</a>: </p> 
@@ -138,29 +127,27 @@
  <h3 id="ObjectBehavior_FontIcon_FontIconDefault">FontIcon Default</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fonticon_fonticonnourlmodel.java"></a> </p> 
- <p> The default is no <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> </p> 
+ <p> The default is no <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> </p> 
  <p></p> 
  <p></p> 
  <h3 id="ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon Annotation</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fonticon_fonticon.java"></a> </p> 
- <p> You can define the <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> by placing an <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> annotation before the class key word of the <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a> or the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> or before the <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. </p> 
- <p> Syntax: <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a>(String fontIconUrl) </p> 
+ <p> You can define the <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> by placing an <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> annotation before the class key word of the <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a> or the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> or before the <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. </p> 
+ <p> Syntax: <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a>(String fontIconUrl) </p> 
  <p> Parameter fontIconUrl: See <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrl</a> </p> 
  <p></p> 
  <p></p> 
  <h3 id="ObjectBehavior_FontIcon_FontIconMethod">FontIcon Method</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fonticon_fonticonmethod.java"></a> </p> 
- <p> Instead of the <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconMethod">FontIconMethod</a>. This allows you to change the icon dynamically during runtime, based on the object state (e.g. when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> Person is a male or female). </p> 
+ <p> Instead of the <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconMethod">FontIconMethod</a>. This allows you to change the icon dynamically during runtime, based on the object state (e.g. when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> Person is a male or female). </p> 
  <p> Syntax: public string &lt;className or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>Name&gt;FontIcon() </p> The return value must be an 
  <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_FontIconUrlProvider">FontIconUrl</a>. TODO EXAMPLE customer male or female icon 
  <p></p> 
  <p></p> 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_ApplicationIcon">ApplicationIcon</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_applicationicon_applicationiconmodelfactory.java"></a> </p> 
  <p> With a <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon</a> the graphical user interface of a <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> can easily be identified by the user. This icon is a file that contains an image. The type, size and depends on the type(platforms) of your application. In example: </p> 
  <ul> 
@@ -174,7 +161,7 @@
  <h3 id="ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon Annotation</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_applicationicon_applicationicon.java"></a> </p> 
- <p> You can define the <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon</a> by placing an <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> annotation before the “class” of the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>. </p> 
+ <p> You can define the <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon</a> by placing an <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> annotation before the “class” of the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>. </p> 
  <p> Syntax: <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon</a>(String iconURL) </p> 
  <p> Parameter iconURI: a URL to a image file. Best practice is to put the icon file in the package of the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> class and refer to it using a <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrl</a>. TODO: example. </p> 
  <p></p> 
@@ -182,16 +169,14 @@
  <h3 id="ObjectBehavior_ApplicationIcon_ApplicationIconMethod">ApplicationIcon Method</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_applicationicon_applicationiconmethod.java"></a> </p> 
- <p> Instead of the <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconMethod">ApplicationIconMethod</a>. This allows you to change the icon dynamically during runtime, based on state (e.g. when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> Person is a male or female). </p> 
+ <p> Instead of the <a href="08-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a> annotation you can also define the icon with a <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconMethod">ApplicationIconMethod</a>. This allows you to change the icon dynamically during runtime, based on state (e.g. when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> Person is a male or female). </p> 
  <p> Syntax: public string &lt;ApplicationClassName&gt;ApplicationIcon() </p> The return value must be an a URL to the 
  <a href="08-Object-behavior#ObjectBehavior_ApplicationIcon_ApplicationIconAnnotation">ApplicationIcon</a> file, e.g. a 
  <a href="05-The-Provider-Layer#TheProviderLayer_URLProviders_ClassResourceUrlProvider">ClassResourceUrl</a>. TODO EXAMPLE of a changing application icon 
  <p></p> 
  <p></p> 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_Hidden">Hidden</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_hidden_hiddenmodelfactory.java"></a> A <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is visible on the user interface by default,but in some cases you may want to hide them, e.g.: </p> 
  <ul> 
   <li>Because not all information needs to be displayed in the user interface (e.g. a database id key or version number for optimistic locking)</li> 
@@ -208,7 +193,7 @@
  <p> Syntax: @Hidden(propertyHiddenFor, exceptForRoles) </p> 
  <p> Parameters: </p> 
  <ul> 
-  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
+  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
   <li><a href="ReferenceName_">exceptForRoleNames()</a> : optional comma separated string of user roles that are allowed to see the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a></li> 
  </ul> 
  <p></p> TODO EXAMPLE 
@@ -218,15 +203,13 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_hidden_hiddenmethod.java"></a> </p> 
  <p> You can hide a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> depending on the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> state (the value of its properties), with an ...Hidden method. If you have a <a href="08-Object-behavior#ObjectBehavior_Hidden_HiddenAnnotation">Hidden</a> annotation and a ...Hidden method, both need to be true in order to hide the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. </p> 
- <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_tab_table_tabletab.java">TableTab</a>! </p> 
+ <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>! </p> 
  <p> Syntax: public boolean &lt;property name or actionMethodName&amp;gtHidden;() </p> 
  <p> ReturnValue: a boolean that is true if the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a> needs to be hidden </p> 
  <p></p> 
  <p></p> 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_Disabled">Disabled</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_disabled_disabledmodelfactory.java"></a> </p> 
  <p> A <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is enabled on the user interface by default, but in some cases you may want to disable them. If something is disabled they are grayed out on the user interface. Disabled properties can not be edited (read only) and disabled <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s can not be invoked. </p> 
  <p> You may want to disable items when: </p> 
@@ -260,15 +243,12 @@
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_disabled_disabledormodel.java"></a> If the code has both a &quot;disabled annotation&quot; and a &quot;disabled method&quot;, the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> work will disable the item when on of them is true (if the user is not authorized by the definition of the <a href="08-Object-behavior#ObjectBehavior_Disabled_DisabledAnnotation">Disabled</a> annotation OR if the disabled method returns true). </p> 
  <p></p> 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_PropertyActionMethod">PropertyActionMethod</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_info_actionmethod_propertyactionmethod.java"></a> </p> 
- <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that do something with the value of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>, e.g. modify it or display it or open it in a browser. In this case the we need to annotate it with the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation to indicated that the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is an <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a>. You therefore must specify the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> name in the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation. </p> TODO example 
- <p></p> 
+ <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that do something with the value of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>, e.g. modify it or display it or open it in a browser. In this case the we need to annotate it with the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation to indicated that the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is an <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a> and needs to be added to a <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">FormTabPropertyPanelMenu</a>. You therefore must specify the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> name in the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation. </p> 
+ <p> If a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> will be displayed in the <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects_DomainObjectMenu">FormTabMenu</a> if it does not have a @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation. </p> TODO example 
  <p></p> 
  <h2 id="ObjectBehavior_Format">Format</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_format_format.java"></a> </p> 
  <p> Some property types such as <a href="ReferenceName_Date">Date</a>, time, <a href="ReferenceName_Number">Number</a> can be formatted with help of the <a href="08-Object-behavior#ObjectBehavior_Format">Format</a> annotation. Note that the format can NOT be changed during runtime. </p> The 
  <a href="08-Object-behavior#ObjectBehavior_Format">Format</a> annotation can be added before the getter method of a 
@@ -277,9 +257,7 @@
  <p> Syntax: @Format(string pattern) </p> 
  <p> Please see the JavaDoc of the <a href="ReferenceName_SimpleDateFormat">SimpleDateFormat</a> and <a href="ReferenceName_DecimalFormat">DecimalFormat</a> formatters to learn more about the patterns that can be used. See the <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_format_formatfactory.java">FormatFactory</a> to learn how the formating works for the different <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> types. </p> TODO example 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_FieldMode">Field Mode</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fieldmode_textfieldmode.java"></a> </p> 
  <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s are rendered by the user interface layer as fields when a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> is displayed in a <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a>. The <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a> will determine in what type of field these <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>s are displayed (textbox, combobox, etc). When the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> is a String, you can select an alternative field type using the <a href="08-Object-behavior#ObjectBehavior_FieldMode">TextFieldMode</a> annotation. The <a href="08-Object-behavior#ObjectBehavior_FieldMode">TextFieldMode</a> annotation needs to be put before the getter method of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>. Note that the format can not be changed during runtime. </p> 
  <p> Syntax: @TextFieldMode(FieldModeType mode) </p> 
@@ -292,9 +270,7 @@
  <p></p> 
  <p> </p> 
  <p></p> 
- <p></p> 
  <h2 id="ObjectBehavior_ExecutionMode">Execution Mode</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_executionmode_executionmode.java"></a> </p> 
  <p> <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s can be annotated, so that the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> knows how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> needs to be invoked after the user has clicked on the corresponding menu item. Note that the <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a> can not be changed during runtime. </p> 
  <p> Syntax: @ExecutionMode(<a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionModeType</a> mode) </p> 
@@ -309,9 +285,32 @@
  <p></p> 
  <p></p> 
  <p></p> 
+ <h2 id="ObjectBehavior_PropertyActionMethod">Property Action Method</h2> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_info_actionmethod_propertyactionmethod.java"></a> </p> 
+ <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that do something with the value of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>, e.g. modify it or display it or open it in a browser. In this case the we need to annotate it with the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation to indicated that the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is an <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a> and needs to be added to a <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">FormTabPropertyPanelMenu</a>. You therefore must specify the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> name in the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation. </p> 
+ <p> If a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> will be displayed in the <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects_DomainObjectMenu">FormTabMenu</a> if it does not have a @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation. </p> TODO example 
+ <p></p> 
+ <h2 id="ObjectBehavior_ReadOnlyActionMethod">Read Only Action Method</h2> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_info_actionmethod_readonlyactionmethod.java"></a> </p> 
+ <p> Most <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s can modify values in a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>, e.g. change a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> value. In this case the <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> or <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a> is only visible in the <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">FormTabPropertyPanelMenu</a> when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> is edited in a <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a> (<a href="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_tab_form_formmode.java">FormMode.EDIT</a>). </p> 
+ <p> You can annotate an <a href="07-Action-Methods#ActionMethods">ActionMethod</a> with the @<a href="08-Object-behavior#ObjectBehavior_ReadOnlyActionMethod">ReadOnlyActionMethod</a> annotation if the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> does not not modify the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>. In this case the <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> or <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a> is also visible when the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> is viewed in a <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a> (<a href="ReferenceName_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_tab_form_formmode.java">FormMode.READ_ONLY</a>) </p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_ExecutionMode">Execution Mode</h2> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_executionmode_executionmode.java"></a> </p> 
+ <p> <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s can be annotated, so that the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> knows how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> needs to be invoked after the user has clicked on the corresponding menu item. Note that the <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a> can not be changed during runtime. </p> 
+ <p> Syntax: @ExecutionMode(<a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionModeType</a> mode) </p> 
+ <p> <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionModeType</a>: </p> 
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_executionmode_executionmodetype.java"></a> </p> 
+ <ul> 
+  <li><a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionModeType.EXECUTE_METHOD_DIRECTLY</a> : executes the method directly without user intervention</li> 
+  <li><a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionModeType.EXECUTE_METHOD_AFTER_CONFORMATION</a>: the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> opens a confirmation dialog. The method is executed after the user activates the confirmation button. The method is NOT executed when the user cancels the confirmation dialog.</li> 
+  <li> <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionModeType.EDIT_PARAMETER_THEN_EXECUTE_METHOD_OR_CANCEL</a>: the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> opens a form on a new tab, so that the user can modify (edit) the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>. The method is executed with the edited <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> as the method parameter, when the user clicks the confirmation button on the button bar. The method is NOT executed when the user clicks on cancel in the bottom bar.</li> 
+ </ul> 
+ <p></p> 
+ <p></p> 
  <p></p> 
  <h2 id="ObjectBehavior_ParameterRandomGenerator">Parameter RandomGenerator</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_parameterfactory_parameterfactorymodelfactory.java"></a> </p> 
  <p> The parameter factory allows you to create an object for an <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. This object can then be edited by the user (depending how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a> annotation) after which it is passed as method parameter when the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked. </p> 
  <p> The <a href="07-Action-Methods#ActionMethods_ActionMethodsForServiceObjects_MainMenu">MainMenu</a> will display all <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s of all registered <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s that can directly be executed (without the need of an opened <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>). This means that only <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that either have no method parameter or have an <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory</a> are displayed as menu items in the <a href="07-Action-Methods#ActionMethods_ActionMethodsForServiceObjects_MainMenu">MainMenu</a>. </p> 
@@ -330,7 +329,6 @@
  <p> When adding the <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory</a> method (normally located after an <a href="07-Action-Methods#ActionMethods">ActionMethod</a>), the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> will first get a new <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> from the <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryMethod">ParameterFactoryMethod</a>. This object can then be edited by the user (depending how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a>) after which it is passed as method parameter when the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked. </p> 
  <p> Syntax: public&lt;domainObject type&gt; prameterFactory&lt;actionMethodName&gt;() </p> 
  <p> TODO EXAMPLE OF ordersWithinPeriod METHOD </p> 
- <p></p> 
  <p></p> 
  <p></p> 
  <p></p> 
