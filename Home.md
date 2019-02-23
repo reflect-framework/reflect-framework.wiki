@@ -38,11 +38,14 @@
 <ul>
  <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">User Interface Controller</a></li>
  <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceController">Graphical User Interface Controller</a></li>
- <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceMainWindow">Graphical User Interface Main Window</a></li>
- <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceApplicationBar">Graphical User Interface Application Bar</a></li>
- <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceMainMenu">Graphical User Interface Main Menu</a></li>
- <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceTabs">Graphical User Interface Tabs</a></li>
- <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalUserInterfaceDesignRules">Graphical User Interface Design Rules</a></li>
+ <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_MainWindow">Main Window</a></li>
+ <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_ApplicationBar">Application Bar</a></li>
+ <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_MainMenu">Main Menu</a></li>
+ <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_Tabs">Tabs</a></li>
+ <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GridTab">Grid Tab</a></li>
+ <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_FormTab">Form Tab</a></li>
+ <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_CustomizedTabs">Customized tabs</a></li>
+ <li><a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalDesignRules">Graphical Design Rules</a></li>
 </ul>
 <h3><a href="07-Action-Methods#ActionMethods">Action Methods</a></h3>
 <ul>

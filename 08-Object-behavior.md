@@ -92,15 +92,17 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_generic_util_titlebuilder.java"></a> </p> 
  <p> Often a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> can be identified by a single property. The toString() method can than simply return this property value to return the title. </p> 
- <p> In other cases a DomainObject is identified by multiple property values. In this case it is recommended to use the TitleBuilder. The TitleBuilder can be compared with a StringBuilder, but has some additional functionality such as: </p> 
+ <p> In other cases a DomainObject is identified by multiple property values. In this case it is recommended to override the <a href="ReferenceName_">toString()</a> method and using the <a href="08-Object-behavior#ObjectBehavior_Title_TitleBuilder">TitleBuilder</a> to create an identification string. </p> 
+ <p> The <a href="08-Object-behavior#ObjectBehavior_Title_TitleBuilder">TitleBuilder</a> can be compared with a StringBuilder, but has some additional functionality such as: </p> 
  <ul> 
   <li>The “append” methods will append a separator and a given value. You can use the default separator (a comma and a space) or use an “append” method where you pass the separator as a first parameter followed by the value.</li> 
   <li>The “contact” methods will append a given value without a separator</li> 
-  <li>Both “append” and “contact” methods will ignore null values or reference objects that do not have a toString implementation</li> 
+  <li>Both “append” and “contact” methods will ignore null values or reference objects that have not overridden the toString method</li> 
   <li>Both “append” and “contact” methods have methods where you can specify format values (e.g. date, time and numbers)</li> 
   <li>Enumeration values will be translated to a readable format</li> 
  </ul> 
- <p></p> TODO example 
+ <p></p> 
+ <p> The <a href="08-Object-behavior#ObjectBehavior_Title_TitleBuilder">TitleBuilder</a> is a singleton so that we do not have to create a <a href="08-Object-behavior#ObjectBehavior_Title_TitleBuilder">TitleBuilder</a> every time an domain objects needs to create an identification string in the <a href="ReferenceName_">toString()</a> method. </p> TODO example 
  <p></p> 
  <p></p> 
  <p></p> 
@@ -206,7 +208,7 @@
  <p> Syntax: @Hidden(propertyHiddenFor, exceptForRoles) </p> 
  <p> Parameters: </p> 
  <ul> 
-  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_form_formtab.java">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
+  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
   <li><a href="ReferenceName_">exceptForRoleNames()</a> : optional comma separated string of user roles that are allowed to see the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a></li> 
  </ul> 
  <p></p> TODO EXAMPLE 
@@ -216,7 +218,7 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_hidden_hiddenmethod.java"></a> </p> 
  <p> You can hide a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> depending on the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> state (the value of its properties), with an ...Hidden method. If you have a <a href="08-Object-behavior#ObjectBehavior_Hidden_HiddenAnnotation">Hidden</a> annotation and a ...Hidden method, both need to be true in order to hide the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. </p> 
- <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>! </p> 
+ <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_tab_table_tabletab.java">TableTab</a>! </p> 
  <p> Syntax: public boolean &lt;property name or actionMethodName&amp;gtHidden;() </p> 
  <p> ReturnValue: a boolean that is true if the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a> needs to be hidden </p> 
  <p></p> 
@@ -262,9 +264,7 @@
  <h2 id="ObjectBehavior_PropertyActionMethod">PropertyActionMethod</h2> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_info_actionmethod_propertyactionmethod.java"></a> </p> 
- <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that do something with the value of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>. </p> 
- <p> If the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is not annotated with the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> than the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is an <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> and is displayed in a <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects_DomainObjectMenu">DomainObjectMenu</a>. </p> 
- <p> If the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated with the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> than the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is an <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a> and is displayed in a <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties_DomainObjectPropertyMenu">DomainObjectPropertyMenu</a>. The <a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> will contain the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> name. </p> 
+ <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that do something with the value of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>, e.g. modify it or display it or open it in a browser. In this case the we need to annotate it with the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation to indicated that the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is an <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a>. You therefore must specify the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> name in the @<a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation. </p> TODO example 
  <p></p> 
  <p></p> 
  <h2 id="ObjectBehavior_Format">Format</h2> 
@@ -281,7 +281,7 @@
  <h2 id="ObjectBehavior_FieldMode">Field Mode</h2> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fieldmode_textfieldmode.java"></a> </p> 
- <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s are rendered by the user interface layer as fields when a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> is displayed in a <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_form_formtab.java">FormTab</a>. The <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_form_formtab.java">FormTab</a> will determine in what type of field these <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>s are displayed (textbox, combobox, etc). When the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> is a String, you can select an alternative field type using the <a href="08-Object-behavior#ObjectBehavior_FieldMode">TextFieldMode</a> annotation. The <a href="08-Object-behavior#ObjectBehavior_FieldMode">TextFieldMode</a> annotation needs to be put before the getter method of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>. Note that the format can not be changed during runtime. </p> 
+ <p> <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s are rendered by the user interface layer as fields when a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> is displayed in a <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a>. The <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a> will determine in what type of field these <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>s are displayed (textbox, combobox, etc). When the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> is a String, you can select an alternative field type using the <a href="08-Object-behavior#ObjectBehavior_FieldMode">TextFieldMode</a> annotation. The <a href="08-Object-behavior#ObjectBehavior_FieldMode">TextFieldMode</a> annotation needs to be put before the getter method of a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>. Note that the format can not be changed during runtime. </p> 
  <p> Syntax: @TextFieldMode(FieldModeType mode) </p> 
  <p> Examples of alternative <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fieldmode_fieldmodetype.java">FieldModeType</a>s: </p> 
  <ul> 
