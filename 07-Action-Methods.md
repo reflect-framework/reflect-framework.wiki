@@ -54,7 +54,7 @@
   <li>A <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer1userinterface_controller_downloadstream.java">DownloadStream</a>: The <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> will open a &quot;Save as&quot; dialog&quot; so that the file can be down loaded.</li> 
  </ul> 
  <h2 id="ActionMethods_ActionMethodBehavior">Action Method behavior</h2> 
- <p> You can specify certain things about both the behavior and presentation of actions methods with help of annotations or behavior methods, in example: </p> 
+ <p> You can specify certain things about both the behavior and presentation of <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s with help of <a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralAnnotations">BehavioralAnnotation</a>s or <a href="07-Action-Methods#ActionMethods_ActionMethodBehavior_BehavioralMethods">BehavioralMethod</a>s, in example: </p> 
  <ul> 
   <li>Display name</li> 
   <li>icon</li> 
