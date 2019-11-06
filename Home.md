@@ -74,8 +74,9 @@
  <li><a href="08-Object-behavior#ObjectBehavior_PropertyActionMethod">Property Action Method</a></li>
  <li><a href="08-Object-behavior#ObjectBehavior_ReadOnlyActionMethod">Read Only Action Method</a></li>
  <li><a href="08-Object-behavior#ObjectBehavior_ExecutionMode">Execution Mode</a></li>
- <li><a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator">Parameter RandomGenerator</a></li>
+ <li><a href="08-Object-behavior#ObjectBehavior_ParameterFactory">Parameter Factory</a></li>
  <li><a href="08-Object-behavior#ObjectBehavior_Validation">Validation</a></li>
+ <li><a href="08-Object-behavior#ObjectBehavior_Options">Options</a></li>
 </ul>
 <h3><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted">Reflect Application Projects (Getting started)</a></h3>
 <ul>

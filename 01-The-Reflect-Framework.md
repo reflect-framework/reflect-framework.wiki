@@ -132,7 +132,7 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_container_dependencyinjectioncontainer.java"></a> </p> 
  <p> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> is a dependency injection framework and consists of several <a href="http://en.wikipedia.org/wiki/Dependency_injection">dependency injection containers</a>. </p> 
- <p> If you new to Dependency Injection I recommend reading <a href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</a>'s <a href="http://martinfowler.com/articles/injection.html">article</a> in which he explains the basics dependency injection. </p> 
+ <p> If you are new to Dependency Injection I recommend reading <a href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</a>'s <a href="http://martinfowler.com/articles/injection.html">article</a> in which he explains the basics dependency injection. </p> 
  <p> Each <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> is responsible for: </p> 
  <ul> 
   <li>Creating new instances of types that are registered to a <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> with the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> .get...Class() or .get...Classes() methods</li> 

@@ -91,9 +91,7 @@
   <li>Both “append” and “contact” methods will ignore null values or reference objects that have not overridden the toString method</li> 
   <li>Both “append” and “contact” methods have methods where you can specify format values (e.g. date, time and numbers)</li> 
   <li>Enumeration values will be translated to a readable format</li> 
- </ul> 
- <p></p> 
- <p> The <a href="08-Object-behavior#ObjectBehavior_Title_TitleBuilder">TitleBuilder</a> is a singleton so that we do not have to create a <a href="08-Object-behavior#ObjectBehavior_Title_TitleBuilder">TitleBuilder</a> every time an domain objects needs to create an identification string in the <a href="ReferenceName_">toString()</a> method. </p> TODO example 
+ </ul> TODO example 
  <p></p> 
  <p></p> 
  <p></p> 
@@ -193,7 +191,7 @@
  <p> Syntax: @Hidden(propertyHiddenFor, exceptForRoles) </p> 
  <p> Parameters: </p> 
  <ul> 
-  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
+  <li><a href="ReferenceName_">propertyHiddenFor()</a>: optional and for properties only: to indicate if the property should be hidden in <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_form_formtab.java">FormTab</a>s, <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>s or both (hidden for both is default).</li> 
   <li><a href="ReferenceName_">exceptForRoleNames()</a> : optional comma separated string of user roles that are allowed to see the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a></li> 
  </ul> 
  <p></p> TODO EXAMPLE 
@@ -203,7 +201,7 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_hidden_hiddenmethod.java"></a> </p> 
  <p> You can hide a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> depending on the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> state (the value of its properties), with an ...Hidden method. If you have a <a href="08-Object-behavior#ObjectBehavior_Hidden_HiddenAnnotation">Hidden</a> annotation and a ...Hidden method, both need to be true in order to hide the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. </p> 
- <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-swing_src_main_java_nth_reflect_fw_ui_swing_tab_table_tabletab.java">TableTab</a>! </p> 
+ <p> Note that you can not change the visibility with a ...Hidden method for <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> in a <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_tab_table_tabletab.java">TableTab</a>! </p> 
  <p> Syntax: public boolean &lt;property name or actionMethodName&amp;gtHidden;() </p> 
  <p> ReturnValue: a boolean that is true if the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> or <a href="07-Action-Methods#ActionMethods">ActionMethod</a> needs to be hidden </p> 
  <p></p> 
@@ -310,31 +308,31 @@
  <p></p> 
  <p></p> 
  <p></p> 
- <h2 id="ObjectBehavior_ParameterRandomGenerator">Parameter RandomGenerator</h2> 
+ <h2 id="ObjectBehavior_ParameterFactory">Parameter Factory</h2> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_parameterfactory_parameterfactorymodelfactory.java"></a> </p> 
  <p> The parameter factory allows you to create an object for an <a href="07-Action-Methods#ActionMethods">ActionMethod</a>. This object can then be edited by the user (depending how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a> annotation) after which it is passed as method parameter when the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked. </p> 
- <p> The <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_mainwindow_mainmenu.java">MainMenu</a> will display all <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s of all registered <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s that can directly be executed (without the need of an opened <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>). This means that only <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that either have no method parameter or have an <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory</a> are displayed as menu items in the <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_mainwindow_mainmenu.java">MainMenu</a>. </p> 
+ <p> The <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_mainwindow_mainmenu.java">MainMenu</a> will display all <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s of all registered <a href="03-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s that can directly be executed (without the need of an opened <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>). This means that only <a href="07-Action-Methods#ActionMethods">ActionMethod</a>s that either have no method parameter or have an <a href="08-Object-behavior#ObjectBehavior_ParameterFactory_ParameterFactoryAnnotation">ParameterFactory</a> are displayed as menu items in the <a href="ReferenceName_reflect_reflect-for-vaadin_src_main_java_nth_reflect_ui_vaadin_mainwindow_mainmenu.java">MainMenu</a>. </p> 
  <p> </p> 
- <h3 id="ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory Annotation</h3> 
+ <h3 id="ObjectBehavior_ParameterFactory_ParameterFactoryAnnotation">ParameterFactory Annotation</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_parameterfactory_parameterfactory.java"></a> </p> 
- <p> When adding the <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory</a> Annotation before an <a href="07-Action-Methods#ActionMethods">ActionMethod</a>, the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> know's it is allowed to try to instantiate a new DomainObject. This <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> can then be edited by the user (depending how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a>) after which it is passed as method parameter when the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked. </p> 
- <p> Note that the method parameter (a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>) can only be instantiated by an <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory</a> annotation if it has a public constructor without parameters. If not use the ...ParameterFactory method. </p> 
+ <p> When adding the <a href="08-Object-behavior#ObjectBehavior_ParameterFactory_ParameterFactoryAnnotation">ParameterFactory</a> Annotation before an <a href="07-Action-Methods#ActionMethods">ActionMethod</a>, the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> know's it is allowed to try to instantiate a new DomainObject. This <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> can then be edited by the user (depending how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a>) after which it is passed as method parameter when the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked. </p> 
+ <p> Note that the method parameter (a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>) can only be instantiated by an <a href="08-Object-behavior#ObjectBehavior_ParameterFactory_ParameterFactoryAnnotation">ParameterFactory</a> annotation if it has a public constructor without parameters. If not use the ...ParameterFactory method. </p> 
  <p> Syntax: </p> 
  <p></p> 
  <p></p> 
- <h3 id="ObjectBehavior_ParameterRandomGenerator_ParameterFactoryMethod">ParameterFactory Method</h3> 
+ <h3 id="ObjectBehavior_ParameterFactory_ParameterFactoryMethod">ParameterFactory Method</h3> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_parameterfactory_parameterfactorymethod.java"></a> </p> 
- <p> When adding the <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryAnnotation">ParameterFactory</a> method (normally located after an <a href="07-Action-Methods#ActionMethods">ActionMethod</a>), the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> will first get a new <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> from the <a href="08-Object-behavior#ObjectBehavior_ParameterRandomGenerator_ParameterFactoryMethod">ParameterFactoryMethod</a>. This object can then be edited by the user (depending how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a>) after which it is passed as method parameter when the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked. </p> 
+ <p> When adding the <a href="08-Object-behavior#ObjectBehavior_ParameterFactory_ParameterFactoryAnnotation">ParameterFactory</a> method (normally located after an <a href="07-Action-Methods#ActionMethods">ActionMethod</a>), the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> will first get a new <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> from the <a href="08-Object-behavior#ObjectBehavior_ParameterFactory_ParameterFactoryMethod">ParameterFactoryMethod</a>. This object can then be edited by the user (depending how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a>) after which it is passed as method parameter when the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked. </p> 
  <p> Syntax: public&lt;domainObject type&gt; prameterFactory&lt;actionMethodName&gt;() </p> 
  <p> TODO EXAMPLE OF ordersWithinPeriod METHOD </p> 
  <p></p> 
  <p></p> 
  <p></p> 
  <h2 id="ObjectBehavior_Validation">Validation</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_validation_validationmethodfactory.java"></a> </p> 
+ <p> </p> 
  <p> The <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> sometimes let’s the user edit an <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> before it is passed as an <a href="07-Action-Methods#ActionMethods">ActionMethod</a> parameter (depending on how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a>). The <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> then validates the edited <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> using the <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider">ValidationProvider</a> before the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is called.The <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider">ValidationProvider</a> will use validation annotations and validation methods that are located in the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s them selves to validate the <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s. </p> 
  <h3 id="ObjectBehavior_Validation_ValidationAnnotations">Validation annotations</h3> 
  <p> A <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>s can be validated by putting validation annotations before the getter method of a property. The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> uses the JSR303 complient Apache BVal library for validation. Please read the BVal documentation on how to annotate the getter methods of the properties. </p> 
@@ -354,6 +352,18 @@
  <a href="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_validation_validationviolations.java">ValidationViolations</a> 
  <p></p> 
  <p></p> 
+ <p></p> 
+ <p></p> 
+ <p></p> 
+ <h2 id="ObjectBehavior_Options">Options</h2> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_option_optionsmodelfactory.java"></a> </p> 
+ <p> A <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> can sometimes only have a limited amount of valid values. Such an <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> can be displayed as a <a href="https://en.wikipedia.org/wiki/Combo_box">Combo Box</a> to select one of these values when its been edited. </p> 
+ <h3 id="ObjectBehavior_Options_OptionMethod">Option Method</h3> 
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_option_optionsmethod.java"></a> </p> 
+ <p> The <a href="ReferenceName_Options">Options</a> method returns a <a href="ReferenceName_java.util.List">java.util.List</a> with values that can be selected for a <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> e.g. with a <a href="https://en.wikipedia.org/wiki/Combo_box">Combo Box</a> </p> 
+ <p> Syntax: public <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_list_list.java">List</a>&lt;<a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>Type &gt; &lt;<a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> name&gt;Options(); </p> 
+ <p> Return Value: A <a href="ReferenceName_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_list_list.java">List</a> with values of the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> Type. This <a href="ReferenceName_java.util.List">java.util.List</a> should not be empty because than a user can not select a value. The <a href="ReferenceName_java.util.List">java.util.List</a> may contain a null value when the <a href="02-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> may be null. It is best to use an ordered <a href="ReferenceName_java.util.List">java.util.List</a> (e.g. an <a href="ReferenceName_ArrayList">ArrayList</a>) so that the items stay in the same sequence for the user to choose from. </p> 
  <p></p> 
  <p></p> 
  <p></p> 
