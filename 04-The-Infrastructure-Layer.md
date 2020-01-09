@@ -38,7 +38,7 @@
  <ul> 
   <li>write new <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s.</li> 
   <li>reuse <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s from existing projects</li> 
-  <li>use or extend one of the <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s of one of the <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectinfrastructureprojects.java">ReflectInfrastructureProjects</a>. Open the type hierarchy of the <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>, to see all these convenience classes</li> 
+  <li>use or extend one of the <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s of one of the <a href="11-Reflect-Infrastructure-Projects#ReflectInfrastructureProjects">ReflectInfrastructureProjects</a>. Open the type hierarchy of the <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>, to see all these convenience classes</li> 
   <li>or use or extend <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s from other (open source) projects</li> 
  </ul> 
  <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s can have references to other objects. These objects are injected into the InfrastructureObjects (see the 
