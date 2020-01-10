@@ -1,6 +1,6 @@
 <div id="content">
  <h1 id="ReflectProviderProjects">Reflect Provider Projects</h1> 
- <p> <a id="ReferenceName_reflect-core old_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectproviderprojects.java"></a> </p>
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectproviderprojects.java"></a> </p>
  <p> <a href="05-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider</a> objects can have different implementations. Depending on the type of application you can write your own implementation of a provider or use or extend one of the <a href="10-Reflect-Provider-Projects#ReflectProviderProjects">ReflectProviderProjects</a> that come with the framework. In example, depending on your application you might need a different <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> such as: </p> 
  <ul> 
   <li>hard coded authorization</li> 
