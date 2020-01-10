@@ -80,11 +80,9 @@
 </ul>
 <h3><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted">Reflect Application Projects (Getting started)</a></h3>
 <ul>
- <li><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted_SettingUpYourDevelopmentComputer">Setting up your development computer</a></li>
- <li><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted_ReflectForTheWeb">Reflect for the Web</a></li>
- <li><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted_ReflectForJavaFx">Reflect for JavaFx</a></li>
- <li><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted_ReflectForCommandLine">Reflect for CommandLine</a></li>
  <li><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted_ReflectForJUnit">Reflect for JUnit</a></li>
+ <li><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted_ReflectForCommandLine">Reflect for CommandLine</a></li>
+ <li><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted_ReflectForJavaFx">Reflect for JavaFx</a></li>
  <li><a href="09-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted_PossibleFutureProjects">Possible future projects</a></li>
 </ul>
 <h3><a href="10-Reflect-Provider-Projects#ReflectProviderProjects">Reflect Provider Projects</a></h3>
