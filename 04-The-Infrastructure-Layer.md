@@ -1,6 +1,6 @@
 <div id="content">
  <h1 id="TheInfrastructureLayer">The Infrastructure Layer</h1> 
- <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer4infrastructure_infrastructurelayer.java"></a> </p>
+ <p> <a id="ReferenceName_reflect-core old_reflect_reflect-core_src_main_java_nth_reflect_fw_layer4infrastructure_infrastructurelayer.java"></a> </p>
  <p> The <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer">InfrastructureLayer</a> contains <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>'s that provide generic technical capabilities to support the higher layers. </p> 
  <p> The <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer">InfrastructureLayer</a> is also know as: </p> 
  <ul> 
@@ -19,7 +19,7 @@
   <li>The <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s may have references to the objects in the lower <a href="05-The-Provider-Layer#TheProviderLayer">ProviderLayer</a>, but not visa versa!</li> 
  </ul> 
  <h2 id="TheInfrastructureLayer_InfrastructureObjects">Infrastructure Objects</h2> 
- <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer4infrastructure_infrastructureobject.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-core old_reflect_reflect-core_src_main_java_nth_reflect_fw_layer4infrastructure_infrastructureobject.java"></a> </p> 
  <p> <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s provide generic technical capabilities to support the higher layers. <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s communicate with other systems such as external hardware (like disks), databases, web-services, etc... </p> 
  <h3 id="TheInfrastructureLayer_InfrastructureObjects_FunctionAndNamingOfInfrastructureObjects">Function and naming of InfrastructureObjects</h3> 
  <p> The name of an <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s depends on what it does. It is common practice to use the following naming: </p> 
@@ -42,7 +42,7 @@
   <li>or use or extend <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s from other (open source) projects</li> 
  </ul> 
  <a href="04-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s can have references to other objects. These objects are injected into the InfrastructureObjects (see the 
- <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer_ConstructorInjection">ConstructionInjection</a> section.) 
+ <a href="ReferenceName_reflect-core old_reflect_reflect-core_src_main_java_nth_reflect_fw_container_constructioninjection.java">ConstructionInjection</a> section.) 
  <p></p> 
  <p></p> 
  <p></p> 
