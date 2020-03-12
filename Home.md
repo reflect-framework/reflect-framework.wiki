@@ -33,8 +33,10 @@
  <li><a href="06-The-Provider-Layer#TheProviderLayer_LanguageProvider">Language Provider</a></li>
  <li><a href="06-The-Provider-Layer#TheProviderLayer_NotificationProvider">Notification Provider</a></li>
  <li><a href="06-The-Provider-Layer#TheProviderLayer_ReflectionProvider">Reflection Provider</a></li>
- <li><a href="06-The-Provider-Layer#TheProviderLayer_AboutProvider">About Provider</a></li>
- <li><a href="06-The-Provider-Layer#TheProviderLayer_URLProviders">URL Providers</a></li>
+ <li><a href="06-The-Provider-Layer#TheProviderLayer_VersionProvider">Version Provider</a></li>
+ <li><a href="06-The-Provider-Layer#TheProviderLayer_URLProvider">URL Provider</a></li>
+ <li><a href="06-The-Provider-Layer#TheProviderLayer_StringConverterProvider">String Converter Provider</a></li>
+ <li><a href="06-The-Provider-Layer#TheProviderLayer_PropertyFieldProvider">Property Field Provider</a></li>
 </ul>
 <h3><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer">The UserInterface Layer</a></h3>
 <ul>
@@ -71,7 +73,8 @@
  <li><a href="09-Object-behavior#ObjectBehavior_Disabled">Disabled</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_Format">Format</a></li>
- <li><a href="09-Object-behavior#ObjectBehavior_FieldMode">Field Mode</a></li>
+ <li><a href="09-Object-behavior#ObjectBehavior_TextFieldMode">Text Field Mode</a></li>
+ <li><a href="09-Object-behavior#ObjectBehavior_DateTimeFieldMode">Date Time Field Mode</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_ExecutionMode">Execution Mode</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_PropertyActionMethod">Property Action Method</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_ReadOnlyActionMethod">Read Only Action Method</a></li>
