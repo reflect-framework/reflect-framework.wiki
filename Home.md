@@ -71,12 +71,11 @@
  <li><a href="09-Object-behavior#ObjectBehavior_ApplicationIcon">ApplicationIcon</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_Hidden">Hidden</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_Disabled">Disabled</a></li>
- <li><a href="09-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a></li>
+ <li><a href="09-Object-behavior#ObjectBehavior_Order">Order</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_Format">Format</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_TextFieldMode">Text Field Mode</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_DateTimeFieldMode">Date Time Field Mode</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_ExecutionMode">Execution Mode</a></li>
- <li><a href="09-Object-behavior#ObjectBehavior_PropertyActionMethod">Property Action Method</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_ReadOnlyActionMethod">Read Only Action Method</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_ExecutionMode">Execution Mode</a></li>
  <li><a href="09-Object-behavior#ObjectBehavior_ParameterFactory">Parameter Factory</a></li>

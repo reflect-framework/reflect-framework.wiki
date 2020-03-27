@@ -16,11 +16,13 @@
  <p></p> 
  <h2 id="ActionMethods_ActionMethodsForDomainObjectProperties">Action Methods for Domain Object Properties</h2> 
  <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectpropertyactionmethod.java"></a> </p> 
- <p> <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have <a href="08-Action-Methods#ActionMethods">ActionMethod</a>s that do something with the value of a <a href="03-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>, e.g. modify it or display it or open it in a browser. In this case the we need to annotate it with the @<a href="09-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation to indicated that the <a href="08-Action-Methods#ActionMethods">ActionMethod</a> is an <a href="08-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a> and needs to be displayed in the <a href="ReferenceName_reflect-framework_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_menu_propertypanelmenu.java">PropertyPanelMenu</a>. You therefore must specify the <a href="03-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> name in the @<a href="09-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a> annotation. </p> 
- <p> Examples: </p> 
+ <p> <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have <a href="08-Action-Methods#ActionMethods">ActionMethod</a>s that do something with the value of a <a href="03-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>, e.g. modify it or display it. These <a href="08-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a>'s are displayed in a <a href="ReferenceName_reflect-framework_reflect_reflect-graphical-user-interface_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_menu_propertypanelmenu.java">PropertyPanelMenu</a> </p> 
+ <p> The name of the <a href="08-Action-Methods#ActionMethods">ActionMethod</a> for a <a href="03-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a> always begins with the <a href="03-The-Domain-Layer#TheDomainLayer_Properties">DomainObjectProperty</a>name, followed by the <a href="08-Action-Methods#ActionMethods">ActionMethod</a>name. </p> 
+ <p> Example: A WebShop object may have an property products that has a <a href="08-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a>s such as: </p> 
  <ul> 
-  <li>A ShoppingCar object may have an property lineItems that has a <a href="08-Action-Methods#ActionMethods_ActionMethodsForDomainObjectProperties">DomainObjectPropertyActionMethod</a>s such as addLineItem(LineItem lineItem) or removeLineItem(LineItem lineItem) or removeAllLineItems().</li> 
-  <li>A Customer object may have an property address that has a PropertyActionMethod such as moveToNewAddress(Address new Address)</li> 
+  <li>productsAdd(Product product)</li> 
+  <li>productsRemove(Product product)</li> 
+  <li>productsFind(String query)</li> 
  </ul> 
  <p></p> 
  <p></p> 
@@ -48,9 +50,9 @@
  <ul> 
   <li>No return value (void method): The <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> will display a short message when the method has been executed</li> 
   <li><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">A primitive data type</a>: The <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> will display a message dialog that displays the return value after the method is been executed</li> 
-  <li>A <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>: The <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> displays the <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> in a new <a href="ReferenceName_reflect-framework_reflect_reflect-for-vaadin14_src_main_java_nth_reflect_ui_vaadin_tab_form_formtab.java">FormTab</a>.</li> 
+  <li>A <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>: The <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> displays the <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> in a new <a href="ReferenceName_reflect-framework_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_tab_form_formtab.java">FormTab</a>.</li> 
   <li>A <a href="http://en.wikipedia.org/wiki/Java_collections_framework">collection</a> of <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s: The <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> displays the <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s in a new <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_GridTab">GridTab</a>.</li> 
-  <li>A URI: The <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> displays the contents of the URI on a new <a href="ReferenceName_reflect-framework_reflect_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_tab_tab.java">Tab</a>.</li> 
+  <li>A URI: The <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> displays the contents of the URI on a new <a href="ReferenceName_reflect-framework_reflect_reflect-for-vaadin14_src_main_java_nth_reflect_ui_vaadin_tab_tab.java">Tab</a>.</li> 
   <li>A <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer1userinterface_controller_downloadstream.java">DownloadStream</a>: The <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> will open a &quot;Save as&quot; dialog&quot; so that the file can be down loaded.</li> 
  </ul> 
  <h2 id="ActionMethods_ActionMethodBehavior">Action Method behavior</h2> 
@@ -61,7 +63,6 @@
   <li>visibility</li> 
   <li>enabled state</li> 
   <li><a href="09-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a></li> 
-  <li><a href="09-Object-behavior#ObjectBehavior_PropertyActionMethod">PropertyActionMethod</a></li> 
   <li><a href="09-Object-behavior#ObjectBehavior_ReadOnlyActionMethod">ReadOnlyActionMethod</a></li> 
  </ul> Etc. See the sections on 
  <a href="09-Object-behavior#ObjectBehavior">ObjectBehavior</a>. 
