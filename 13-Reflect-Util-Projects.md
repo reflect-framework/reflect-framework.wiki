@@ -34,6 +34,6 @@
  <p></p> 
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutiljavaarchivescanner">reflect-util-java-archive-scanner</h2> 
- <p> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_javaarchivescanner.java"></a> The <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutiljavaarchivescanner">JavaArchiveScanner</a> is a library for scanning Java archives (jar,war,ear files or folders with classes) for classes or class members (fields, methods or properties) using a filter and a <a href="ReferenceName_reflect-framework_reflect_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_consumer_collector.java">Collector</a> </p> 
  <p></p> 
 </div>
