@@ -38,5 +38,8 @@
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutiljavaarchivescanner">reflect-util-java-archive-scanner</h2> 
  <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_javaarchivescanner.java"></a> The <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutiljavaarchivescanner">JavaArchiveScanner</a> is a library for scanning Java archives (jar,war,ear files or folders with classes) for classes or class members (fields, methods or properties) using a filter and a <a href="ReferenceName_reflect-framework_reflect_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_consumer_collector.java">Collector</a> </p> 
+ <p> </p> 
+ <h2 id="ReflectUtilProjects_Reflectutilenglishplural">reflect-util-english-plural</h2> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-english-plural_src_main_java_nth_reflect_util_english_plural_englishplural.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilenglishplural">EnglishPlural</a> convert a English singular noun to a plural form by a set of rules. Note this is on best effort. Not all forms are covered! <br /> Based on <a href="https://www.grammarly.com/blog/plural-nouns/">https://www.grammarly.com/blog/plural-nouns/</a> </p> 
  <p></p> 
 </div>
