@@ -27,7 +27,7 @@
 </ul>
 <h3><a href="06-The-Provider-Layer#TheProviderLayer">The Provider Layer</a></h3>
 <ul>
- <li><a href="06-The-Provider-Layer#TheProviderLayer_ProviderObjects">Provider Objects</a></li>
+ <li><a href="06-The-Provider-Layer#TheProviderLayer_Providers">Providers</a></li>
  <li><a href="06-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">Authorization Provider</a></li>
  <li><a href="06-The-Provider-Layer#TheProviderLayer_ValidationProvider">Validation Provider</a></li>
  <li><a href="06-The-Provider-Layer#TheProviderLayer_LanguageProvider">Language Provider</a></li>
