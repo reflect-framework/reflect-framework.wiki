@@ -101,6 +101,7 @@
 <ul>
  <li><a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin">reflect-util-maven-plugin</a></li>
  <li><a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilrandomgenerator">reflect-util-random-generator</a></li>
+ <li><a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilregex">reflect-util-regex</a></li>
  <li><a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutiljavaarchivescanner">reflect-util-java-archive-scanner</a></li>
  <li><a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilenglishplural">reflect-util-english-plural</a></li>
 </ul>
