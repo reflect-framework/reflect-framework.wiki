@@ -75,7 +75,7 @@
  </pre> Where: 
  <ul> 
   <li>{CLASS_NAME_OF_DOCUMENTATION_ROOT}: The name of the class or interface that is the root of your documentation that ties in all this other documentation classes or interfaces with help of the in line insert tag. E.G.&quot;ReflectDocumentation&quot;</li> 
-  <li>{FILE_LOCATION_LOCAL_GIT_HUB_WIKI_REPOSITORY}: Local file location of the GitHub repository for the Wiki pages. E.g.:&quot;C:/Users/superman/.git/reflect-framework.wiki&quot;</li> 
+  <li>{FILE_LOCATION_LOCAL_GIT_HUB_WIKI_REPOSITORY}: Local file location of the GitHub repository for the Wiki pages. E.g.:&quot;C:/Users/nilsth/.git/reflect-framework.wiki&quot;</li> 
   <li>{GIT_HUB_USER_NAME}: UserTestObject name of GitHub account. E.g.:&quot;superman&quot;</li> 
   <li>{GIT_HUB_PASSWORD}: Password of GitHub account. E.g.:&quot;superSecret&quot;</li> 
  </ul> 
@@ -91,7 +91,7 @@
  </pre> Where: 
  <ul> 
   <li>{CLASS_NAME_OF_DOCUMENTATION_ROOT}: The name of the class or interface that is the root of your documentation that ties in all this other documentation classes or interfaces with help of the in line insert tag. E.G.&quot;ReflectDocumentation&quot;</li> 
-  <li>{FILE_LOCATION_LOCAL_GIT_HUB_WIKI_REPOSITORY}: Local file location of the GitHub repository for the Wiki pages. E.g.:&quot;C:/Users/superman/.git/reflect-framework.wiki&quot;</li> 
+  <li>{FILE_LOCATION_LOCAL_GIT_HUB_WIKI_REPOSITORY}: Local file location of the GitHub repository for the Wiki pages. E.g.:&quot;C:/Users/nilsth/.git/reflect-framework.wiki&quot;</li> 
   <li>{GIT_HUB_USER_NAME}: UserTestObject name of GitHub account. E.g.:&quot;superman&quot;</li> 
   <li>{GIT_HUB_PASSWORD}: Password of GitHub account. E.g.:&quot;superSecret&quot;</li> 
  </ul> 
