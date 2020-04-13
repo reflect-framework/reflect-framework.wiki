@@ -130,7 +130,7 @@
  <p></p> 
  <p> </p> 
  <h3 id="TheProviderLayer_LanguageProvider_CreatingAndUpdatingLanguagePropertyFiles">Creating and updating <a href="06-The-Provider-Layer#TheProviderLayer_LanguageProvider_LanguagePropertyFiles">LanguagePropertyFile</a>s</h3> 
- <p> See the <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin">ReflectUtilMavenPlugin</a>:<a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_UpdateLanguageFilesGoal">UpdateLanguageFiles</a> goal, to learn how you can create and update <a href="06-The-Provider-Layer#TheProviderLayer_LanguageProvider_LanguagePropertyFiles">LanguagePropertyFile</a>s </p> 
+ <p> See the <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin">ReflectUtilMavenPlugin</a>:<a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWikiAndGitHubWeb">UpdateLanguageFiles</a> goal, to learn how you can create and update <a href="06-The-Provider-Layer#TheProviderLayer_LanguageProvider_LanguagePropertyFiles">LanguagePropertyFile</a>s </p> 
  <p> </p> 
  <h3 id="TheProviderLayer_LanguageProvider_UsingTranslationsInYourApplication">Using translations in your application</h3> 
  <p> There are multiple ways to use translatable texts in your application: </p> 
@@ -195,7 +195,7 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_fonticon_fonticonurlstreamhandler.java"></a> The <a href="06-The-Provider-Layer#TheProviderLayer_URLProvider_FontIconUrlStreamHandler">FontIconUrlStreamHandler</a> resolves <a href="06-The-Provider-Layer#TheProviderLayer_URLProvider_FontIconUrlStreamHandler">FontIconUrl</a>s. </p> 
  <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_fonticon_fonticonurl.java"></a> </p> 
- <p> A <a href="06-The-Provider-Layer#TheProviderLayer_URLProvider_FontIconUrlStreamHandler">FontIconUrl</a> is a <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_reflecturl.java">ReflectUrl</a> that helps to create a reference to a <a href="ReferenceName_reflect-for-javafx_src_main_java_nth_reflect_fw_javafx_control_fonticon_fonticon.java">FontIcon</a>. </p> 
+ <p> A <a href="06-The-Provider-Layer#TheProviderLayer_URLProvider_FontIconUrlStreamHandler">FontIconUrl</a> is a <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer5provider_url_reflecturl.java">ReflectUrl</a> that helps to create a reference to a <a href="09-Object-behavior#ObjectBehavior_FontIcon_FontIconAnnotation">FontIcon</a>. </p> 
  <p> The format of a <a href="06-The-Provider-Layer#TheProviderLayer_URLProvider_FontIconUrlStreamHandler">FontIconUrl</a> is: reflect-font-icon://&lt;font name&gt;/&lt;font fontIconUrl&gt;#&lt;uni code&gt; </p> 
  <p> E.g.: reflect-font-icon://FontAwesome/META-INF/resources/webjars/font-awesome/4.5.0/ fonts/fontawesome-webfont.ttf#F0C9 for a menu/navigation icon </p> 
  <p> <a href="06-The-Provider-Layer#TheProviderLayer_URLProvider_FontIconUrlStreamHandler">FontIconUrl</a>'s can be used in your code with e.g. FontAwesomeUrl.NAVIGATION </p> 
