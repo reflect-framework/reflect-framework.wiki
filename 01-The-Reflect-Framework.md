@@ -1,12 +1,12 @@
 <div id="content">
  <h1 id="TheReflectFramework">The Reflect Framework</h1> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_reflectframework.java"></a> </p>
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_reflectframework.java"></a> </p>
  <p> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> is a light weight <a href="http://en.wikipedia.org/wiki/Java_(programming_language)">Java</a> <a href="http://en.wikipedia.org/wiki/Application_framework">Application Framework</a> for creating <a href="https://en.wikipedia.org/wiki/Business_software">business like applications</a> that can read and manipulate information by using <a href="https://en.wikipedia.org/wiki/Form_(document)">forms</a> and <a href="https://en.wikipedia.org/wiki/Table_(information)">tables</a>. </p> 
  <p> With the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> you only need to create <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s. The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> provides you the <a href="https://en.wikipedia.org/wiki/User_interface">user interface</a>, without writing any <a href="https://en.wikipedia.org/wiki/User_interface">user interface</a> code. This means that the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> is ideal for rapid prototyping, rapid development, rapid protyping (<a href="https://en.wikipedia.org/wiki/Domain-driven_design">Domain Driven Design</a>) or to learn programming (e.g. <a href="https://en.wikipedia.org/wiki/Object-oriented_programming">Object Oriented Programming</a>). </p> 
  <p> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> provides different <a href="https://en.wikipedia.org/wiki/User_interface">user interface</a> implementations that you can use for your <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s. Please read the <a href="10-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted">ReflectApplicationProjects</a> section to learn what <a href="https://en.wikipedia.org/wiki/User_interface">user interfaces</a> are available and how to get started. If you want to know more about the details of the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>, keep reading.... </p> 
  <h2 id="TheReflectFramework_ReflectCoreValues">Reflect Core Values</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectcorevalues.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> is designed around the following core values: </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectcorevalues.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> is designed around the following core values: </p> 
  <h3 id="TheReflectFramework_ReflectCoreValues_BasedOnTheNakedObjectsDesignPattern">Based on the Naked Objects Design Pattern</h3> See the Wiki page on the 
  <a href="http://en.wikipedia.org/wiki/Naked_objects">Naked Objects</a> 
  <a href="https://en.wikipedia.org/wiki/Architectural_pattern">Architectural pattern</a>: 
@@ -52,7 +52,7 @@
  <p></p> 
  <h2 id="TheReflectFramework_WhyTheReflectFrameworkWasDeveloped">Why the Reflect Framework was developed</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectwhyitwasdeveloped.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectwhyitwasdeveloped.java"></a> </p> 
  <p> Almost everyday new libraries, frameworks and tools are being released by the developer community, many of which reinvent the wheel. </p> 
  <p> This is called the &quot;Yet Another Framework Syndrome&quot; (YAFS), or in more general terms &quot;Not Invented Here&quot; (NIH). While innovation is something we should all welcome, YAFS can lead to confusion and frustration for users because there's a big risk of it introducing more noise than value.<br /> </p> 
  <p> So why did I develop a new framework while there are so many Java application frameworks out there? </p> 
@@ -89,11 +89,11 @@
  <p></p> 
  <h2 id="TheReflectFramework_ReflectLicense">Reflect License</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectlicense.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> is an <a href="http://en.wikipedia.org/wiki/Open_source">open source</a> project under the <a href="http://en.wikipedia.org/wiki/GNU_Lesser_General_Public_License">GNU Lesser General Public License</a>. The license can be found <a href="https://github.com/reflect-framework/reflect-framework/blob/master/LICENSE">here</a>. </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectlicense.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> is an <a href="http://en.wikipedia.org/wiki/Open_source">open source</a> project under the <a href="http://en.wikipedia.org/wiki/GNU_Lesser_General_Public_License">GNU Lesser General Public License</a>. The license can be found <a href="https://github.com/reflect-framework/reflect-framework/blob/master/LICENSE">here</a>. </p> 
  <p></p> 
  <h2 id="TheReflectFramework_ArchitectureOfAnReflectApplication">Architecture of an Reflect Application</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectarchitecture.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> helps you to create a <a href="http://en.wikipedia.org/wiki/Multilayered_architecture">multi layer architecture</a> for your application. A multi layer architecture has several <a href="http://martinfowler.com/bliki/LayeringPrinciples.html"> design principles</a>: </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectarchitecture.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> helps you to create a <a href="http://en.wikipedia.org/wiki/Multilayered_architecture">multi layer architecture</a> for your application. A multi layer architecture has several <a href="http://martinfowler.com/bliki/LayeringPrinciples.html"> design principles</a>: </p> 
  <ul> 
   <li>Separation of concerns (separate responsibilities within the application into different layers).</li> 
   <li>Low coupling between layers, high cohesion within them.</li> 
@@ -118,7 +118,7 @@
  <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> 
  <br /> 
  <br /> 
- <img src="reflect-core_src_main_java_nth_reflect_fw_documentation_reflectarchitecture.png" alt="Diagram of the Reflect Framework Architecture" /> 
+ <img src="reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectarchitecture.png" alt="Diagram of the Reflect Framework Architecture" /> 
  <br /> 
  <br /> Red objects are provided by the 
  <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> 
@@ -127,7 +127,7 @@
  <p></p> 
  <h2 id="TheReflectFramework_DependencyInjectionContainer">Dependency Injection Container</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_container_dependencyinjectioncontainer.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_container_dependencyinjectioncontainer.java"></a> </p> 
  <p> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> is a dependency injection framework and consists of several <a href="http://en.wikipedia.org/wiki/Dependency_injection">dependency injection containers</a>. </p> 
  <p> If you are new to Dependency Injection I recommend reading <a href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</a>'s <a href="http://martinfowler.com/articles/injection.html">article</a> in which he explains the basics dependency injection. </p> 
  <p> Each <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> is responsible for: </p> 
@@ -138,14 +138,14 @@
  </ul> 
  <p> The <a href="01-The-Reflect-Framework#TheReflectFramework_ArchitectureOfAnReflectApplication">ReflectArchitecture</a> consists of several layers. Each layer has its own <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> that manages the objects in that layer: </p> 
  <ul> 
-  <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer">UserInterfaceLayer</a>: <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> object is managed by a <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer1userinterface_userinterfacecontainer.java">UserInterfaceContainer</a>. The <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer1userinterface_userinterfacecontainer.java">UserInterfaceContainer</a> knows the <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicecontainer.java">ServiceContainer</a></li> 
-  <li><a href="04-The-Service-Layer#TheServiceLayer">ServiceLayer</a>: <a href="04-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>'s are managed by a <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicecontainer.java">ServiceContainer</a>. The <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicecontainer.java">ServiceContainer</a> knows the <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a></li> 
-  <li><a href="03-The-Domain-Layer#TheDomainLayer">DomainLayer</a>: <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>'s are managed by a <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a>. The <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> knows the <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer4infrastructure_infrastructurecontainer.java">InfrastructureContainer</a></li> 
-  <li><a href="05-The-Infrastructure-Layer#TheInfrastructureLayer">InfrastructureLayer</a>: <a href="05-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>'s are managed by a <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer4infrastructure_infrastructurecontainer.java">InfrastructureContainer</a>. The <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> knows the <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer.java">ProviderContainer</a></li> 
-  <li><a href="06-The-Provider-Layer#TheProviderLayer">ProviderLayer</a>: <a href="06-The-Provider-Layer#TheProviderLayer_Providers">Provider</a> object's are managed by a <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer.java">ProviderContainer</a>.</li> 
+  <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer">UserInterfaceLayer</a>: <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> object is managed by a <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer1userinterface_userinterfacecontainer.java">UserInterfaceContainer</a>. The <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer1userinterface_userinterfacecontainer.java">UserInterfaceContainer</a> knows the <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicecontainer.java">ServiceContainer</a></li> 
+  <li><a href="04-The-Service-Layer#TheServiceLayer">ServiceLayer</a>: <a href="04-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>'s are managed by a <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicecontainer.java">ServiceContainer</a>. The <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicecontainer.java">ServiceContainer</a> knows the <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a></li> 
+  <li><a href="03-The-Domain-Layer#TheDomainLayer">DomainLayer</a>: <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>'s are managed by a <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a>. The <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> knows the <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer4infrastructure_infrastructurecontainer.java">InfrastructureContainer</a></li> 
+  <li><a href="05-The-Infrastructure-Layer#TheInfrastructureLayer">InfrastructureLayer</a>: <a href="05-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>'s are managed by a <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer4infrastructure_infrastructurecontainer.java">InfrastructureContainer</a>. The <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> knows the <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer.java">ProviderContainer</a></li> 
+  <li><a href="06-The-Provider-Layer#TheProviderLayer">ProviderLayer</a>: <a href="06-The-Provider-Layer#TheProviderLayer_Providers">Provider</a> object's are managed by a <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer5provider_providercontainer.java">ProviderContainer</a>.</li> 
  </ul> 
  <h3 id="TheReflectFramework_DependencyInjectionContainer_ConstructorInjection">Constructor Injection</h3> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_container_constructioninjection.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_container_constructioninjection.java"></a> </p> 
  <p> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> favors constructor injection (see <a href="http://en.wikipedia.org/wiki/Martin_Fowler">Martin Fowler</a>'s easy to read <a href="http://martinfowler.com/articles/injection.html#ConstructorVersusSetterInjection">article</a> for the arguments why). </p> 
  <p> All objects within an <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> can have references to (may know) other objects. These reference objects are injected into an object as constructor parameter during the creation of the object by the <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> of that specific layer. This constructor parameter can than be linked to a private final field, so that it can be used throughout the object. </p> In example: 
  <pre>
@@ -176,7 +176,7 @@
  <p></p> 
  <h2 id="TheReflectFramework_TheReflectApplication">The Reflect Application</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_reflectapplication.java"></a> <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> is used as initialization parameter for the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>. <br /> A <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> has several purposes: </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_reflectapplication.java"></a> <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> is used as initialization parameter for the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>. <br /> A <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> has several purposes: </p> 
  <ul> 
   <li>It provides the name, icon and description of the application (see <a href="09-Object-behavior#ObjectBehavior">ObjectBehavior</a>)</li> 
   <li>It provides the location of the distribution package (jar, war)</li> 
@@ -216,7 +216,7 @@
  <p></p> 
  <h2 id="TheReflectFramework_StartingANewReflectProject">Starting a new Reflect Project</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectstartinganewproject.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectstartinganewproject.java"></a> </p> 
  <p> How you create a new <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> depends on the type of application type that you want to create. </p> 
  <p> First decide on the type of application you want to create. Then look up the corresponding paragraph in the <a href="10-Reflect-Application-Projects-(Getting-started)#ReflectApplicationProjectsGettingStarted">ReflectApplicationProjects</a> section. There you will learn how to create a java project that contains an application class that extends the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> class. This class will initialize and start the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>. This class also contains methods that you need to implement to provide the <a href="04-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a> classes and <a href="05-The-Infrastructure-Layer#TheInfrastructureLayer">InfrastructureLayer</a> classes that are required in the application. </p> 
  <p></p> 

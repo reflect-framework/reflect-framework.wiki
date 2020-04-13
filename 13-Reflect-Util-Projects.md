@@ -1,9 +1,9 @@
 <div id="content">
  <h1 id="ReflectUtilProjects">Reflect Util Projects</h1> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectutilprojects.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects">ReflectUtilProjects</a> are reusable Java components that are or can be used in ReflectApplications. Most <a href="13-Reflect-Util-Projects#ReflectUtilProjects">ReflectUtilProjects</a> do not require (have no dependencies with) the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>. </p>
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectutilprojects.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects">ReflectUtilProjects</a> are reusable Java components that are or can be used in ReflectApplications. Most <a href="13-Reflect-Util-Projects#ReflectUtilProjects">ReflectUtilProjects</a> do not require (have no dependencies with) the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>. </p>
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutilmavenplugin">reflect-util-maven-plugin</h2> 
- <p> <a id="ReferenceName_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_reflectutilmavenplugin.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin">ReflectUtilMavenPlugin</a> can be used to execute goals for a <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>. </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_reflectutilmavenplugin.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin">ReflectUtilMavenPlugin</a> can be used to execute goals for a <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>. </p> 
  <h3 id="ReflectUtilProjects_Reflectutilmavenplugin_AddingAReflectUtilMavenPluginToAReflectApplication">Adding a <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin">ReflectUtilMavenPlugin</a> to a <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a></h3> Add the following XML tags to the pom.xml file: 
  <pre>
  &lt;build&gt;
@@ -22,7 +22,7 @@
   <li>In Eclipse you can execute goals by right clicking the project, selecting Debug as, Maven build... and entering the goal.<br /> e.g.: com.github.reflect-framework:reflect-util-maven-plugin:updateLanguageFiles</li> 
   <li>You can also open a command console, go to the project folder and enter mvn followed by the goal.<br /> e.g.:mvn com.github.reflect-framework:reflect-util-maven-plugin:updateLanguageFiles </li> 
  </ul> 
- <p> <a id="ReferenceName_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_githubdocumentationgoal.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_githubdocumentationgoal.java"></a> </p> 
  <h3 id="ReflectUtilProjects_Reflectutilmavenplugin_GitHubDocumentationGoals">Git Hub Documentation goals</h3> 
  <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_ExecutingAReflectUtilMavenPluginGoal">GitHubDocumentationGoal</a>s read 
  <a href="http://en.wikipedia.org/wiki/Javadoc">JavaDoc</a> of given class or interface source files and convert these to: 
@@ -66,7 +66,7 @@
  </ul> 
  <p></p> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_wiki_updategithubwikipagegoal.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_wiki_updategithubwikipagegoal.java"></a> </p> 
  <h3 id="ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWiki">Updating documentation on GitHub Wiki</h3> 
  <p> You first you need to clone your Github Wiki repository (e.g. https://github.com/{GIT_HUB_USER_NAME}/{REPOSITORY_NAME}.wiki.git) with your <a href="https://nl.wikipedia.org/wiki/Integrated_development_environment">IDE</a> to your local hard disk. This you only need to do once. </p> 
  <p> You can than update the documentation to the GitHub Wiki by running the <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWiki">UpdateGitHubWikiPageGoal</a> with the following Maven command: </p> 
@@ -82,7 +82,7 @@
  <p> The <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWiki">UpdateGitHubWikiPageGoal</a> will then parse the JavaDoc of the {CLASS_NAME_OF_DOCUMENTATION_ROOT} and generate Wiki pages into the local GitHub {FILE_LOCATION_LOCAL_GIT_HUB_WIKI_REPOSITORY}. This GitHub repository will then be committed and pushed onto the GitHub server (effectively publishing the Wiki documentation). </p> The updated GitHub Wiki documentation can then be found at https://github.com/{GIT_HUB_USER_NAME}/{REPOSITORY_NAME}/wiki 
  <p></p> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_wiki_updategithubwikipagegoal.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_wiki_updategithubwikipagegoal.java"></a> </p> 
  <h3 id="ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWiki">Updating documentation on GitHub Wiki</h3> 
  <p> You first you need to clone your Github Wiki repository (e.g. https://github.com/{GIT_HUB_USER_NAME}/{REPOSITORY_NAME}.wiki.git) with your <a href="https://nl.wikipedia.org/wiki/Integrated_development_environment">IDE</a> to your local hard disk. This you only need to do once. </p> 
  <p> You can than update the documentation to the GitHub Wiki by running the <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWiki">UpdateGitHubWikiPageGoal</a> with the following Maven command: </p> 
@@ -98,14 +98,14 @@
  <p> The <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWiki">UpdateGitHubWikiPageGoal</a> will then parse the JavaDoc of the {CLASS_NAME_OF_DOCUMENTATION_ROOT} and generate Wiki pages into the local GitHub {FILE_LOCATION_LOCAL_GIT_HUB_WIKI_REPOSITORY}. This GitHub repository will then be committed and pushed onto the GitHub server (effectively publishing the Wiki documentation). </p> The updated GitHub Wiki documentation can then be found at https://github.com/{GIT_HUB_USER_NAME}/{REPOSITORY_NAME}/wiki 
  <p></p> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_wikiandweb_updategithubwikiandwebpagesgoal.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_wikiandweb_updategithubwikiandwebpagesgoal.java"></a> </p> 
  <h3 id="ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWikiAndGitHubWeb">Updating documentation on GitHub Wiki and GitHub Web</h3> The 
  <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWiki">UpdateGitHubWikiAndWebPagesGoal</a> executes both 
  <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWiki">UpdateGitHubWikiPageGoal</a> and 
- <a href="ReferenceName_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_web_updategithubwebpagegoal.java">UpdateGitHubWebPageGoal</a>. 
+ <a href="ReferenceName_reflect-framework_reflect_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_githubdoc_web_updategithubwebpagegoal.java">UpdateGitHubWebPageGoal</a>. 
  <p></p> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_language_files_updatelanguagefiles.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_language_files_updatelanguagefiles.java"></a> </p> 
  <h3 id="ReflectUtilProjects_Reflectutilmavenplugin_UpdateLanguageFilesGoal">updateLanguageFiles goal</h3> The 
  <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin">ReflectUtilMavenPlugin</a>: 
  <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin_UpdatingDocumentationOnGitHubWikiAndGitHubWeb">UpdateLanguageFiles</a> goal will: 
@@ -121,15 +121,15 @@
  <p></p> 
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutilrandomgenerator">reflect-util-random-generator</h2> 
- <p> <a id="ReferenceName_reflect-util-random-generator_src_main_java_nth_reflect_util_random_random.java"></a> A Factory for creating <a href="ReferenceName_reflect-util-random-generator_src_main_java_nth_reflect_util_random_randomgenerator.java">RandomGenerator</a>s to generate many types of random objects using a fluent interface </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-random-generator_src_main_java_nth_reflect_util_random_random.java"></a> A Factory for creating <a href="ReferenceName_reflect-framework_reflect_reflect-util-random-generator_src_main_java_nth_reflect_util_random_randomgenerator.java">RandomGenerator</a>s to generate many types of random objects using a fluent interface </p> 
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutilregex">reflect-util-regex</h2> 
- <p> <a id="ReferenceName_reflect-unit-regex_src_main_java_nth_reflect_util_regex_regex.java"></a> A <a href="http://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a> to create regular expressions (see <a href="ReferenceName_Pattern">Pattern</a>) </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-unit-regex_src_main_java_nth_reflect_util_regex_regex.java"></a> A <a href="http://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a> to create regular expressions (see <a href="ReferenceName_Pattern">Pattern</a>) </p> 
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutiljavaarchivescanner">reflect-util-java-archive-scanner</h2> 
- <p> <a id="ReferenceName_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_javaarchivescanner.java"></a> The <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutiljavaarchivescanner">JavaArchiveScanner</a> is a library for scanning Java archives (jar,war,ear files or folders with classes) for classes or class members (fields, methods or properties) using a filter and a <a href="ReferenceName_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_consumer_collector.java">Collector</a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_javaarchivescanner.java"></a> The <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutiljavaarchivescanner">JavaArchiveScanner</a> is a library for scanning Java archives (jar,war,ear files or folders with classes) for classes or class members (fields, methods or properties) using a filter and a <a href="ReferenceName_reflect-framework_reflect_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_consumer_collector.java">Collector</a> </p> 
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutilenglishplural">reflect-util-english-plural</h2> 
- <p> <a id="ReferenceName_reflect-util-english-plural_src_main_java_nth_reflect_util_english_plural_englishplural.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilenglishplural">EnglishPlural</a> converts a English singular noun to a plural form by a set of rules. Note this is on best effort. Not all forms are covered! <br /> Based on <a href="https://www.grammarly.com/blog/plural-nouns/">https://www.grammarly.com/blog/plural-nouns/</a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-util-english-plural_src_main_java_nth_reflect_util_english_plural_englishplural.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilenglishplural">EnglishPlural</a> converts a English singular noun to a plural form by a set of rules. Note this is on best effort. Not all forms are covered! <br /> Based on <a href="https://www.grammarly.com/blog/plural-nouns/">https://www.grammarly.com/blog/plural-nouns/</a> </p> 
  <p></p> 
 </div>

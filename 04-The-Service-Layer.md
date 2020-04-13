@@ -1,8 +1,8 @@
 <div id="content">
  <h1 id="TheServiceLayer">The Service Layer</h1> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicelayer.java"></a> </p>
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicelayer.java"></a> </p>
  <p> The <a href="04-The-Service-Layer#TheServiceLayer">ServiceLayer</a> (sometimes also called application layer) gives the user access to the <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s so that the user can work on them. </p> 
- <p>The <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicecontainer.java">ServiceContainer</a> is an <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> that represents the <a href="04-The-Service-Layer#TheServiceLayer">ServiceLayer</a> and holds and manages <a href="04-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s. </p> 
+ <p>The <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer2service_servicecontainer.java">ServiceContainer</a> is an <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> that represents the <a href="04-The-Service-Layer#TheServiceLayer">ServiceLayer</a> and holds and manages <a href="04-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s. </p> 
  <p> Note that the <a href="04-The-Service-Layer#TheServiceLayer">ServiceLayer</a> is a middle layer (see <a href="01-The-Reflect-Framework#TheReflectFramework_ArchitectureOfAnReflectApplication">ReflectArchitecture</a>): </p> 
  <ul> 
   <li> The <a href="04-The-Service-Layer#TheServiceLayer_ServiceObjects">ServiceObject</a>s have NO references to objects in the <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer">UserInterfaceLayer</a></li> 
@@ -10,7 +10,7 @@
  </ul> 
  <p></p> 
  <h2 id="TheServiceLayer_ServiceObjects">Service Objects</h2> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer2service_serviceobject.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer2service_serviceobject.java"></a> </p> 
  <p> The word 'service' implies: </p> 
  <ul> 
   <li>There is a client that needs to be served. For the ReflectFramework this is the user, trough the <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a></li> 
