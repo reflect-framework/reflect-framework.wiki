@@ -1,6 +1,6 @@
 <div id="content">
  <h1 id="TheDomainLayer">The Domain Layer</h1> 
- <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainlayer.java"></a> The <a href="03-The-Domain-Layer#TheDomainLayer">DomainLayer</a> is the heart of any <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>. The <a href="03-The-Domain-Layer#TheDomainLayer">DomainLayer</a> represents: </p>
+ <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainlayer.java"></a> The <a href="03-The-Domain-Layer#TheDomainLayer">DomainLayer</a> is the heart of any <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>. The <a href="03-The-Domain-Layer#TheDomainLayer">DomainLayer</a> represents: </p>
  <ul> 
   <li>The concepts of the business</li> 
   <li>The business rules</li> 
@@ -11,7 +11,7 @@
   <li><a href="http://en.wikipedia.org/wiki/Business_logic">Business logic</a> layer</li> 
   <li><a href="http://en.wikipedia.org/wiki/Domain_model">Domain model</a> layer</li> 
  </ul> 
- <p> The domain layer is basically where all the domain objects are. The <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> is an <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> that can be used to create and hold <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>'s that need dependency injection. </p> Note that the 
+ <p> The domain layer is basically where all the domain objects are. The <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> is an <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer">DependencyInjectionContainer</a> that can be used to create and hold <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>'s that need dependency injection. </p> Note that the 
  <a href="03-The-Domain-Layer#TheDomainLayer">DomainLayer</a> is a middle layer (see 
  <a href="01-The-Reflect-Framework#TheReflectFramework_ArchitectureOfAnReflectApplication">ReflectArchitecture</a>): 
  <ul> 
@@ -19,7 +19,7 @@
   <li>The <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s may have references to the objects in the lower <a href="05-The-Infrastructure-Layer#TheInfrastructureLayer">InfrastructureLayer</a> or <a href="06-The-Provider-Layer#TheProviderLayer">ProviderLayer</a>, but not visa versa!</li> 
  </ul> 
  <h2 id="TheDomainLayer_DomainObjects">Domain Objects</h2> 
- <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobject.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobject.java"></a> </p> 
  <p> <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s represent entities; the nouns of the domain. If your application domain is a sales application it’s likely that your domain model contains <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s such as: customers, products and orders. </p> 
  <p> <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s are created by a developer or are reused from an existing application that needs to be re-written. They can be created from scratch or generated from a schema (in example from a <a href="http://en.wikipedia.org/wiki/Database_schema">database schema</a>, <a href="http://nl.wikipedia.org/wiki/XML_Schema">XML schema</a> or <a href="http://en.wikipedia.org/wiki/Web_Services_Description_Language">web service</a>) </p> 
  <h3 id="TheDomainLayer_DomainObjects_Naming">Naming</h3> 
@@ -27,9 +27,9 @@
  <h3 id="TheDomainLayer_DomainObjects_Presentation">Presentation</h3> 
  <p> An <a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> can display domain objects in 3 ways:<br /> </p> 
  <ul> 
-  <li>Domain object as form:<br /> <img src="reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_objectasform.png" /></li> 
-  <li>Domain object as a field in a form:<br /> <img src="reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_objectasfield.png" /></li> 
-  <li>Domain object as a row in a table:<br /> <img src="reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_objectastable.png" /></li> 
+  <li>Domain object as form:<br /> <img src="reflect-core_src_main_java_nth_reflect_fw_layer3domain_objectasform.png" /></li> 
+  <li>Domain object as a field in a form:<br /> <img src="reflect-core_src_main_java_nth_reflect_fw_layer3domain_objectasfield.png" /></li> 
+  <li>Domain object as a row in a table:<br /> <img src="reflect-core_src_main_java_nth_reflect_fw_layer3domain_objectastable.png" /></li> 
  </ul> 
  <p></p> 
  <h3 id="TheDomainLayer_DomainObjects_Construction">Construction</h3> 
@@ -38,18 +38,18 @@
  <ul> 
   <li>By a <a href="08-Action-Methods#ActionMethods_ActionMethodsForServiceObjects">ServiceObjectActionMethod</a> such as customerService.createNewCustomer() </li> 
   <li>By a <a href="08-Action-Methods#ActionMethods_ActionMethodsForDomainObjects">DomainObjectActionMethod</a> such as shoppingCart.lineItemCreate(LineItem lineItem)</li> 
-  <li>By a <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> such as domainContainer.getObject(Customer.class)</li> 
+  <li>By a <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> such as domainContainer.getObject(Customer.class)</li> 
   <li>By a <a href="05-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a> method such as orderRepository.allOpenOrders() or shoppingCartFactory.createForCustomer(Customer customer).</li> 
  </ul> 
  <br /> There are 2 ways to create new 
  <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s: 
  <ul> 
   <li>Creating a new <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> with the new keyword:<br /> In example: Order order=new Order()</li> 
-  <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> to have references to other objects (being other <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s, <a href="05-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s or <a href="06-The-Provider-Layer#TheProviderLayer_Providers">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> with Customer customer= domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s using dependency injection you need to:</li> 
+  <li>Creating a domain object using Dependency Injection:<br /> Sometimes you want a new <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> to have references to other objects (being other <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s, <a href="05-The-Infrastructure-Layer#TheInfrastructureLayer_InfrastructureObjects">InfrastructureObject</a>s or <a href="06-The-Provider-Layer#TheProviderLayer_Providers">Provider</a>Objects). In example: A Customer object needs a references to a ShoppingCartFactory object. The Customer object can therefore be created by the <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> with Customer customer= domainContainer.getObject(Customer.class). The ShopingCart object will automatically be injected as a constructor parameter of the Customer class. In order to create <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s using dependency injection you need to:</li> 
   <ul> 
    <li>Add the reference object as a parameter in the constructor and link it to a private field, so that it can be used throughout the class.</li> 
    <li>Make sure that the referenced object type is known by the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>: Its class must be returned by the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.getDomainClasses()</a> method.</li> 
-   <li>The object that creates the <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> needs to have a reference to the <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> as a constructor parameter, so that that the <a href="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer.get(Class)</a> method can be called to get or create the <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> with the required dependencies injected by the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a></li> 
+   <li>The object that creates the <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> needs to have a reference to the <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer</a> as a constructor parameter, so that that the <a href="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domaincontainer.java">DomainContainer.get(Class)</a> method can be called to get or create the <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a> with the required dependencies injected by the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a></li> 
   </ul> 
  </ul> 
  <h3 id="TheDomainLayer_DomainObjects_DomainObjectMembers">Domain object members</h3> 
@@ -62,7 +62,7 @@
  </ul> These members are discussed in more detail in the following paragraphs. 
  <p></p> 
  <h2 id="TheDomainLayer_Properties">Properties</h2> 
- <p> <a id="ReferenceName_reflect-framework_reflect_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectproperty.java"></a> <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s have <a href="http://en.wikipedia.org/wiki/State_(computer_science)">state</a>. This means the domain objects contain information that may change over time. This information is represented by <a href="http://en.wikipedia.org/wiki/Property_(programming)">properties</a>. </p> 
+ <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_layer3domain_domainobjectproperty.java"></a> <a href="03-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>s have <a href="http://en.wikipedia.org/wiki/State_(computer_science)">state</a>. This means the domain objects contain information that may change over time. This information is represented by <a href="http://en.wikipedia.org/wiki/Property_(programming)">properties</a>. </p> 
  <p></p> Here is an example of a domain class customer that has the following properties: 
  <ul> 
   <li>givenName</li> 
