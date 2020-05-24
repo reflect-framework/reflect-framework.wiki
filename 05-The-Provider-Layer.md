@@ -293,25 +293,32 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_propertyfieldfactoryclasses.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> supports the following <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s: </p> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_checkboxfieldfactory.java"></a> </p> 
- <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_checkboxfield.java"></a> </p> 
- <h3 id="TheProviderLayer_PropertyFieldProvider_CheckBoxField">Check Box Field</h3> A 
- <a href="https://en.wikipedia.org/wiki/Checkbox">CheckBox</a>. 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_datetimefieldfactory.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_datetimefield.java"></a> </p> 
+ <h3 id="TheProviderLayer_PropertyFieldProvider_DateTimeField">Date Time Field</h3> A 
+ <a href="https://en.wikipedia.org/wiki/Date_picker">Date/Time Picker</a>. 
  <p></p> 
- <p> Supports: </p> 
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fieldmode_datetimefieldmodetype.java"></a> Supports: </p> 
  <ul> 
-  <li>Primitive boolean</li> 
-  <li><a href="ReferenceName_java.lang.Boolean">java.lang.Boolean</a></li> 
+  <li><a href="ReferenceName_java.util.Date">java.util.Date</a></li> 
+  <li><a href="ReferenceName_java.util.Calendar">java.util.Calendar</a></li> 
+  <li><a href="ReferenceName_java.time.LocalDate">java.time.LocalDate</a></li> 
+  <li><a href="ReferenceName_java.time.LocalTime">java.time.LocalTime</a></li> 
+  <li><a href="ReferenceName_java.time.LocalDateTime">java.time.LocalDateTime</a></li> 
  </ul> 
  <p></p> 
+ <p></p> 
  <p> </p> 
  <p> </p> 
  <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> </p> 
+ <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_tablefieldfactory.java"></a> <a href="ReferenceName_reflect-framework-for-swing_src_main_java_nth_reflect_fw_swing_layer5provider_properyfield_factory_tablefield.java">TableField</a> </p> 
+ <p> <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_component_table_info_dataprovider_dataproviderfactory.java">DataProviderFactory</a> </p> 
+ <p></p> 
  <p> </p> 
  <p> </p> 
  <p></p> 
