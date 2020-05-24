@@ -1,6 +1,6 @@
 <div id="content">
  <h1 id="ReflectUtilProjects">Reflect Util Projects</h1> 
- <p> <a id="ReferenceName_reflect-core_src_main_java_nth_reflect_fw_documentation_reflectutilprojects.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects">ReflectUtilProjects</a> are reusable Java components that are or can be used in ReflectApplications. Most <a href="13-Reflect-Util-Projects#ReflectUtilProjects">ReflectUtilProjects</a> do not require (have no dependencies with) the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>. </p>
+ <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_documentation_reflectutilprojects.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects">ReflectUtilProjects</a> are reusable Java components that are or can be used in ReflectApplications. Most <a href="13-Reflect-Util-Projects#ReflectUtilProjects">ReflectUtilProjects</a> do not require (have no dependencies with) the <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a>. </p>
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutilmavenplugin">reflect-util-maven-plugin</h2> 
  <p> <a id="ReferenceName_reflect-util-maven-plugin_src_main_java_nth_reflect_util_maven_plugin_reflectutilmavenplugin.java"></a> <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutilmavenplugin">ReflectUtilMavenPlugin</a> can be used to execute goals for a <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>. </p> 
@@ -124,7 +124,7 @@
  <p> <a id="ReferenceName_reflect-util-random-generator_src_main_java_nth_reflect_util_random_random.java"></a> A Factory for creating <a href="ReferenceName_reflect-util-random-generator_src_main_java_nth_reflect_util_random_randomgenerator.java">RandomGenerator</a>s to generate many types of random objects using a fluent interface </p> 
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutilregex">reflect-util-regex</h2> 
- <p> <a id="ReferenceName_reflect-unit-regex_src_main_java_nth_reflect_util_regex_regex.java"></a> A <a href="http://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a> to create regular expressions (see <a href="ReferenceName_Pattern">Pattern</a>) </p> 
+ <p> <a id="ReferenceName_reflect-util-regex_src_main_java_nth_reflect_util_regex_regex.java"></a> A <a href="http://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a> to create regular expressions (see <a href="ReferenceName_Pattern">Pattern</a>) </p> 
  <p> </p> 
  <h2 id="ReflectUtilProjects_Reflectutiljavaarchivescanner">reflect-util-java-archive-scanner</h2> 
  <p> <a id="ReferenceName_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_javaarchivescanner.java"></a> The <a href="13-Reflect-Util-Projects#ReflectUtilProjects_Reflectutiljavaarchivescanner">JavaArchiveScanner</a> is a library for scanning Java archives (jar,war,ear files or folders with classes) for classes or class members (fields, methods or properties) using a filter and a <a href="ReferenceName_reflect-util-java-archive-scanner_src_main_java_com_reflect_util_java_archive_consumer_collector.java">Collector</a> </p> 

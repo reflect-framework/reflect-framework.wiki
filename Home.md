@@ -46,7 +46,7 @@
  <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_ApplicationBar">Application Bar</a></li>
  <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_MainMenu">Main Menu</a></li>
  <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_Tabs">Tabs</a></li>
- <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_GridTab">Grid Tab</a></li>
+ <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_TableTab">Table Tab</a></li>
  <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_FormTab">Form Tab</a></li>
  <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_CustomizedTabs">Customized tabs</a></li>
  <li><a href="07-The-UserInterface-Layer#TheUserInterfaceLayer_GraphicalDesignRules">Graphical Design Rules</a></li>
