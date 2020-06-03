@@ -244,7 +244,7 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_stringconverter_stringconverterprovider.java"></a> The <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverterProvider</a> is a <a href="05-The-Provider-Layer#TheProviderLayer_Providers">Provider</a> that provides a <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a> for a given <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_info_type_typeinfo.java">TypeInfo</a> and a given (optional) <a href="08-Object-behavior#ObjectBehavior_Format">Format</a> pattern. </p> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_stringconverter_generic_stringconverter.java"></a> A <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a> converts between a string and a given type. The type of objects and formats of strings are defined by the subclasses of the <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a>. <br /> <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a>s are often used in <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s or a Table cells. </p> 
+ <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_stringconverter_generic_stringconverter.java"></a> A <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a> converts between a string and a given type. The type of objects and formats of strings are defined by the subclasses of the <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a>. <br /> <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a>s are often used in <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s or a Table cells. </p> 
  <p> You can append or override custom <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a>s by overriding the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.getStringConverterProviderClass()</a> method. </p> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_stringconverter_stringconverterfactories.java"></a> The <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverterProvider</a> provides the following <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a>s per default: <br /> <br /> Java Numbers: </p> 
@@ -284,45 +284,47 @@
  <p></p> 
  <h2 id="TheProviderLayer_PropertyFieldProvider">Property Field Provider</h2> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_propertyfieldprovider.java"></a> </p> 
- <p> The <a href="05-The-Provider-Layer#TheProviderLayer_PropertyFieldProvider">PropertyFieldProvider</a> is a <a href="05-The-Provider-Layer#TheProviderLayer_Providers">Provider</a> that creates <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s using <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_propertyfieldfactory.java">PropertyFieldFactory</a>s. These are configured in the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>: </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_propertyfieldprovider.java"></a> </p> 
+ <p> The <a href="05-The-Provider-Layer#TheProviderLayer_PropertyFieldProvider">PropertyFieldProvider</a> is a <a href="05-The-Provider-Layer#TheProviderLayer_Providers">Provider</a> that creates <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s using <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_propertyfieldfactory.java">PropertyFieldFactory</a>s. These are configured in the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>: </p> 
  <ul> 
-  <li><a href="05-The-Provider-Layer#TheProviderLayer_PropertyFieldProvider">PropertyFieldProvider</a> with the <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_graphicaluserinterfaceapplication.java">GraphicalUserInterfaceApplication.getPropertyFieldProviderClass()</a> method</li> 
-  <li><a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_propertyfieldfactory.java">PropertyFieldFactory</a>s with the <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_graphicaluserinterfaceapplication.java">GraphicalUserInterfaceApplication.getPropertyFieldFactoryClasses()</a> method</li> 
+  <li><a href="05-The-Provider-Layer#TheProviderLayer_PropertyFieldProvider">PropertyFieldProvider</a> with the <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_graphicaluserinterfaceapplication.java">GraphicalUserInterfaceApplication.getPropertyFieldProviderClass()</a> method</li> 
+  <li><a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_propertyfieldfactory.java">PropertyFieldFactory</a>s with the <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_graphicaluserinterfaceapplication.java">GraphicalUserInterfaceApplication.getPropertyFieldFactoryClasses()</a> method</li> 
  </ul> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_propertyfieldfactoryclasses.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> supports the following <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s: </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_propertyfieldfactoryclasses.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> supports the following <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s: </p> 
  <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_datetimefieldfactory.java"></a> </p> 
- <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_datetimefield.java"></a> </p> 
- <h3 id="TheProviderLayer_PropertyFieldProvider_DateTimeField">Date Time Field</h3> A 
- <a href="https://en.wikipedia.org/wiki/Date_picker">Date/Time Picker</a>. 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_checkboxfieldfactory.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_checkboxfield.java"></a> </p> 
+ <h3 id="TheProviderLayer_PropertyFieldProvider_CheckBoxField">Check Box Field</h3> A 
+ <a href="https://en.wikipedia.org/wiki/Checkbox">CheckBox</a>. 
+ <p></p> 
+ <p> Supports: </p> 
+ <ul> 
+  <li>Primitive boolean</li> 
+  <li><a href="ReferenceName_java.lang.Boolean">java.lang.Boolean</a></li> 
+ </ul> 
  <p></p> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fieldmode_datetimefieldmodetype.java"></a> Supports: </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_textfieldfactory.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_textfield.java"></a> </p> 
+ <h3 id="TheProviderLayer_PropertyFieldProvider_TextField">Text Field</h3> A 
+ <a href="https://en.wikipedia.org/wiki/Text_box">Text box for one ore more lines.</a>. 
+ <p></p> 
+ <p> Supports: </p> 
  <ul> 
-  <li><a href="ReferenceName_java.util.Date">java.util.Date</a></li> 
-  <li><a href="ReferenceName_java.util.Calendar">java.util.Calendar</a></li> 
-  <li><a href="ReferenceName_java.time.LocalDate">java.time.LocalDate</a></li> 
-  <li><a href="ReferenceName_java.time.LocalTime">java.time.LocalTime</a></li> 
-  <li><a href="ReferenceName_java.time.LocalDateTime">java.time.LocalDateTime</a></li> 
+  <li>All types that are supported by the <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverterProvider</a></li> 
  </ul> 
  <p></p> 
  <p></p> 
- <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> <a id="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_tablefieldfactory.java"></a> <a href="ReferenceName_reflect-framework-for-swing_src_main_java_nth_reflect_fw_swing_layer5provider_properyfield_factory_tablefield.java">TableField</a> </p> 
- <p> <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_component_table_info_dataprovider_dataproviderfactory.java">DataProviderFactory</a> </p> 
- <p></p> 
- <p> </p> 
- <p> </p> 
- <p></p> 
- <p> You can add custom fields by implementing <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a> and <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_propertyfieldfactory.java">PropertyFieldFactory</a> and overriding the <a href="ReferenceName_reflect-framework-for-gui_src_main_java_nth_reflect_fw_gui_graphicaluserinterfaceapplication.java">GraphicalUserInterfaceApplication.getPropertyFieldFactoryClasses()</a>. Look at the existing implementations for inspiration. </p> 
+ <p> You can add custom fields by implementing <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a> and <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_propertyfieldfactory.java">PropertyFieldFactory</a> and overriding the <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_graphicaluserinterfaceapplication.java">GraphicalUserInterfaceApplication.getPropertyFieldFactoryClasses()</a>. Look at the existing implementations for inspiration. </p> 
  <p> </p> 
  <p></p> 
  <p></p> 
