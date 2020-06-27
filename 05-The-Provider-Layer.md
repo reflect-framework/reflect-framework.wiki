@@ -24,7 +24,6 @@
  <h3 id="TheProviderLayer_Providers_ProviderPresentation">Provider Presentation</h3> 
  <p> The methods of <a href="05-The-Provider-Layer#TheProviderLayer_Providers">Provider</a>s are not displayed by the <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a>. </p> 
  <h2 id="TheProviderLayer_AuthorizationProvider">Authorization Provider</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_authorization_authorizationprovider.java"></a> </p> 
  <p> <a href="https://en.wikipedia.org/wiki/Authorization_(computer_access_control)">Authorization</a>, means the ability to control what an individual user can see and do within an application, based upon their identity and the role(s) assigned to them. </p> The 
  <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> facilitates this with methods: 
@@ -84,9 +83,8 @@
  <h3 id="TheProviderLayer_AuthorizationProvider_UsingAnAuthorizationProvider">Using an AuthorizationProvider</h3> 
  <p> The <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> is used by the @Hidden and @Disabled annotations (see <a href="08-Object-behavior#ObjectBehavior">ObjectBehavior</a>). If you want to use the <a href="05-The-Provider-Layer#TheProviderLayer_AuthorizationProvider">AuthorizationProvider</a> in your code you need to inject it into your object (see <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer_ConstructorInjection">ConstructionInjection</a>) </p> 
  <p></p> 
- <p></p> 
- <h2 id="TheProviderLayer_ValidationProvider">Validation Provider</h2> 
  <p> </p> 
+ <h2 id="TheProviderLayer_ValidationProvider">Validation Provider</h2> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_validation_validationprovider.java"></a> </p> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_validation_validationmethodfactory.java"></a> The <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> sometimes let’s the user edit an <a href="07-Action-Methods#ActionMethods">ActionMethod</a> parameter (e.g. a primitive type or a <a href="02-The-Domain-Layer#TheDomainLayer_DomainObjects">DomainObject</a>), depending on how the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is annotated, see <a href="08-Object-behavior#ObjectBehavior_ExecutionMode">ExecutionMode</a>. The <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> then validates the edited <a href="07-Action-Methods#ActionMethods">ActionMethod</a> parameter using the <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider">ValidationProvider</a> before the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked. The <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider">ValidationProvider</a> will use <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider_ValidationAnnotations">ValidationAnnotation</a>s and <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider_ValidationMethods">ValidationMethod</a>s. </p> 
@@ -117,9 +115,8 @@
  <p> There are many validation libraries and frameworks available. The ReflectFramework complies with the JSR303 by using the <a href="http://bval.apache.org/">Apache Bean Validator (BVal)</a> library, combined with <a href="05-The-Provider-Layer#TheProviderLayer_ValidationProvider_ValidationMethods">ValidationMethod</a>s. You are free to implement or extend your own implementation and register it to your <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a> by overriding the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication.getValidationProviderClass()</a> method </p> 
  <p> </p> 
  <p></p> 
- <p></p> 
- <h2 id="TheProviderLayer_LanguageProvider">Language Provider</h2> 
  <p> </p> 
+ <h2 id="TheProviderLayer_LanguageProvider">Language Provider</h2> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_language_languageprovider.java"></a> </p> 
  <p> The <a href="05-The-Provider-Layer#TheProviderLayer_LanguageProvider">LanguageProvider</a> provides support multiple languages. </p> 
  <h3 id="TheProviderLayer_LanguageProvider_EnglishByDefault">English by default</h3> 
@@ -165,9 +162,8 @@
   <li>By inject the <a href="05-The-Provider-Layer#TheProviderLayer_LanguageProvider">LanguageProvider</a> into the object that needs it and use it in your code (see <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer_ConstructorInjection">ConstructionInjection</a>)</li> 
  </ul> 
  <p></p> 
- <p></p> 
- <h2 id="TheProviderLayer_NotificationProvider">Notification Provider</h2> 
  <p> </p> 
+ <h2 id="TheProviderLayer_NotificationProvider">Notification Provider</h2> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_notification_notificationprovider.java"></a> </p> 
  <ul> 
   <li>TODO What it does</li> 
@@ -176,13 +172,11 @@
   <li>TODO How to register a custom ... provider</li> 
  </ul> 
  <p></p> 
- <p></p> 
+ <p> </p> 
  <h2 id="TheProviderLayer_ReflectionProvider">Reflection Provider</h2> 
- <p> </p> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_reflectionprovider.java"></a> The <a href="05-The-Provider-Layer#TheProviderLayer_ReflectionProvider">ReflectionProvider</a> provides information on objects ( <a href="ReferenceName_reflect-framework_src_test_java_nth_reflect_fw_layer5provider_reflection_info_classinfo_applicationclassinfotest.java">ApplicationClassInfoTest</a>, <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_info_classinfo_serviceclassinfo.java">ServiceClassInfo</a>, <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_info_classinfo_domainclassinfo.java">DomainClassInfo</a>), properties ( <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_info_property_propertyinfo.java">PropertyInfo</a>) of <a href="07-Action-Methods#ActionMethods">ActionMethod</a> ( <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_info_actionmethod_actionmethodinfo.java">ActionMethodInfo</a>) using <a href="https://en.wikipedia.org/wiki/Reflection_(computer_programming)">reflection</a>. The <a href="06-The-UserInterface-Layer#TheUserInterfaceLayer_UserInterfaceController">UserInterfaceController</a> uses this information to know how the user interface should look like and behave. You can use the <a href="05-The-Provider-Layer#TheProviderLayer_ReflectionProvider">ReflectionProvider</a> in your code when you need meta information (See <a href="01-The-Reflect-Framework#TheReflectFramework_DependencyInjectionContainer_ConstructorInjection">ConstructionInjection</a>) TODO Code example </p> 
- <p></p> 
- <h2 id="TheProviderLayer_VersionProvider">Version Provider</h2> 
  <p> </p> 
+ <h2 id="TheProviderLayer_VersionProvider">Version Provider</h2> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_version_versionprovider.java"></a> The <a href="05-The-Provider-Layer#TheProviderLayer_VersionProvider">VersionProvider</a> provides the following information on all objects used in an <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>: </p> 
  <ul> 
   <li>The class name</li> 
@@ -191,9 +185,8 @@
   <li>The authors of the jar file (from the meta info file)</li> 
  </ul> This about information can be displayed on a graphical user interface. 
  <p></p> 
- <p></p> 
- <h2 id="TheProviderLayer_URLProvider">URL Provider</h2> 
  <p> </p> 
+ <h2 id="TheProviderLayer_URLProvider">URL Provider</h2> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_url_urlprovider.java"></a> </p> 
  <p> The <a href="05-The-Provider-Layer#TheProviderLayer_URLProvider">UrlProvider</a> is a <a href="05-The-Provider-Layer#TheProviderLayer_Providers">Provider</a> that ensures you can use <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_url_reflecturl.java">ReflectUrl</a>'s. It knows <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_url_reflecturlstreamhandler.java">ReflectUrlStreamHandler</a>s that can convert a <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_url_reflecturl.java">ReflectUrl</a> to a normal <a href="ReferenceName_URL">URL</a>. The following paragraphs show examples of <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_url_reflecturlstreamhandler.java">ReflectUrlStreamHandler</a>s </p> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_url_urlstreamhandlers.java"></a> </p> 
@@ -239,9 +232,8 @@
  <p></p> 
  <p></p> 
  <p></p> 
- <p></p> 
- <h2 id="TheProviderLayer_StringConverterProvider">String Converter Provider</h2> 
  <p> </p> 
+ <h2 id="TheProviderLayer_StringConverterProvider">String Converter Provider</h2> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_stringconverter_stringconverterprovider.java"></a> The <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverterProvider</a> is a <a href="05-The-Provider-Layer#TheProviderLayer_Providers">Provider</a> that provides a <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a> for a given <a href="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_info_type_typeinfo.java">TypeInfo</a> and a given (optional) <a href="08-Object-behavior#ObjectBehavior_Format">Format</a> pattern. </p> 
  <p> </p> 
  <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_stringconverter_generic_stringconverter.java"></a> A <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a> converts between a string and a given type. The type of objects and formats of strings are defined by the subclasses of the <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a>. <br /> <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverter</a>s are often used in <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s or a Table cells. </p> 
@@ -281,9 +273,8 @@
  </ul> 
  <p></p> 
  <p></p> 
- <p></p> 
- <h2 id="TheProviderLayer_PropertyFieldProvider">Property Field Provider</h2> 
  <p> </p> 
+ <h2 id="TheProviderLayer_PropertyFieldProvider">Property Field Provider</h2> 
  <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_propertyfieldprovider.java"></a> </p> 
  <p> The <a href="05-The-Provider-Layer#TheProviderLayer_PropertyFieldProvider">PropertyFieldProvider</a> is a <a href="05-The-Provider-Layer#TheProviderLayer_Providers">Provider</a> that creates <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s using <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_propertyfieldfactory.java">PropertyFieldFactory</a>s. These are configured in the <a href="01-The-Reflect-Framework#TheReflectFramework_TheReflectApplication">ReflectApplication</a>: </p> 
  <ul> 
@@ -293,30 +284,25 @@
  <p> </p> 
  <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_propertyfieldfactoryclasses.java"></a> The <a href="01-The-Reflect-Framework#TheReflectFramework">ReflectFramework</a> supports the following <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a>s: </p> 
  <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_datetimefieldfactory.java"></a> </p> 
- <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_datetimefield.java"></a> </p> 
- <h3 id="TheProviderLayer_PropertyFieldProvider_DateTimeField">Date Time Field</h3> A 
- <a href="https://en.wikipedia.org/wiki/Date_picker">Date/Time Picker</a>. 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_checkboxfieldfactory.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_checkboxfield.java"></a> </p> 
+ <h3 id="TheProviderLayer_PropertyFieldProvider_CheckBoxField">Check Box Field</h3> A 
+ <a href="https://en.wikipedia.org/wiki/Checkbox">CheckBox</a>. 
  <p></p> 
- <p> </p> 
- <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fieldmode_datetimefieldmodetype.java"></a> Supports: </p> 
+ <p> Supports: </p> 
  <ul> 
-  <li><a href="ReferenceName_java.util.Date">java.util.Date</a></li> 
-  <li><a href="ReferenceName_java.util.Calendar">java.util.Calendar</a></li> 
-  <li><a href="ReferenceName_java.time.LocalDate">java.time.LocalDate</a></li> 
-  <li><a href="ReferenceName_java.time.LocalTime">java.time.LocalTime</a></li> 
-  <li><a href="ReferenceName_java.time.LocalDateTime">java.time.LocalDateTime</a></li> 
+  <li>Primitive boolean</li> 
+  <li><a href="ReferenceName_java.lang.Boolean">java.lang.Boolean</a></li> 
  </ul> 
  <p></p> 
- <p></p> 
  <p> </p> 
  <p> </p> 
  <p> </p> 
- <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_tablefieldfactory.java"></a> <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_tablefield.java">TableField</a> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_tablefieldfactory.java"></a> <a href="ReferenceName_reflect-framework-for-javafx_src_main_java_nth_reflect_fw_javafx_layer5provider_properyfield_factory_tablefield.java">TableField</a> </p> 
  <p> <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_table_info_dataprovider_dataproviderfactory.java">DataProviderFactory</a> </p> 
  <p></p> 
  <p> </p> 
@@ -325,7 +311,16 @@
  <p> You can add custom fields by implementing <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a> and <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_propertyfieldfactory.java">PropertyFieldFactory</a> and overriding the <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_graphicaluserinterfaceapplication.java">GraphicalUserInterfaceApplication.getPropertyFieldFactoryClasses()</a>. Look at the existing implementations for inspiration. </p> 
  <p> </p> 
  <p></p> 
- <p></p> 
+ <p> </p> 
+ <h2 id="TheProviderLayer_PropertyActionMethodExecutionProvider">Property Action Method Execution Provider</h2> 
+ <p> </p> 
+ <p> </p> 
+ <h2 id="TheProviderLayer_PropertyActionMethodPreHandlerProvider">Property Action Method Pre-Handler Provider</h2> 
+ <p> </p> 
+ <p> </p> 
+ <h2 id="TheProviderLayer_PropertyActionMethodResultHandlerProvider">Property Action Method Result Handler Provider</h2> 
+ <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_actionmethod_resulthandler_actionmethodresulthandlerprovider.java"></a> Processes the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> return value (e.g. displays the results) when the <a href="07-Action-Methods#ActionMethods">ActionMethod</a> is invoked </p> 
+ <p> </p> 
  <p></p> 
  <p></p> 
 </div>
