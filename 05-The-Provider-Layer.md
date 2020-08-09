@@ -298,15 +298,37 @@
  <p> </p> 
  <p> </p> 
  <p> </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_datetimefieldfactory.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_datetimefield.java"></a> </p> 
+ <h3 id="TheProviderLayer_PropertyFieldProvider_DateTimeField">Date Time Field</h3> A 
+ <a href="https://en.wikipedia.org/wiki/Date_picker">Date/Time Picker</a>. 
+ <p></p> 
  <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> </p> 
- <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_tablefieldfactory.java"></a> <a href="ReferenceName_reflect-framework-for-javafx_src_main_java_nth_reflect_fw_javafx_layer5provider_properyfield_factory_tablefield.java">TableField</a> </p> 
- <p> <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_table_info_dataprovider_dataproviderfactory.java">DataProviderFactory</a> </p> 
+ <p> <a id="ReferenceName_reflect-framework_src_main_java_nth_reflect_fw_layer5provider_reflection_behavior_fieldmode_datetimefieldmodetype.java"></a> Supports: </p> 
+ <ul> 
+  <li><a href="ReferenceName_java.util.Date">java.util.Date</a></li> 
+  <li><a href="ReferenceName_java.util.Calendar">java.util.Calendar</a></li> 
+  <li><a href="ReferenceName_java.time.LocalDate">java.time.LocalDate</a></li> 
+  <li><a href="ReferenceName_java.time.LocalTime">java.time.LocalTime</a></li> 
+  <li><a href="ReferenceName_java.time.LocalDateTime">java.time.LocalDateTime</a></li> 
+ </ul> 
+ <p></p> 
  <p></p> 
  <p> </p> 
  <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_textfieldfactory.java"></a> </p> 
+ <p> <a id="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_textfield.java"></a> </p> 
+ <h3 id="TheProviderLayer_PropertyFieldProvider_TextField">Text Field</h3> A 
+ <a href="https://en.wikipedia.org/wiki/Text_box">Text box for one ore more lines.</a>. 
+ <p></p> 
+ <p> Supports: </p> 
+ <ul> 
+  <li>All types that are supported by the <a href="05-The-Provider-Layer#TheProviderLayer_StringConverterProvider">StringConverterProvider</a></li> 
+ </ul> 
+ <p></p> 
  <p></p> 
  <p> You can add custom fields by implementing <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_component_tab_form_propertypanel_field_propertyfield.java">PropertyField</a> and <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_layer5provider_properyfield_factory_propertyfieldfactory.java">PropertyFieldFactory</a> and overriding the <a href="ReferenceName_reflect-framework-gui_src_main_java_nth_reflect_fw_gui_graphicaluserinterfaceapplication.java">GraphicalUserInterfaceApplication.getPropertyFieldFactoryClasses()</a>. Look at the existing implementations for inspiration. </p> 
  <p> </p> 
